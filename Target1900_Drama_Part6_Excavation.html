@@ -1,0 +1,865 @@
+<title>六週間の谷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --paper: #f7f3ec;
+    --paper-raised: #fffdf9;
+    --ink: #262a33;
+    --ink-soft: #5b5f6b;
+    --fog: #c9d2d9;
+    --fog-line: #dfe4e8;
+    --ember: #af6a34;
+    --ember-soft: #c98a54;
+    --ja-ink: #3a3f4c;
+    --shadow: 0 1px 2px rgba(38,42,51,0.06), 0 8px 24px rgba(38,42,51,0.05);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #12151c;
+      --paper-raised: #191d26;
+      --ink: #e9ecf1;
+      --ink-soft: #9aa1ae;
+      --fog: #3a4250;
+      --fog-line: #2a303b;
+      --ember: #e0a06a;
+      --ember-soft: #c98a54;
+      --ja-ink: #d7dbe3;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #12151c;
+    --paper-raised: #191d26;
+    --ink: #e9ecf1;
+    --ink-soft: #9aa1ae;
+    --fog: #3a4250;
+    --fog-line: #2a303b;
+    --ember: #e0a06a;
+    --ember-soft: #c98a54;
+    --ja-ink: #d7dbe3;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Lora", "Hiragino Mincho ProN", serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 2.75rem 1.25rem 6rem;
+  }
+
+  /* ---------- Header ---------- */
+  header.hero {
+    margin-bottom: 2.25rem;
+  }
+  .eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ember);
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+  }
+  .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 1.4em;
+    height: 1px;
+    background: var(--ember);
+  }
+  h1.title {
+    font-family: "Shippori Mincho", serif;
+    font-weight: 700;
+    font-size: clamp(2.1rem, 9vw, 2.9rem);
+    margin: 0.5rem 0 0.15rem;
+    text-wrap: balance;
+    letter-spacing: 0.02em;
+  }
+  .title-en {
+    font-family: "Lora", serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    margin: 0 0 1rem;
+  }
+  .meta-line {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em 0.9em;
+    border-top: 1px solid var(--fog-line);
+    border-bottom: 1px solid var(--fog-line);
+    padding: 0.6rem 0;
+  }
+  .meta-line span { white-space: nowrap; }
+  p.note {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    margin: 0.9rem 0 0;
+  }
+
+  /* ---------- Controls ---------- */
+  .controls {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin: 1.4rem 0 0;
+  }
+  .switch {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    color: var(--ink-soft);
+    background: var(--paper-raised);
+    border: 1px solid var(--fog-line);
+    border-radius: 999px;
+    padding: 0.4rem 0.85rem 0.4rem 0.6rem;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: var(--shadow);
+  }
+  .switch input { display: none; }
+  .switch .knob {
+    width: 1.9em;
+    height: 1.1em;
+    border-radius: 999px;
+    background: var(--fog);
+    position: relative;
+    transition: background .15s ease;
+    flex: none;
+  }
+  .switch .knob::after {
+    content: "";
+    position: absolute;
+    top: 0.14em; left: 0.14em;
+    width: 0.82em; height: 0.82em;
+    border-radius: 50%;
+    background: var(--paper-raised);
+    transition: transform .15s ease;
+  }
+  .switch input:checked ~ .knob { background: var(--ember); }
+  .switch input:checked ~ .knob::after { transform: translateX(0.8em); }
+
+  /* ---------- Scenes ---------- */
+  section.scene {
+    margin-top: 3rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--fog-line);
+  }
+  section.scene:first-of-type { margin-top: 2.6rem; }
+  .scene-head {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.6em 0.75em;
+    margin-bottom: 1rem;
+  }
+  .scene-head h2 { flex: 1 1 auto; }
+  button.scene-play {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--ink);
+    background: var(--paper-raised);
+    border: 1px solid var(--fog-line);
+    border-radius: 999px;
+    padding: 0.32em 0.85em;
+    cursor: pointer;
+    white-space: nowrap;
+    flex: none;
+    box-shadow: var(--shadow);
+  }
+  button.scene-play.playing {
+    background: var(--ember);
+    color: var(--paper-raised);
+    border-color: var(--ember);
+  }
+  .scene-tag {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--ember);
+    border: 1px solid var(--ember-soft);
+    border-radius: 4px;
+    padding: 0.15em 0.5em;
+    flex: none;
+  }
+  .scene-head h2 {
+    font-family: "Shippori Mincho", serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  p.en-paragraph {
+    font-size: 1.02rem;
+    line-height: 1.85;
+    text-align: justify;
+    hyphens: auto;
+  }
+  .s { }
+  a.num {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.62em;
+    color: var(--ember);
+    vertical-align: super;
+    line-height: 0;
+    margin-right: 0.28em;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  button.say {
+    font-family: inherit;
+    border: none;
+    background: none;
+    color: var(--ember);
+    cursor: pointer;
+    font-size: 0.68em;
+    vertical-align: super;
+    line-height: 0;
+    padding: 0 0.2em 0 0;
+    margin-right: 0.2em;
+  }
+  button.say:hover { color: var(--ember-soft); }
+  .s.speaking {
+    background: color-mix(in srgb, var(--ember) 18%, transparent);
+    border-radius: 3px;
+    box-shadow: 0 0 0 0.15em color-mix(in srgb, var(--ember) 18%, transparent);
+  }
+  strong.vocab {
+    color: var(--ember);
+    font-weight: 600;
+  }
+  span.gloss {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.62em;
+    color: var(--ink-soft);
+    vertical-align: super;
+    line-height: 0;
+    margin: 0 0.15em;
+    white-space: nowrap;
+  }
+  .no-gloss span.gloss { display: none; }
+
+  .ja-block {
+    margin-top: 1.1rem;
+    padding: 0.9rem 1rem 0.2rem;
+    background: var(--paper-raised);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+  }
+  .no-ja .ja-block { display: none; }
+  .ja-row {
+    display: flex;
+    gap: 0.65em;
+    align-items: baseline;
+    padding-bottom: 0.7rem;
+  }
+  .ja-row a.ln {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--ink-soft);
+    text-decoration: none;
+    flex: none;
+    min-width: 1.6em;
+    text-align: right;
+    opacity: 0.75;
+  }
+  .ja-row p {
+    font-family: "Shippori Mincho", serif;
+    color: var(--ja-ink);
+    font-size: 0.98rem;
+    line-height: 1.7;
+    margin: 0;
+  }
+  .ja-row p strong { color: var(--ember); font-weight: 600; }
+
+  a.num:hover, .ja-row a.ln:hover { text-decoration: underline; }
+  a.num:target, span.s:target { background: color-mix(in srgb, var(--ember) 16%, transparent); border-radius: 3px; }
+  .ja-row:target { background: color-mix(in srgb, var(--ember) 12%, transparent); border-radius: 6px; }
+
+  /* ---------- Review card ---------- */
+  .review-card {
+    margin-top: 3rem;
+    padding: 1.4rem 1.4rem 1.6rem;
+    background: var(--paper-raised);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border-top: 3px solid var(--ember);
+  }
+  .review-card h3 {
+    font-family: "Shippori Mincho", serif;
+    font-size: 1.05rem;
+    margin: 0 0 0.3rem;
+  }
+  .review-card p {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    margin: 0 0 0.9rem;
+  }
+  .word-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .word-chips span {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.78rem;
+    background: var(--paper);
+    border: 1px solid var(--fog-line);
+    border-radius: 999px;
+    padding: 0.25em 0.7em;
+  }
+
+  /* ---------- Glossary appendix ---------- */
+  details.appendix {
+    margin-top: 2.4rem;
+    border-top: 1px solid var(--fog-line);
+    padding-top: 1.2rem;
+  }
+  details.appendix > summary {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    cursor: pointer;
+    list-style: none;
+  }
+  details.appendix > summary::-webkit-details-marker { display: none; }
+  details.appendix > summary::before {
+    content: "▸ ";
+    color: var(--ember);
+  }
+  details.appendix[open] > summary::before { content: "▾ "; }
+  .gloss-scene { margin-top: 1.1rem; }
+  .gloss-scene h4 {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--ember);
+    letter-spacing: 0.08em;
+    margin: 0 0 0.4rem;
+  }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .chip {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    background: var(--paper);
+    border: 1px solid var(--fog-line);
+    border-radius: 6px;
+    padding: 0.2em 0.5em;
+  }
+  .chip b { color: var(--ink); font-weight: 600; }
+  .chip i { font-style: normal; color: var(--ember); margin: 0 0.3em; }
+
+  footer.page-foot {
+    margin-top: 3rem;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  p.back-link {
+    text-align: center;
+    margin-top: 0.6rem;
+  }
+  p.back-link a {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    color: var(--ember);
+    text-decoration: none;
+  }
+  p.back-link a:hover { text-decoration: underline; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+
+<div class="page" id="root">
+
+  <header class="hero">
+    <div class="eyebrow">Target 1900 対訳ノート · Part 6</div>
+    <h1 class="title">六週間の谷</h1>
+    <p class="title-en">Six Weeks in the Valley ── 発掘・冒険編（完結編）</p>
+    <div class="meta-line">
+      <span>収録語　entrepreneur–zealous（360語）</span>
+      <span>全11 Scene</span>
+      <span>全172文</span>
+    </div>
+    <p class="note">太字はターゲット語（単語帳の意味で使用）。番号は英文・和文で対応しています。▶で1文、各Sceneの🔊で場面全体を読み上げます（対応ブラウザのみ）。</p>
+
+    <div class="controls">
+      <label class="switch">
+        <input type="checkbox" id="glossToggle" checked>
+        <span class="knob"></span>
+        語注（発音・品詞）
+      </label>
+      <label class="switch">
+        <input type="checkbox" id="jaToggle" checked>
+        <span class="knob"></span>
+        日本語訳
+      </label>
+    </div>
+  </header>
+
+  <main id="story">
+
+    <section class="scene" id="scene-1">
+      <div class="scene-head">
+        <span class="scene-tag">Scene 01</span>
+        <h2>出発前</h2>
+        <button type="button" class="scene-play" data-scene="1">🔊 場面を聞く</button>
+      </div>
+      <p class="en-paragraph"><span class="s" id="s1" data-text="Hina&#x27;s uncle was an entrepreneur, and the family had a stake in a small farm."><a class="num" href="#j1">1</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Hina's uncle was an <strong class="vocab">entrepreneur</strong><span class="gloss">名 /àːntrəprənə́ːr/</span>, and the family had a <strong class="vocab">stake</strong><span class="gloss">名 /stéik/</span> in a small farm.</span> <span class="s" id="s2" data-text="A surplus of rice met rising inflation."><a class="num" href="#j2">2</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A <strong class="vocab">surplus</strong><span class="gloss">名 /sə́ːrpləs/</span> of rice met rising <strong class="vocab">inflation</strong><span class="gloss">名 /infléiʃən/</span>.</span> <span class="s" id="s3" data-text="He refused to buy from a sweatshop, and a clash of opinions followed."><a class="num" href="#j3">3</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>He refused to buy from a <strong class="vocab">sweatshop</strong><span class="gloss">名 /swétʃàp/</span>, and a <strong class="vocab">clash</strong><span class="gloss">名 /klǽʃ/</span> of opinions followed.</span> <span class="s" id="s4" data-text="In sociology class they compared each ideology."><a class="num" href="#j4">4</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>In <strong class="vocab">sociology</strong><span class="gloss">名 /sòusiálədʒi/</span> class they compared each <strong class="vocab">ideology</strong><span class="gloss">名 /àidiálədʒi/</span>.</span> <span class="s" id="s5" data-text="She wrote a note in the margin."><a class="num" href="#j5">5</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>She wrote a note in the <strong class="vocab">margin</strong><span class="gloss">名 /máːrdʒin/</span>.</span> <span class="s" id="s6" data-text="Archaeology was a new realm and a new domain for her."><a class="num" href="#j6">6</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Archaeology was a new <strong class="vocab">realm</strong><span class="gloss">名 /rélm/</span> and a new <strong class="vocab">domain</strong><span class="gloss">名 /douméin/</span> for her.</span> <span class="s" id="s7" data-text="An algorithm sorted the photos."><a class="num" href="#j7">7</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>An <strong class="vocab">algorithm</strong><span class="gloss">名 /ǽlgərìðm/</span> sorted the photos.</span> <span class="s" id="s8" data-text="The prairie stretched to the frontier of the desert."><a class="num" href="#j8">8</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The <strong class="vocab">prairie</strong><span class="gloss">名 /préəri/</span> stretched to the <strong class="vocab">frontier</strong><span class="gloss">名 /frʌntíər/</span> of the desert.</span> <span class="s" id="s9" data-text="A museum case held a bullet and a bronze shield, but nobody felt despair."><a class="num" href="#j9">9</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A museum case held a <strong class="vocab">bullet</strong><span class="gloss">名 /búlit/</span> and a bronze <strong class="vocab">shield</strong><span class="gloss">名 /ʃíːld/</span>, but nobody felt <strong class="vocab">despair</strong><span class="gloss">名 /dispéər/</span>.</span> <span class="s" id="s10" data-text="They measured radiation in the soil, and in one test a group received a placebo."><a class="num" href="#j10">10</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>They measured <strong class="vocab">radiation</strong><span class="gloss">名 /rèidiéiʃən/</span> in the soil, and in one test a group received a <strong class="vocab">placebo</strong><span class="gloss">名 /pləsíːbou/</span>.</span> <span class="s" id="s11" data-text="A plant nursery stood near the site, and the leader&#x27;s spouse cooked for the team."><a class="num" href="#j11">11</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A plant <strong class="vocab">nursery</strong><span class="gloss">名 /nə́ːrsəri/</span> stood near the site, and the leader's <strong class="vocab">spouse</strong><span class="gloss">名 /spáus/</span> cooked for the team.</span> <span class="s" id="s12" data-text="Hina wore no makeup in the field."><a class="num" href="#j12">12</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Hina wore no <strong class="vocab">makeup</strong><span class="gloss">名 /méikʌ̀p/</span> in the field.</span> <span class="s" id="s13" data-text="A mummy was found in 1902; its flesh had dried, and one limb was missing."><a class="num" href="#j13">13</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A <strong class="vocab">mummy</strong><span class="gloss">名 /mʌ́mi/</span> was found in 1902; its <strong class="vocab">flesh</strong><span class="gloss">名 /fléʃ/</span> had dried, and one <strong class="vocab">limb</strong><span class="gloss">名 /lím/</span> was missing.</span> <span class="s" id="s14" data-text="A strange odor came from the laundry room, and the tide covered the path twice a day."><a class="num" href="#j14">14</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A strange <strong class="vocab">odor</strong><span class="gloss">名 /óudər/</span> came from the <strong class="vocab">laundry</strong><span class="gloss">名 /lɔ́ːndri/</span> room, and the <strong class="vocab">tide</strong><span class="gloss">名 /táid/</span> covered the path twice a day.</span> <span class="s" id="s15" data-text="They handed out a questionnaire."><a class="num" href="#j15">15</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>They handed out a <strong class="vocab">questionnaire</strong><span class="gloss">名 /kwèstʃənéər/</span>.</span> <span class="s" id="s16" data-text="&quot;That is nonsense,&quot; said Ken, who wanted no revenge for the old joke."><a class="num" href="#j16">16</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>"That is <strong class="vocab">nonsense</strong><span class="gloss">名 /nánsens/</span>," said Ken, who wanted no <strong class="vocab">revenge</strong><span class="gloss">名 /rivéndʒ/</span> for the old joke.</span> <span class="s" id="s17" data-text="Her intellect impressed the team, and local hospitality warmed them."><a class="num" href="#j17">17</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Her <strong class="vocab">intellect</strong><span class="gloss">名 /íntəlèkt/</span> impressed the team, and local <strong class="vocab">hospitality</strong><span class="gloss">名 /hàspətǽləti/</span> warmed them.</span> <span class="s" id="s18" data-text="The librarian brought a manuscript, and old maps were her obsession."><a class="num" href="#j18">18</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The <strong class="vocab">librarian</strong><span class="gloss">名 /laibréəriən/</span> brought a <strong class="vocab">manuscript</strong><span class="gloss">名 /mǽnjuskrìpt/</span>, and old maps were her <strong class="vocab">obsession</strong><span class="gloss">名 /əbséʃən/</span>.</span> <span class="s" id="s19" data-text="Hygiene mattered at the camp, and a new paradigm was changing the field."><a class="num" href="#j19">19</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button><strong class="vocab">Hygiene</strong><span class="gloss">名 /háidʒiːn/</span> mattered at the camp, and a new <strong class="vocab">paradigm</strong><span class="gloss">名 /pǽrədàim/</span> was changing the field.</span></p>
+      <div class="ja-block">
+      <div class="ja-row" id="j1"><a class="ln" href="#s1">1</a><p>ヒナのおじは<strong>起業家</strong>で、家族は小さな農場に<strong>利害関係</strong>を持っていた。</p></div>
+      <div class="ja-row" id="j2"><a class="ln" href="#s2">2</a><p>米の<strong>余剰</strong>が上がる<strong>インフレ</strong>にぶつかった。</p></div>
+      <div class="ja-row" id="j3"><a class="ln" href="#s3">3</a><p>彼は<strong>搾取工場</strong>から買うことを断り、意見の<strong>衝突</strong>が起きた。</p></div>
+      <div class="ja-row" id="j4"><a class="ln" href="#s4">4</a><p><strong>社会学</strong>の授業で彼らはそれぞれの<strong>イデオロギー</strong>を比べた。</p></div>
+      <div class="ja-row" id="j5"><a class="ln" href="#s5">5</a><p>彼女は<strong>余白</strong>にメモを書いた。</p></div>
+      <div class="ja-row" id="j6"><a class="ln" href="#s6">6</a><p>考古学は彼女にとって新しい<strong>領域</strong>、新しい<strong>分野</strong>だった。</p></div>
+      <div class="ja-row" id="j7"><a class="ln" href="#s7">7</a><p><strong>アルゴリズム</strong>が写真を分類した。</p></div>
+      <div class="ja-row" id="j8"><a class="ln" href="#s8">8</a><p><strong>大草原</strong>は砂漠との<strong>境界地</strong>まで広がっていた。</p></div>
+      <div class="ja-row" id="j9"><a class="ln" href="#s9">9</a><p>博物館のケースには<strong>銃弾</strong>と青銅の<strong>盾</strong>があったが、誰も<strong>絶望</strong>は感じなかった。</p></div>
+      <div class="ja-row" id="j10"><a class="ln" href="#s10">10</a><p>彼らは土の<strong>放射線</strong>を測り、ある実験では一群が<strong>偽薬</strong>を受け取った。</p></div>
+      <div class="ja-row" id="j11"><a class="ln" href="#s11">11</a><p>現場の近くに<strong>苗床</strong>があり、隊長の<strong>配偶者</strong>がチームの食事を作った。</p></div>
+      <div class="ja-row" id="j12"><a class="ln" href="#s12">12</a><p>ヒナは現場で<strong>化粧</strong>をしなかった。</p></div>
+      <div class="ja-row" id="j13"><a class="ln" href="#s13">13</a><p>1902年に<strong>ミイラ</strong>が見つかった。<strong>肉</strong>は乾き、<strong>手足</strong>の1本が失われていた。</p></div>
+      <div class="ja-row" id="j14"><a class="ln" href="#s14">14</a><p><strong>洗濯</strong>室から奇妙な<strong>におい</strong>がして、<strong>潮</strong>が日に2回その道を覆った。</p></div>
+      <div class="ja-row" id="j15"><a class="ln" href="#s15">15</a><p>彼らは<strong>アンケート</strong>を配った。</p></div>
+      <div class="ja-row" id="j16"><a class="ln" href="#s16">16</a><p>「そんなの<strong>ばかげている</strong>」とケンは言った。昔の冗談への<strong>復讐</strong>など望んでいなかった。</p></div>
+      <div class="ja-row" id="j17"><a class="ln" href="#s17">17</a><p>彼女の<strong>知性</strong>はチームを感心させ、地元の<strong>もてなし</strong>が彼らを温めた。</p></div>
+      <div class="ja-row" id="j18"><a class="ln" href="#s18">18</a><p><strong>司書</strong>が<strong>写本</strong>を持ってきた。古地図は彼女の<strong>取りつかれた対象</strong>だった。</p></div>
+      <div class="ja-row" id="j19"><a class="ln" href="#s19">19</a><p>野営地では<strong>衛生</strong>が重要で、新しい<strong>パラダイム</strong>がこの分野を変えつつあった。</p></div>
+      </div>
+    </section>
+
+
+    <section class="scene" id="scene-2">
+      <div class="scene-head">
+        <span class="scene-tag">Scene 02</span>
+        <h2>現場</h2>
+        <button type="button" class="scene-play" data-scene="2">🔊 場面を聞く</button>
+      </div>
+      <p class="en-paragraph"><span class="s" id="s20" data-text="Their permit was legitimate, and the pot was authentic."><a class="num" href="#j20">20</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Their permit was <strong class="vocab">legitimate</strong><span class="gloss">形 /lidʒítəmət/</span>, and the pot was <strong class="vocab">authentic</strong><span class="gloss">形 /ɔːθéntik/</span>.</span> <span class="s" id="s21" data-text="Their method was empirical, and the site was immense."><a class="num" href="#j21">21</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Their method was <strong class="vocab">empirical</strong><span class="gloss">形 /impírikl/</span>, and the site was <strong class="vocab">immense</strong><span class="gloss">形 /iméns/</span>.</span> <span class="s" id="s22" data-text="One theory sounded absurd, another weird, and the discovery was accidental."><a class="num" href="#j22">22</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>One theory sounded <strong class="vocab">absurd</strong><span class="gloss">形 /əbsə́ːrd/</span>, another <strong class="vocab">weird</strong><span class="gloss">形 /wíərd/</span>, and the discovery was <strong class="vocab">accidental</strong><span class="gloss">形 /æ̀ksədéntl/</span>.</span> <span class="s" id="s23" data-text="Hina felt uneasy and a little jealous."><a class="num" href="#j23">23</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Hina felt <strong class="vocab">uneasy</strong><span class="gloss">形 /ʌníːzi/</span> and a little <strong class="vocab">jealous</strong><span class="gloss">形 /dʒéləs/</span>.</span> <span class="s" id="s24" data-text="The statue&#x27;s face looked feminine, and her steps were swift."><a class="num" href="#j24">24</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The statue's face looked <strong class="vocab">feminine</strong><span class="gloss">形 /fémənin/</span>, and her steps were <strong class="vocab">swift</strong><span class="gloss">形 /swíft/</span>.</span> <span class="s" id="s25" data-text="The stone was hollow, and the tools were crude."><a class="num" href="#j25">25</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The stone was <strong class="vocab">hollow</strong><span class="gloss">形 /hálou/</span>, and the tools were <strong class="vocab">crude</strong><span class="gloss">形 /krúːd/</span>.</span> <span class="s" id="s26" data-text="Her shoulders were sore, and Ken was pessimistic, but their effort was not vain."><a class="num" href="#j26">26</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Her shoulders were <strong class="vocab">sore</strong><span class="gloss">形 /sɔ́ːr/</span>, and Ken was <strong class="vocab">pessimistic</strong><span class="gloss">形 /pèsəmístik/</span>, but their effort was not <strong class="vocab">vain</strong><span class="gloss">形 /véin/</span>.</span> <span class="s" id="s27" data-text="Children are susceptible to heat, and some plants there are edible."><a class="num" href="#j27">27</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Children are <strong class="vocab">susceptible</strong><span class="gloss">形 /səséptəbl/</span> to heat, and some plants there are <strong class="vocab">edible</strong><span class="gloss">形 /édəbl/</span>.</span> <span class="s" id="s28" data-text="It was sheer luck, and the rule was explicit: touch nothing."><a class="num" href="#j28">28</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>It was <strong class="vocab">sheer</strong><span class="gloss">形 /ʃíər/</span> luck, and the rule was <strong class="vocab">explicit</strong><span class="gloss">形 /iksplísit/</span>: touch nothing.</span> <span class="s" id="s29" data-text="Dry wood is prone to burn, and the town was not affluent."><a class="num" href="#j29">29</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Dry wood is <strong class="vocab">prone</strong><span class="gloss">形 /próun/</span> to burn, and the town was not <strong class="vocab">affluent</strong><span class="gloss">形 /ǽfluənt/</span>.</span></p>
+      <div class="ja-block">
+      <div class="ja-row" id="j20"><a class="ln" href="#s20">20</a><p>彼らの許可は<strong>合法的</strong>で、その壺は<strong>本物</strong>だった。</p></div>
+      <div class="ja-row" id="j21"><a class="ln" href="#s21">21</a><p>方法は<strong>経験的</strong>で、遺跡は<strong>膨大</strong>だった。</p></div>
+      <div class="ja-row" id="j22"><a class="ln" href="#s22">22</a><p>ある説は<strong>ばかげて</strong>、別の説は<strong>異様</strong>に聞こえた。発見は<strong>偶然の</strong>ものだった。</p></div>
+      <div class="ja-row" id="j23"><a class="ln" href="#s23">23</a><p>ヒナは<strong>不安</strong>で、少し<strong>嫉妬して</strong>いた。</p></div>
+      <div class="ja-row" id="j24"><a class="ln" href="#s24">24</a><p>像の顔は<strong>女らしく</strong>見え、彼女の足取りは<strong>素早かった</strong>。</p></div>
+      <div class="ja-row" id="j25"><a class="ln" href="#s25">25</a><p>石は<strong>空洞</strong>で、道具は<strong>粗野</strong>だった。</p></div>
+      <div class="ja-row" id="j26"><a class="ln" href="#s26">26</a><p>彼女の肩は<strong>痛く</strong>、ケンは<strong>悲観的</strong>だったが、努力は<strong>無駄</strong>ではなかった。</p></div>
+      <div class="ja-row" id="j27"><a class="ln" href="#s27">27</a><p>子どもは暑さの<strong>影響を受けやすく</strong>、そこの植物には<strong>食用の</strong>ものもある。</p></div>
+      <div class="ja-row" id="j28"><a class="ln" href="#s28">28</a><p>それは<strong>純然たる</strong>幸運だった。規則は<strong>明白</strong>だった。何にも触るな。</p></div>
+      <div class="ja-row" id="j29"><a class="ln" href="#s29">29</a><p>乾いた木は燃え<strong>やすく</strong>、その町は<strong>裕福</strong>ではなかった。</p></div>
+      </div>
+    </section>
+
+
+    <section class="scene" id="scene-3">
+      <div class="scene-head">
+        <span class="scene-tag">Scene 03</span>
+        <h2>六週間</h2>
+        <button type="button" class="scene-play" data-scene="3">🔊 場面を聞く</button>
+      </div>
+      <p class="en-paragraph"><span class="s" id="s30" data-text="Two universities collaborated, and the sun exerted great heat."><a class="num" href="#j30">30</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Two universities <strong class="vocab">collaborated</strong><span class="gloss">動 /kəlǽbərèit/</span>, and the sun <strong class="vocab">exerted</strong><span class="gloss">動 /igzə́ːrt/</span> great heat.</span> <span class="s" id="s31" data-text="Hina excelled at drawing, and the project prospered."><a class="num" href="#j31">31</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Hina <strong class="vocab">excelled</strong><span class="gloss">動 /iksél/</span> at drawing, and the project <strong class="vocab">prospered</strong><span class="gloss">動 /práspər/</span>.</span> <span class="s" id="s32" data-text="Visitors surged into the tent until a teacher intervened."><a class="num" href="#j32">32</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Visitors <strong class="vocab">surged</strong><span class="gloss">動 /sə́ːrdʒ/</span> into the tent until a teacher <strong class="vocab">intervened</strong><span class="gloss">動 /ìntərvíːn/</span>.</span> <span class="s" id="s33" data-text="She inserted a marker into the soil, and a truck overtook them on the road."><a class="num" href="#j33">33</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>She <strong class="vocab">inserted</strong><span class="gloss">動 /insə́ːrt/</span> a marker into the soil, and a truck <strong class="vocab">overtook</strong><span class="gloss">動 /òuvərtéik/</span> them on the road.</span> <span class="s" id="s34" data-text="A rope snapped, and someone had carved a face into the rock."><a class="num" href="#j34">34</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A rope <strong class="vocab">snapped</strong><span class="gloss">動 /snǽp/</span>, and someone had <strong class="vocab">carved</strong><span class="gloss">動 /káːrv/</span> a face into the rock.</span> <span class="s" id="s35" data-text="Ken was addicted to old maps, and nobody condemned his mistake."><a class="num" href="#j35">35</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Ken was <strong class="vocab">addicted</strong><span class="gloss">動 /ədíkt/</span> to old maps, and nobody <strong class="vocab">condemned</strong><span class="gloss">動 /kəndém/</span> his mistake.</span> <span class="s" id="s36" data-text="A court once convicted a thief of selling relics, but no one here dictated what to think."><a class="num" href="#j36">36</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A court once <strong class="vocab">convicted</strong><span class="gloss">動 /kənvíkt/</span> a thief of selling relics, but no one here <strong class="vocab">dictated</strong><span class="gloss">動 /díkteit/</span> what to think.</span> <span class="s" id="s37" data-text="A doctor prescribed rest, because heat can inhibit work."><a class="num" href="#j37">37</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A doctor <strong class="vocab">prescribed</strong><span class="gloss">動 /priskráib/</span> rest, because heat can <strong class="vocab">inhibit</strong><span class="gloss">動 /inhíbit/</span> work.</span> <span class="s" id="s38" data-text="A goat had strayed into the site, and dogs roamed the hill."><a class="num" href="#j38">38</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A goat had <strong class="vocab">strayed</strong><span class="gloss">動 /stréi/</span> into the site, and dogs <strong class="vocab">roamed</strong><span class="gloss">動 /róum/</span> the hill.</span> <span class="s" id="s39" data-text="A fence enclosed the area, and they executed the plan carefully."><a class="num" href="#j39">39</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A fence <strong class="vocab">enclosed</strong><span class="gloss">動 /inklóuz/</span> the area, and they <strong class="vocab">executed</strong><span class="gloss">動 /éksikjùːt/</span> the plan carefully.</span> <span class="s" id="s40" data-text="Two events coincided, and the report lagged behind."><a class="num" href="#j40">40</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Two events <strong class="vocab">coincided</strong><span class="gloss">動 /kòuinsáid/</span>, and the report <strong class="vocab">lagged</strong><span class="gloss">動 /lǽg/</span> behind.</span> <span class="s" id="s41" data-text="Dust clung to her boots."><a class="num" href="#j41">41</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Dust <strong class="vocab">clung</strong><span class="gloss">動 /klíŋ/</span> to her boots.</span> <span class="s" id="s42" data-text="She erased a line, ground some clay, and knitted in the evening."><a class="num" href="#j42">42</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>She <strong class="vocab">erased</strong><span class="gloss">動 /iréis/</span> a line, <strong class="vocab">ground</strong><span class="gloss">動 /gráind/</span> some clay, and <strong class="vocab">knitted</strong><span class="gloss">動 /nít/</span> in the evening.</span> <span class="s" id="s43" data-text="She inquired about the bus, and nobody betrayed the team."><a class="num" href="#j43">43</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>She <strong class="vocab">inquired</strong><span class="gloss">動 /inkwáiər/</span> about the bus, and nobody <strong class="vocab">betrayed</strong><span class="gloss">動 /bitréi/</span> the team.</span> <span class="s" id="s44" data-text="Water leaked from the tank, a cup smashed, and a ball bounced away."><a class="num" href="#j44">44</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Water <strong class="vocab">leaked</strong><span class="gloss">動 /líːk/</span> from the tank, a cup <strong class="vocab">smashed</strong><span class="gloss">動 /smǽʃ/</span>, and a ball <strong class="vocab">bounced</strong><span class="gloss">動 /báuns/</span> away.</span> <span class="s" id="s45" data-text="The camp sprawled across the field, and they conversed in simple English."><a class="num" href="#j45">45</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The camp <strong class="vocab">sprawled</strong><span class="gloss">動 /sprɔ́ːl/</span> across the field, and they <strong class="vocab">conversed</strong><span class="gloss">動 /kənvə́ːrs/</span> in simple English.</span> <span class="s" id="s46" data-text="Ken recited a poem, and the leader said, &quot;Do not disregard small finds.&quot;"><a class="num" href="#j46">46</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Ken <strong class="vocab">recited</strong><span class="gloss">動 /risáit/</span> a poem, and the leader said, "Do not <strong class="vocab">disregard</strong><span class="gloss">動 /dìsrigáːrd/</span> small finds."</span> <span class="s" id="s47" data-text="The leader frowned, and the music evoked an old memory."><a class="num" href="#j47">47</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The leader <strong class="vocab">frowned</strong><span class="gloss">動 /fráun/</span>, and the music <strong class="vocab">evoked</strong><span class="gloss">動 /ivóuk/</span> an old memory.</span> <span class="s" id="s48" data-text="Hina pledged to return, aspired to study more, and contemplated her future."><a class="num" href="#j48">48</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Hina <strong class="vocab">pledged</strong><span class="gloss">動 /plédʒ/</span> to return, <strong class="vocab">aspired</strong><span class="gloss">動 /əspáiər/</span> to study more, and <strong class="vocab">contemplated</strong><span class="gloss">動 /kántəmplèit/</span> her future.</span></p>
+      <div class="ja-block">
+      <div class="ja-row" id="j30"><a class="ln" href="#s30">30</a><p>2つの大学が<strong>共同して働き</strong>、太陽は激しい熱を<strong>及ぼした</strong>。</p></div>
+      <div class="ja-row" id="j31"><a class="ln" href="#s31">31</a><p>ヒナは絵を描くことに<strong>秀でて</strong>おり、計画は<strong>栄えた</strong>。</p></div>
+      <div class="ja-row" id="j32"><a class="ln" href="#s32">32</a><p>訪問者がテントに<strong>殺到し</strong>、ついに先生が<strong>介入した</strong>。</p></div>
+      <div class="ja-row" id="j33"><a class="ln" href="#s33">33</a><p>彼女は土に目印を<strong>挿入し</strong>、道路でトラックが二人を<strong>追い抜いた</strong>。</p></div>
+      <div class="ja-row" id="j34"><a class="ln" href="#s34">34</a><p>ロープが<strong>パチンと切れ</strong>、誰かが岩に顔を<strong>彫って</strong>いた。</p></div>
+      <div class="ja-row" id="j35"><a class="ln" href="#s35">35</a><p>ケンは古地図に<strong>中毒</strong>で、誰も彼の失敗を<strong>非難し</strong>なかった。</p></div>
+      <div class="ja-row" id="j36"><a class="ln" href="#s36">36</a><p>法廷はかつて遺物を売った泥棒に<strong>有罪を宣告した</strong>が、ここでは誰も考えを<strong>指図し</strong>なかった。</p></div>
+      <div class="ja-row" id="j37"><a class="ln" href="#s37">37</a><p>医師は休養を<strong>処方した</strong>。暑さは作業を<strong>抑制する</strong>ことがあるからだ。</p></div>
+      <div class="ja-row" id="j38"><a class="ln" href="#s38">38</a><p>ヤギが現場に<strong>迷い込み</strong>、犬が丘を<strong>歩き回って</strong>いた。</p></div>
+      <div class="ja-row" id="j39"><a class="ln" href="#s39">39</a><p>柵が区域を<strong>取り囲み</strong>、彼らは計画を慎重に<strong>実行した</strong>。</p></div>
+      <div class="ja-row" id="j40"><a class="ln" href="#s40">40</a><p>2つの出来事が<strong>同時に起こり</strong>、報告は<strong>遅れた</strong>。</p></div>
+      <div class="ja-row" id="j41"><a class="ln" href="#s41">41</a><p>ほこりが彼女のブーツに<strong>くっついた</strong>。</p></div>
+      <div class="ja-row" id="j42"><a class="ln" href="#s42">42</a><p>彼女は線を<strong>消し</strong>、粘土を<strong>ひき</strong>、夕方には<strong>編み物をした</strong>。</p></div>
+      <div class="ja-row" id="j43"><a class="ln" href="#s43">43</a><p>彼女はバスについて<strong>尋ね</strong>、誰もチームを<strong>裏切ら</strong>なかった。</p></div>
+      <div class="ja-row" id="j44"><a class="ln" href="#s44">44</a><p>タンクから水が<strong>漏れ</strong>、カップが<strong>粉々に壊れ</strong>、ボールが<strong>跳ねて</strong>いった。</p></div>
+      <div class="ja-row" id="j45"><a class="ln" href="#s45">45</a><p>野営地は畑一面に<strong>不規則に広がり</strong>、彼らは簡単な英語で<strong>会話をした</strong>。</p></div>
+      <div class="ja-row" id="j46"><a class="ln" href="#s46">46</a><p>ケンは詩を<strong>暗唱し</strong>、隊長は「小さな発見を<strong>無視する</strong>な」と言った。</p></div>
+      <div class="ja-row" id="j47"><a class="ln" href="#s47">47</a><p>隊長は<strong>眉をひそめ</strong>、音楽が古い記憶を<strong>呼び起こした</strong>。</p></div>
+      <div class="ja-row" id="j48"><a class="ln" href="#s48">48</a><p>ヒナは戻ると<strong>誓い</strong>、もっと学びたいと<strong>熱望し</strong>、自分の将来を<strong>熟考した</strong>。</p></div>
+      </div>
+    </section>
+
+
+    <section class="scene" id="scene-4">
+      <div class="scene-head">
+        <span class="scene-tag">Scene 04</span>
+        <h2>谷の記憶</h2>
+        <button type="button" class="scene-play" data-scene="4">🔊 場面を聞く</button>
+      </div>
+      <p class="en-paragraph"><span class="s" id="s49" data-text="The dancer moved with grace, and in history they studied the Enlightenment."><a class="num" href="#j49">49</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The dancer moved with <strong class="vocab">grace</strong><span class="gloss">名 /gréis/</span>, and in history they studied the <strong class="vocab">Enlightenment</strong><span class="gloss">名 /inláitnmənt/</span>.</span> <span class="s" id="s50" data-text="Commerce built this city, and she wrote a draft of the report."><a class="num" href="#j50">50</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button><strong class="vocab">Commerce</strong><span class="gloss">名 /kámərs/</span> built this city, and she wrote a <strong class="vocab">draft</strong><span class="gloss">名 /drǽft/</span> of the report.</span> <span class="s" id="s51" data-text="A barrel of water stood outside, timber was scarce, and every garment was made from thick thread."><a class="num" href="#j51">51</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A <strong class="vocab">barrel</strong><span class="gloss">名 /bǽrəl/</span> of water stood outside, <strong class="vocab">timber</strong><span class="gloss">名 /tímbər/</span> was scarce, and every <strong class="vocab">garment</strong><span class="gloss">名 /gáːrmənt/</span> was made from thick <strong class="vocab">thread</strong><span class="gloss">名 /θréd/</span>.</span> <span class="s" id="s52" data-text="The cabinet met in the capital, and the bureau approved their permit."><a class="num" href="#j52">52</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The <strong class="vocab">cabinet</strong><span class="gloss">名 /kǽbənət/</span> met in the capital, and the <strong class="vocab">bureau</strong><span class="gloss">名 /bjúərou/</span> approved their permit.</span> <span class="s" id="s53" data-text="The region had wide autonomy, and the war&#x27;s toll was recorded on a wall."><a class="num" href="#j53">53</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The region had wide <strong class="vocab">autonomy</strong><span class="gloss">名 /ɔːtánəmi/</span>, and the war's <strong class="vocab">toll</strong><span class="gloss">名 /tóul/</span> was recorded on a wall.</span> <span class="s" id="s54" data-text="Their discourse lasted an hour, and one superstition said the site was cursed."><a class="num" href="#j54">54</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Their <strong class="vocab">discourse</strong><span class="gloss">名 /dískɔːrs/</span> lasted an hour, and one <strong class="vocab">superstition</strong><span class="gloss">名 /sùːpərstíʃən/</span> said the site was cursed.</span> <span class="s" id="s55" data-text="She caught a glimpse of the sea, and simple arithmetic solved the problem."><a class="num" href="#j55">55</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>She caught a <strong class="vocab">glimpse</strong><span class="gloss">名 /glímps/</span> of the sea, and simple <strong class="vocab">arithmetic</strong><span class="gloss">名 /əríθmətìk/</span> solved the problem.</span> <span class="s" id="s56" data-text="The glossary at the back helped, and the archive held nine hundred photos."><a class="num" href="#j56">56</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The <strong class="vocab">glossary</strong><span class="gloss">名 /glásəri/</span> at the back helped, and the <strong class="vocab">archive</strong><span class="gloss">名 /áːrkaiv/</span> held nine hundred photos.</span> <span class="s" id="s57" data-text="Language is a legacy, and anthropology taught her to listen."><a class="num" href="#j57">57</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Language is a <strong class="vocab">legacy</strong><span class="gloss">名 /légəsi/</span>, and <strong class="vocab">anthropology</strong><span class="gloss">名 /æ̀nθrəpálədʒi/</span> taught her to listen.</span> <span class="s" id="s58" data-text="Nobody showed rage, only quiet sorrow."><a class="num" href="#j58">58</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Nobody showed <strong class="vocab">rage</strong><span class="gloss">名 /réidʒ/</span>, only quiet <strong class="vocab">sorrow</strong><span class="gloss">名 /sárou/</span>.</span> <span class="s" id="s59" data-text="A psychiatrist visited the camp once, and the hospital ward was clean."><a class="num" href="#j59">59</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A <strong class="vocab">psychiatrist</strong><span class="gloss">名 /saikáiətrist/</span> visited the camp once, and the hospital <strong class="vocab">ward</strong><span class="gloss">名 /wɔ́ːrd/</span> was clean.</span> <span class="s" id="s60" data-text="A market stall sold bread, and a flame rose from the stove."><a class="num" href="#j60">60</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A market <strong class="vocab">stall</strong><span class="gloss">名 /stɔ́ːl/</span> sold bread, and a <strong class="vocab">flame</strong><span class="gloss">名 /fléim/</span> rose from the stove.</span> <span class="s" id="s61" data-text="Moisture damaged the paper, and the irony was clear."><a class="num" href="#j61">61</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button><strong class="vocab">Moisture</strong><span class="gloss">名 /mɔ́istʃər/</span> damaged the paper, and the <strong class="vocab">irony</strong><span class="gloss">名 /áiərəni/</span> was clear.</span> <span class="s" id="s62" data-text="A warrior&#x27;s helmet appeared, and astronomy explained the old calendar."><a class="num" href="#j62">62</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A <strong class="vocab">warrior</strong><span class="gloss">名 /wɔ́ːriər/</span>'s helmet appeared, and <strong class="vocab">astronomy</strong><span class="gloss">名 /əstránəmi/</span> explained the old calendar.</span> <span class="s" id="s63" data-text="A probe photographed the valley from space, and the altitude was 1,200 meters."><a class="num" href="#j63">63</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A <strong class="vocab">probe</strong><span class="gloss">名 /próub/</span> photographed the valley from space, and the <strong class="vocab">altitude</strong><span class="gloss">名 /ǽltətjùːd/</span> was 1,200 meters.</span> <span class="s" id="s64" data-text="A doctor removed a small tumor from a villager, and the camera had a defect."><a class="num" href="#j64">64</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A doctor removed a small <strong class="vocab">tumor</strong><span class="gloss">名 /tjúːmər/</span> from a villager, and the camera had a <strong class="vocab">defect</strong><span class="gloss">名 /díːfekt/</span>.</span> <span class="s" id="s65" data-text="Sanitation improved after 1960, and longevity rose."><a class="num" href="#j65">65</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button><strong class="vocab">Sanitation</strong><span class="gloss">名 /sæ̀nətéiʃən/</span> improved after 1960, and <strong class="vocab">longevity</strong><span class="gloss">名 /landʒévəti/</span> rose.</span> <span class="s" id="s66" data-text="The scope of the project widened, and public sentiment supported them."><a class="num" href="#j66">66</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The <strong class="vocab">scope</strong><span class="gloss">名 /skóup/</span> of the project widened, and public <strong class="vocab">sentiment</strong><span class="gloss">名 /séntəmənt/</span> supported them.</span></p>
+      <div class="ja-block">
+      <div class="ja-row" id="j49"><a class="ln" href="#s49">49</a><p>踊り手は<strong>優雅</strong>に動き、歴史では<strong>啓蒙</strong>思想を学んだ。</p></div>
+      <div class="ja-row" id="j50"><a class="ln" href="#s50">50</a><p><strong>商業</strong>がこの都市を作り、彼女は報告の<strong>下書き</strong>を書いた。</p></div>
+      <div class="ja-row" id="j51"><a class="ln" href="#s51">51</a><p>水の<strong>たる</strong>が外に置かれ、<strong>木材</strong>は乏しく、どの<strong>衣服</strong>も太い<strong>糸</strong>から作られていた。</p></div>
+      <div class="ja-row" id="j52"><a class="ln" href="#s52">52</a><p><strong>内閣</strong>が首都で開かれ、<strong>局</strong>が彼らの許可を承認した。</p></div>
+      <div class="ja-row" id="j53"><a class="ln" href="#s53">53</a><p>その地方は広い<strong>自治</strong>を持ち、戦争の<strong>犠牲者数</strong>が壁に記録されていた。</p></div>
+      <div class="ja-row" id="j54"><a class="ln" href="#s54">54</a><p>彼らの<strong>話し合い</strong>は1時間続き、ある<strong>迷信</strong>は遺跡が呪われていると言った。</p></div>
+      <div class="ja-row" id="j55"><a class="ln" href="#s55">55</a><p>彼女は海を<strong>ちらりと見</strong>、簡単な<strong>計算</strong>が問題を解決した。</p></div>
+      <div class="ja-row" id="j56"><a class="ln" href="#s56">56</a><p>巻末の<strong>用語集</strong>が役に立ち、<strong>記録文書</strong>には900枚の写真があった。</p></div>
+      <div class="ja-row" id="j57"><a class="ln" href="#s57">57</a><p>言語は<strong>遺産</strong>であり、<strong>人類学</strong>は彼女に聞くことを教えた。</p></div>
+      <div class="ja-row" id="j58"><a class="ln" href="#s58">58</a><p>誰も<strong>激怒</strong>を見せず、静かな<strong>悲しみ</strong>だけがあった。</p></div>
+      <div class="ja-row" id="j59"><a class="ln" href="#s59">59</a><p><strong>精神科医</strong>が一度野営地を訪れ、病院の<strong>病棟</strong>は清潔だった。</p></div>
+      <div class="ja-row" id="j60"><a class="ln" href="#s60">60</a><p>市場の<strong>露店</strong>がパンを売り、ストーブから<strong>炎</strong>が上がった。</p></div>
+      <div class="ja-row" id="j61"><a class="ln" href="#s61">61</a><p><strong>湿気</strong>が紙を傷め、その<strong>皮肉</strong>は明らかだった。</p></div>
+      <div class="ja-row" id="j62"><a class="ln" href="#s62">62</a><p><strong>戦士</strong>のかぶとが現れ、<strong>天文学</strong>が古い暦を説明した。</p></div>
+      <div class="ja-row" id="j63"><a class="ln" href="#s63">63</a><p><strong>探査機</strong>が宇宙から谷を撮影し、<strong>標高</strong>は1200メートルだった。</p></div>
+      <div class="ja-row" id="j64"><a class="ln" href="#s64">64</a><p>医師が村人から小さな<strong>腫瘍</strong>を取り除き、カメラには<strong>欠陥</strong>があった。</p></div>
+      <div class="ja-row" id="j65"><a class="ln" href="#s65">65</a><p>1960年以降<strong>公衆衛生</strong>が改善し、<strong>寿命</strong>が延びた。</p></div>
+      <div class="ja-row" id="j66"><a class="ln" href="#s66">66</a><p>計画の<strong>範囲</strong>は広がり、世間の<strong>感情</strong>は彼らを支持した。</p></div>
+      </div>
+    </section>
+
+
+    <section class="scene" id="scene-5">
+      <div class="scene-head">
+        <span class="scene-tag">Scene 05</span>
+        <h2>人と天気</h2>
+        <button type="button" class="scene-play" data-scene="5">🔊 場面を聞く</button>
+      </div>
+      <p class="en-paragraph"><span class="s" id="s67" data-text="Her theory was plausible, and the old man was vigorous."><a class="num" href="#j67">67</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Her theory was <strong class="vocab">plausible</strong><span class="gloss">形 /plɔ́ːzəbl/</span>, and the old man was <strong class="vocab">vigorous</strong><span class="gloss">形 /vígərəs/</span>.</span> <span class="s" id="s68" data-text="The statue looked masculine, and the schedule was rigid."><a class="num" href="#j68">68</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The statue looked <strong class="vocab">masculine</strong><span class="gloss">形 /mǽskjulin/</span>, and the schedule was <strong class="vocab">rigid</strong><span class="gloss">形 /rídʒid/</span>.</span> <span class="s" id="s69" data-text="Weather was adverse, but her argument was coherent."><a class="num" href="#j69">69</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Weather was <strong class="vocab">adverse</strong><span class="gloss">形 /ædvə́ːrs/</span>, but her argument was <strong class="vocab">coherent</strong><span class="gloss">形 /kouhíərənt/</span>.</span> <span class="s" id="s70" data-text="A literal translation failed, and the border seemed arbitrary."><a class="num" href="#j70">70</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A <strong class="vocab">literal</strong><span class="gloss">形 /lítərəl/</span> translation failed, and the border seemed <strong class="vocab">arbitrary</strong><span class="gloss">形 /áːrbətrèri/</span>.</span> <span class="s" id="s71" data-text="The donor stayed anonymous, and an antique lamp lit the tent."><a class="num" href="#j71">71</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The donor stayed <strong class="vocab">anonymous</strong><span class="gloss">形 /ənánəməs/</span>, and an <strong class="vocab">antique</strong><span class="gloss">形 /æntíːk/</span> lamp lit the tent.</span> <span class="s" id="s72" data-text="Nothing is eternal, and her English was intermediate."><a class="num" href="#j72">72</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Nothing is <strong class="vocab">eternal</strong><span class="gloss">形 /itə́ːrnl/</span>, and her English was <strong class="vocab">intermediate</strong><span class="gloss">形 /ìntərmíːdiət/</span>.</span> <span class="s" id="s73" data-text="No one felt subordinate, though the sky was gloomy."><a class="num" href="#j73">73</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>No one felt <strong class="vocab">subordinate</strong><span class="gloss">形 /səbɔ́ːrdənət/</span>, though the sky was <strong class="vocab">gloomy</strong><span class="gloss">形 /glúːmi/</span>.</span> <span class="s" id="s74" data-text="Thermal cameras helped, and a faint line appeared."><a class="num" href="#j74">74</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button><strong class="vocab">Thermal</strong><span class="gloss">形 /θə́ːrml/</span> cameras helped, and a <strong class="vocab">faint</strong><span class="gloss">形 /féint/</span> line appeared.</span> <span class="s" id="s75" data-text="She was naive at first, and Ken was apt to forget things."><a class="num" href="#j75">75</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>She was <strong class="vocab">naive</strong><span class="gloss">形 /naiíːv/</span> at first, and Ken was <strong class="vocab">apt</strong><span class="gloss">形 /ǽpt/</span> to forget things.</span> <span class="s" id="s76" data-text="Nobody was arrogant, Hina was an extrovert, the red tent was conspicuous, and the pot was intact."><a class="num" href="#j76">76</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Nobody was <strong class="vocab">arrogant</strong><span class="gloss">形 /ǽrəgənt/</span>, Hina was an <strong class="vocab">extrovert</strong><span class="gloss">形 /ékstrəvə̀ːrt/</span>, the red tent was <strong class="vocab">conspicuous</strong><span class="gloss">形 /kənspíkjuəs/</span>, and the pot was <strong class="vocab">intact</strong><span class="gloss">形 /intǽkt/</span>.</span></p>
+      <div class="ja-block">
+      <div class="ja-row" id="j67"><a class="ln" href="#s67">67</a><p>彼女の説は<strong>もっともらしく</strong>、その老人は<strong>精力的</strong>だった。</p></div>
+      <div class="ja-row" id="j68"><a class="ln" href="#s68">68</a><p>像は<strong>男らしく</strong>見え、日程は<strong>厳しかった</strong>。</p></div>
+      <div class="ja-row" id="j69"><a class="ln" href="#s69">69</a><p>天気は<strong>不都合</strong>だったが、彼女の議論は<strong>一貫して</strong>いた。</p></div>
+      <div class="ja-row" id="j70"><a class="ln" href="#s70">70</a><p><strong>文字どおりの</strong>翻訳は失敗し、その国境は<strong>恣意的</strong>に見えた。</p></div>
+      <div class="ja-row" id="j71"><a class="ln" href="#s71">71</a><p>寄付者は<strong>匿名</strong>のままで、<strong>骨董の</strong>ランプがテントを照らした。</p></div>
+      <div class="ja-row" id="j72"><a class="ln" href="#s72">72</a><p><strong>永遠の</strong>ものはなく、彼女の英語は<strong>中級</strong>だった。</p></div>
+      <div class="ja-row" id="j73"><a class="ln" href="#s73">73</a><p>空は<strong>陰気</strong>だったが、誰も<strong>下位だ</strong>とは感じなかった。</p></div>
+      <div class="ja-row" id="j74"><a class="ln" href="#s74">74</a><p><strong>熱</strong>カメラが役に立ち、<strong>かすかな</strong>線が現れた。</p></div>
+      <div class="ja-row" id="j75"><a class="ln" href="#s75">75</a><p>彼女は最初<strong>お人よし</strong>で、ケンは物を忘れる<strong>傾向があった</strong>。</p></div>
+      <div class="ja-row" id="j76"><a class="ln" href="#s76">76</a><p>誰も<strong>傲慢</strong>ではなく、ヒナは<strong>外向的</strong>で、赤いテントは<strong>目立ち</strong>、壺は<strong>損なわれていなかった</strong>。</p></div>
+      </div>
+    </section>
+
+
+    <section class="scene" id="scene-6">
+      <div class="scene-head">
+        <span class="scene-tag">Scene 06</span>
+        <h2>発見</h2>
+        <button type="button" class="scene-play" data-scene="6">🔊 場面を聞く</button>
+      </div>
+      <p class="en-paragraph"><span class="s" id="s77" data-text="The statue embodied a god, and lamps illuminated the trench."><a class="num" href="#j77">77</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The statue <strong class="vocab">embodied</strong><span class="gloss">動 /imbádi/</span> a god, and lamps <strong class="vocab">illuminated</strong><span class="gloss">動 /ilúːmənèit/</span> the trench.</span> <span class="s" id="s78" data-text="Ken consoled a tired member."><a class="num" href="#j78">78</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Ken <strong class="vocab">consoled</strong><span class="gloss">動 /kənsóul/</span> a tired member.</span> <span class="s" id="s79" data-text="They verified every date and disclosed the results."><a class="num" href="#j79">79</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>They <strong class="vocab">verified</strong><span class="gloss">動 /vérəfài/</span> every date and <strong class="vocab">disclosed</strong><span class="gloss">動 /disklóuz/</span> the results.</span> <span class="s" id="s80" data-text="She stacked the boxes, and the Earth rotates whether we notice or not."><a class="num" href="#j80">80</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>She <strong class="vocab">stacked</strong><span class="gloss">動 /stǽk/</span> the boxes, and the Earth <strong class="vocab">rotates</strong><span class="gloss">動 /róuteit/</span> whether we notice or not.</span> <span class="s" id="s81" data-text="Budget constrained them, and rain hindered progress."><a class="num" href="#j81">81</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Budget <strong class="vocab">constrained</strong><span class="gloss">動 /kənstréin/</span> them, and rain <strong class="vocab">hindered</strong><span class="gloss">動 /híndər/</span> progress.</span> <span class="s" id="s82" data-text="The wall had withstood nine hundred years."><a class="num" href="#j82">82</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The wall had <strong class="vocab">withstood</strong><span class="gloss">動 /wiðstǽnd/</span> nine hundred years.</span> <span class="s" id="s83" data-text="She tweeted a photo, and dust made her sneeze."><a class="num" href="#j83">83</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>She <strong class="vocab">tweeted</strong><span class="gloss">動 /twíːt/</span> a photo, and dust made her <strong class="vocab">sneeze</strong><span class="gloss">動 /sníːz/</span>.</span> <span class="s" id="s84" data-text="The volcano had erupted in 1783, and heat blurred the horizon."><a class="num" href="#j84">84</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The volcano had <strong class="vocab">erupted</strong><span class="gloss">動 /irʌ́pt/</span> in 1783, and heat <strong class="vocab">blurred</strong><span class="gloss">動 /blə́ːr/</span> the horizon.</span> <span class="s" id="s85" data-text="Two maps overlapped, and a coin was embedded in the wall."><a class="num" href="#j85">85</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Two maps <strong class="vocab">overlapped</strong><span class="gloss">動 /òuvərlǽp/</span>, and a coin was <strong class="vocab">embedded</strong><span class="gloss">動 /imbéd/</span> in the wall.</span> <span class="s" id="s86" data-text="Machines displaced workers, and the news rendered them speechless."><a class="num" href="#j86">86</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Machines <strong class="vocab">displaced</strong><span class="gloss">動 /displéis/</span> workers, and the news <strong class="vocab">rendered</strong><span class="gloss">動 /réndər/</span> them speechless.</span> <span class="s" id="s87" data-text="She plunged her hand into the water, and nobody surrendered to tiredness."><a class="num" href="#j87">87</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>She <strong class="vocab">plunged</strong><span class="gloss">動 /plʌ́ndʒ/</span> her hand into the water, and nobody <strong class="vocab">surrendered</strong><span class="gloss">動 /səréndər/</span> to tiredness.</span> <span class="s" id="s88" data-text="He plugged in the light, and a pump sucked water out."><a class="num" href="#j88">88</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>He <strong class="vocab">plugged in</strong><span class="gloss">動 /plʌ́g/</span> the light, and a pump <strong class="vocab">sucked</strong><span class="gloss">動 /sʌ́k/</span> water out.</span> <span class="s" id="s89" data-text="Nobody mocked or teased anyone, and music soothed them."><a class="num" href="#j89">89</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Nobody <strong class="vocab">mocked</strong><span class="gloss">動 /mák/</span> or <strong class="vocab">teased</strong><span class="gloss">動 /tíːz/</span> anyone, and music <strong class="vocab">soothed</strong><span class="gloss">動 /súːð/</span> them.</span> <span class="s" id="s90" data-text="Mud stained her shirt, and locals did not shun strangers."><a class="num" href="#j90">90</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Mud <strong class="vocab">stained</strong><span class="gloss">動 /stéin/</span> her shirt, and locals did not <strong class="vocab">shun</strong><span class="gloss">動 /ʃʌ́n/</span> strangers.</span> <span class="s" id="s91" data-text="She stumbled on a stone, and her face flushed."><a class="num" href="#j91">91</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>She <strong class="vocab">stumbled</strong><span class="gloss">動 /stʌ́mbl/</span> on a stone, and her face <strong class="vocab">flushed</strong><span class="gloss">動 /flʌ́ʃ/</span>.</span> <span class="s" id="s92" data-text="Noise can impair hearing. &quot;I presume you are right,&quot; she said."><a class="num" href="#j92">92</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Noise can <strong class="vocab">impair</strong><span class="gloss">動 /impéər/</span> hearing. "I <strong class="vocab">presume</strong><span class="gloss">動 /prizúːm/</span> you are right," she said.</span> <span class="s" id="s93" data-text="Ken contended that the date was later, and a truck roared past."><a class="num" href="#j93">93</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Ken <strong class="vocab">contended</strong><span class="gloss">動 /kənténd/</span> that the date was later, and a truck <strong class="vocab">roared</strong><span class="gloss">動 /rɔ́ːr/</span> past.</span> <span class="s" id="s94" data-text="One question haunted her until a phone call diverted her attention."><a class="num" href="#j94">94</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>One question <strong class="vocab">haunted</strong><span class="gloss">動 /hɔ́ːnt/</span> her until a phone call <strong class="vocab">diverted</strong><span class="gloss">動 /divə́ːrt/</span> her attention.</span> <span class="s" id="s95" data-text="A long summer awaited them, and she went to fetch water."><a class="num" href="#j95">95</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A long summer <strong class="vocab">awaited</strong><span class="gloss">動 /əwéit/</span> them, and she went to <strong class="vocab">fetch</strong><span class="gloss">動 /fétʃ/</span> water.</span> <span class="s" id="s96" data-text="One goal unified the team; they inspected every box, and the job entails patience."><a class="num" href="#j96">96</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>One goal <strong class="vocab">unified</strong><span class="gloss">動 /júːnəfài/</span> the team; they <strong class="vocab">inspected</strong><span class="gloss">動 /inspékt/</span> every box, and the job <strong class="vocab">entails</strong><span class="gloss">動 /intéil/</span> patience.</span></p>
+      <div class="ja-block">
+      <div class="ja-row" id="j77"><a class="ln" href="#s77">77</a><p>像は神を<strong>具現し</strong>、ランプが溝を<strong>照らした</strong>。</p></div>
+      <div class="ja-row" id="j78"><a class="ln" href="#s78">78</a><p>ケンは疲れた仲間を<strong>慰めた</strong>。</p></div>
+      <div class="ja-row" id="j79"><a class="ln" href="#s79">79</a><p>彼らはすべての日付を<strong>確認し</strong>、結果を<strong>公表した</strong>。</p></div>
+      <div class="ja-row" id="j80"><a class="ln" href="#s80">80</a><p>彼女は箱を<strong>積み</strong>、地球は気づこうと気づくまいと<strong>回転する</strong>。</p></div>
+      <div class="ja-row" id="j81"><a class="ln" href="#s81">81</a><p>予算が彼らを<strong>縛り</strong>、雨が進行を<strong>妨げた</strong>。</p></div>
+      <div class="ja-row" id="j82"><a class="ln" href="#s82">82</a><p>その壁は900年に<strong>耐えて</strong>きた。</p></div>
+      <div class="ja-row" id="j83"><a class="ln" href="#s83">83</a><p>彼女は写真を<strong>ツイートし</strong>、ほこりで<strong>くしゃみをした</strong>。</p></div>
+      <div class="ja-row" id="j84"><a class="ln" href="#s84">84</a><p>その火山は1783年に<strong>噴火して</strong>おり、熱が地平線を<strong>ぼかした</strong>。</p></div>
+      <div class="ja-row" id="j85"><a class="ln" href="#s85">85</a><p>2枚の地図が<strong>重なり</strong>、硬貨が壁に<strong>埋め込まれて</strong>いた。</p></div>
+      <div class="ja-row" id="j86"><a class="ln" href="#s86">86</a><p>機械が労働者に<strong>取って代わり</strong>、その知らせは彼らを言葉もない状態に<strong>した</strong>。</p></div>
+      <div class="ja-row" id="j87"><a class="ln" href="#s87">87</a><p>彼女は水に手を<strong>突っ込み</strong>、誰も疲れに<strong>屈し</strong>なかった。</p></div>
+      <div class="ja-row" id="j88"><a class="ln" href="#s88">88</a><p>彼は明かりの<strong>プラグを差し込み</strong>、ポンプが水を<strong>吸い</strong>出した。</p></div>
+      <div class="ja-row" id="j89"><a class="ln" href="#s89">89</a><p>誰も誰かを<strong>ばかにし</strong>たり<strong>からかっ</strong>たりせず、音楽が彼らを<strong>なだめた</strong>。</p></div>
+      <div class="ja-row" id="j90"><a class="ln" href="#s90">90</a><p>泥が彼女のシャツを<strong>汚し</strong>、地元の人はよそ者を<strong>避け</strong>なかった。</p></div>
+      <div class="ja-row" id="j91"><a class="ln" href="#s91">91</a><p>彼女は石に<strong>つまずき</strong>、顔が<strong>紅潮した</strong>。</p></div>
+      <div class="ja-row" id="j92"><a class="ln" href="#s92">92</a><p>騒音は聴力を<strong>損なう</strong>ことがある。「あなたが正しいと<strong>思う</strong>」と彼女は言った。</p></div>
+      <div class="ja-row" id="j93"><a class="ln" href="#s93">93</a><p>ケンは日付はもっと後だと<strong>主張し</strong>、トラックが<strong>うなり</strong>ながら通り過ぎた。</p></div>
+      <div class="ja-row" id="j94"><a class="ln" href="#s94">94</a><p>1つの問いが彼女に<strong>つきまとい</strong>、電話が注意を<strong>そらした</strong>。</p></div>
+      <div class="ja-row" id="j95"><a class="ln" href="#s95">95</a><p>長い夏が彼らを<strong>待って</strong>おり、彼女は水を<strong>取りに行った</strong>。</p></div>
+      <div class="ja-row" id="j96"><a class="ln" href="#s96">96</a><p>1つの目標がチームを<strong>統合した</strong>。彼らはすべての箱を<strong>点検した</strong>。この仕事は忍耐を<strong>伴う</strong>。</p></div>
+      </div>
+    </section>
+
+
+    <section class="scene" id="scene-7">
+      <div class="scene-head">
+        <span class="scene-tag">Scene 07</span>
+        <h2>支える人たち</h2>
+        <button type="button" class="scene-play" data-scene="7">🔊 場面を聞く</button>
+      </div>
+      <p class="en-paragraph"><span class="s" id="s97" data-text="Their tactics were simple, and the dig was a feat."><a class="num" href="#j97">97</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Their <strong class="vocab">tactics</strong><span class="gloss">名 /tǽktiks/</span> were simple, and the dig was a <strong class="vocab">feat</strong><span class="gloss">名 /fíːt/</span>.</span> <span class="s" id="s98" data-text="The professor&#x27;s prestige helped, and she drew an analogy with a beehive."><a class="num" href="#j98">98</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The professor's <strong class="vocab">prestige</strong><span class="gloss">名 /prestíːʒ/</span> helped, and she drew an <strong class="vocab">analogy</strong><span class="gloss">名 /ənǽlədʒi/</span> with a beehive.</span> <span class="s" id="s99" data-text="Conscience guided them, and a textile fragment survived."><a class="num" href="#j99">99</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button><strong class="vocab">Conscience</strong><span class="gloss">名 /kánʃəns/</span> guided them, and a <strong class="vocab">textile</strong><span class="gloss">名 /tékstail/</span> fragment survived.</span> <span class="s" id="s100" data-text="The budget had a deficit, and a plague struck the region in 1350."><a class="num" href="#j100">100</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The budget had a <strong class="vocab">deficit</strong><span class="gloss">名 /défəsit/</span>, and a <strong class="vocab">plague</strong><span class="gloss">名 /pléig/</span> struck the region in 1350.</span> <span class="s" id="s101" data-text="Heat was the main hazard, and in biology they studied metabolism and paralysis."><a class="num" href="#j101">101</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Heat was the main <strong class="vocab">hazard</strong><span class="gloss">名 /hǽzərd/</span>, and in biology they studied <strong class="vocab">metabolism</strong><span class="gloss">名 /mətǽbəlìzm/</span> and <strong class="vocab">paralysis</strong><span class="gloss">名 /pərǽləsis/</span>.</span> <span class="s" id="s102" data-text="A grid divided the site, and an old carriage stood in the barn."><a class="num" href="#j102">102</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A <strong class="vocab">grid</strong><span class="gloss">名 /gríd/</span> divided the site, and an old <strong class="vocab">carriage</strong><span class="gloss">名 /kǽridʒ/</span> stood in the barn.</span> <span class="s" id="s103" data-text="Friction between two teams eased, and a rebel leader had once hidden here."><a class="num" href="#j103">103</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button><strong class="vocab">Friction</strong><span class="gloss">名 /fríkʃən/</span> between two teams eased, and a <strong class="vocab">rebel</strong><span class="gloss">名 /rébl/</span> leader had once hidden here.</span> <span class="s" id="s104" data-text="The regime fell in 1911, and one company had a monopoly on salt."><a class="num" href="#j104">104</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The <strong class="vocab">regime</strong><span class="gloss">名 /rəʒíːm/</span> fell in 1911, and one company had a <strong class="vocab">monopoly</strong><span class="gloss">名 /mənápəli/</span> on salt.</span> <span class="s" id="s105" data-text="Rice was the staple food; the shop sold merchandise to tourists, and one vendor spoke English."><a class="num" href="#j105">105</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Rice was the <strong class="vocab">staple</strong><span class="gloss">名 /stéipl/</span> food; the shop sold <strong class="vocab">merchandise</strong><span class="gloss">名 /mə́ːrtʃəndàiz/</span> to tourists, and one <strong class="vocab">vendor</strong><span class="gloss">名 /véndər/</span> spoke English.</span> <span class="s" id="s106" data-text="Their supervisor praised them, and her predecessor had left good notes."><a class="num" href="#j106">106</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Their <strong class="vocab">supervisor</strong><span class="gloss">名 /súːpərvàizər/</span> praised them, and her <strong class="vocab">predecessor</strong><span class="gloss">名 /prédəsèsər/</span> had left good notes.</span> <span class="s" id="s107" data-text="The museum&#x27;s personnel were kind, and a wooden vessel carried the stones."><a class="num" href="#j107">107</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The museum's <strong class="vocab">personnel</strong><span class="gloss">名 /pə̀ːrsənél/</span> were kind, and a wooden <strong class="vocab">vessel</strong><span class="gloss">名 /vésl/</span> carried the stones.</span> <span class="s" id="s108" data-text="Alcohol harms the liver, and the duration of the dig was six weeks."><a class="num" href="#j108">108</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Alcohol harms the <strong class="vocab">liver</strong><span class="gloss">名 /lívər/</span>, and the <strong class="vocab">duration</strong><span class="gloss">名 /djuréiʃən/</span> of the dig was six weeks.</span> <span class="s" id="s109" data-text="She received a certificate, and geometry explained the symmetry of the design."><a class="num" href="#j109">109</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>She received a <strong class="vocab">certificate</strong><span class="gloss">名 /sərtífikət/</span>, and <strong class="vocab">geometry</strong><span class="gloss">名 /dʒiámətri/</span> explained the <strong class="vocab">symmetry</strong><span class="gloss">名 /símətri/</span> of the design.</span> <span class="s" id="s110" data-text="She read a biography and one masterpiece of poetry with a simple rhyme."><a class="num" href="#j110">110</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>She read a <strong class="vocab">biography</strong><span class="gloss">名 /baiágrəfi/</span> and one <strong class="vocab">masterpiece</strong><span class="gloss">名 /mǽstərpìːs/</span> of poetry with a simple <strong class="vocab">rhyme</strong><span class="gloss">名 /ráim/</span>.</span> <span class="s" id="s111" data-text="The insurance premium was high, and a breakdown of the truck cost a day."><a class="num" href="#j111">111</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The insurance <strong class="vocab">premium</strong><span class="gloss">名 /príːmiəm/</span> was high, and a <strong class="vocab">breakdown</strong><span class="gloss">名 /bréikdàun/</span> of the truck cost a day.</span> <span class="s" id="s112" data-text="Their courtesy impressed the villagers, and the protocol was strict."><a class="num" href="#j112">112</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Their <strong class="vocab">courtesy</strong><span class="gloss">名 /kə́ːrtəsi/</span> impressed the villagers, and the <strong class="vocab">protocol</strong><span class="gloss">名 /próutəkɔ̀ːl/</span> was strict.</span> <span class="s" id="s113" data-text="Each specimen got a number, and her thesis would come years later."><a class="num" href="#j113">113</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Each <strong class="vocab">specimen</strong><span class="gloss">名 /spésəmən/</span> got a number, and her <strong class="vocab">thesis</strong><span class="gloss">名 /θíːsis/</span> would come years later.</span></p>
+      <div class="ja-block">
+      <div class="ja-row" id="j97"><a class="ln" href="#s97">97</a><p>彼らの<strong>作戦</strong>は単純で、その発掘は<strong>偉業</strong>だった。</p></div>
+      <div class="ja-row" id="j98"><a class="ln" href="#s98">98</a><p>教授の<strong>名声</strong>が助けになり、彼女はミツバチの巣との<strong>類推</strong>を示した。</p></div>
+      <div class="ja-row" id="j99"><a class="ln" href="#s99">99</a><p><strong>良心</strong>が彼らを導き、<strong>織物</strong>の断片が残っていた。</p></div>
+      <div class="ja-row" id="j100"><a class="ln" href="#s100">100</a><p>予算は<strong>赤字</strong>で、1350年に<strong>疫病</strong>がこの地方を襲った。</p></div>
+      <div class="ja-row" id="j101"><a class="ln" href="#s101">101</a><p>暑さが主な<strong>危険</strong>で、生物では<strong>代謝</strong>と<strong>麻痺</strong>を学んだ。</p></div>
+      <div class="ja-row" id="j102"><a class="ln" href="#s102">102</a><p><strong>格子</strong>が現場を区切り、古い<strong>馬車</strong>が納屋にあった。</p></div>
+      <div class="ja-row" id="j103"><a class="ln" href="#s103">103</a><p>2つのチームの<strong>不和</strong>は和らぎ、かつて<strong>反逆者</strong>の指導者がここに隠れていた。</p></div>
+      <div class="ja-row" id="j104"><a class="ln" href="#s104">104</a><p>その<strong>政権</strong>は1911年に倒れ、一社が塩を<strong>独占して</strong>いた。</p></div>
+      <div class="ja-row" id="j105"><a class="ln" href="#s105">105</a><p>米が<strong>主食</strong>だった。店は観光客に<strong>商品</strong>を売り、一人の<strong>物売り</strong>は英語を話した。</p></div>
+      <div class="ja-row" id="j106"><a class="ln" href="#s106">106</a><p><strong>監督者</strong>は彼らをほめ、彼女の<strong>前任者</strong>はよい記録を残していた。</p></div>
+      <div class="ja-row" id="j107"><a class="ln" href="#s107">107</a><p>博物館の<strong>職員</strong>は親切で、木の<strong>船</strong>が石を運んだ。</p></div>
+      <div class="ja-row" id="j108"><a class="ln" href="#s108">108</a><p>アルコールは<strong>肝臓</strong>を害する。発掘の<strong>期間</strong>は6週間だった。</p></div>
+      <div class="ja-row" id="j109"><a class="ln" href="#s109">109</a><p>彼女は<strong>証明書</strong>を受け取り、<strong>幾何学</strong>がその意匠の<strong>対称</strong>を説明した。</p></div>
+      <div class="ja-row" id="j110"><a class="ln" href="#s110">110</a><p>彼女は<strong>伝記</strong>と、簡単な<strong>韻</strong>を踏んだ詩の<strong>傑作</strong>を読んだ。</p></div>
+      <div class="ja-row" id="j111"><a class="ln" href="#s111">111</a><p>保険の<strong>保険料</strong>は高く、トラックの<strong>故障</strong>が1日を奪った。</p></div>
+      <div class="ja-row" id="j112"><a class="ln" href="#s112">112</a><p>彼らの<strong>礼儀正しさ</strong>は村人を感心させ、<strong>手順</strong>は厳格だった。</p></div>
+      <div class="ja-row" id="j113"><a class="ln" href="#s113">113</a><p>どの<strong>標本</strong>にも番号がつけられた。彼女の<strong>論文</strong>は何年もあとになる。</p></div>
+      </div>
+    </section>
+
+
+    <section class="scene" id="scene-8">
+      <div class="scene-head">
+        <span class="scene-tag">Scene 08</span>
+        <h2>条件</h2>
+        <button type="button" class="scene-play" data-scene="8">🔊 場面を聞く</button>
+      </div>
+      <p class="en-paragraph"><span class="s" id="s114" data-text="She was eligible for a scholarship, and curiosity has intrinsic value."><a class="num" href="#j114">114</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>She was <strong class="vocab">eligible</strong><span class="gloss">形 /élidʒəbl/</span> for a scholarship, and curiosity has <strong class="vocab">intrinsic</strong><span class="gloss">形 /intrínsik/</span> value.</span> <span class="s" id="s115" data-text="Ken was diligent, and a vocational school stood nearby."><a class="num" href="#j115">115</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Ken was <strong class="vocab">diligent</strong><span class="gloss">形 /dílidʒənt/</span>, and a <strong class="vocab">vocational</strong><span class="gloss">形 /voukéiʃənl/</span> school stood nearby.</span> <span class="s" id="s116" data-text="One company went bankrupt, and the guard looked stern."><a class="num" href="#j116">116</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>One company went <strong class="vocab">bankrupt</strong><span class="gloss">形 /bǽŋkrʌpt/</span>, and the guard looked <strong class="vocab">stern</strong><span class="gloss">形 /stə́ːrn/</span>.</span> <span class="s" id="s117" data-text="The donkey was stubborn, and maternal care is universal."><a class="num" href="#j117">117</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The donkey was <strong class="vocab">stubborn</strong><span class="gloss">形 /stʌ́bərn/</span>, and <strong class="vocab">maternal</strong><span class="gloss">形 /mətə́ːrnl/</span> care is universal.</span> <span class="s" id="s118" data-text="The fertile land fed the town, and the fruit was ripe."><a class="num" href="#j118">118</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The <strong class="vocab">fertile</strong><span class="gloss">形 /fə́ːrtl/</span> land fed the town, and the fruit was <strong class="vocab">ripe</strong><span class="gloss">形 /ráip/</span>.</span> <span class="s" id="s119" data-text="Her back was stiff, the machine was obsolete, and the house was vacant."><a class="num" href="#j119">119</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Her back was <strong class="vocab">stiff</strong><span class="gloss">形 /stíf/</span>, the machine was <strong class="vocab">obsolete</strong><span class="gloss">形 /àbsəlíːt/</span>, and the house was <strong class="vocab">vacant</strong><span class="gloss">形 /véikənt/</span>.</span> <span class="s" id="s120" data-text="The hall had good acoustic quality, and a preliminary report appeared in June."><a class="num" href="#j120">120</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The hall had good <strong class="vocab">acoustic</strong><span class="gloss">形 /əkúːstik/</span> quality, and a <strong class="vocab">preliminary</strong><span class="gloss">形 /prilímənèri/</span> report appeared in June.</span> <span class="s" id="s121" data-text="The approximate age was eight hundred years, and the rule was implicit."><a class="num" href="#j121">121</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The <strong class="vocab">approximate</strong><span class="gloss">形 /əpráksəmət/</span> age was eight hundred years, and the rule was <strong class="vocab">implicit</strong><span class="gloss">形 /implísit/</span>.</span> <span class="s" id="s122" data-text="Ken was punctual, and the two files were compatible."><a class="num" href="#j122">122</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Ken was <strong class="vocab">punctual</strong><span class="gloss">形 /pʌ́ŋktʃuəl/</span>, and the two files were <strong class="vocab">compatible</strong><span class="gloss">形 /kəmpǽtəbl/</span>.</span> <span class="s" id="s123" data-text="Water was ample; fear of the dark is pervasive, and phones are ubiquitous."><a class="num" href="#j123">123</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Water was <strong class="vocab">ample</strong><span class="gloss">形 /ǽmpl/</span>; fear of the dark is <strong class="vocab">pervasive</strong><span class="gloss">形 /pərvéisiv/</span>, and phones are <strong class="vocab">ubiquitous</strong><span class="gloss">形 /juːbíkwətəs/</span>.</span></p>
+      <div class="ja-block">
+      <div class="ja-row" id="j114"><a class="ln" href="#s114">114</a><p>彼女は奨学金の<strong>資格があり</strong>、好奇心には<strong>本質的な</strong>価値がある。</p></div>
+      <div class="ja-row" id="j115"><a class="ln" href="#s115">115</a><p>ケンは<strong>勤勉</strong>で、近くに<strong>職業</strong>学校があった。</p></div>
+      <div class="ja-row" id="j116"><a class="ln" href="#s116">116</a><p>一社が<strong>破産し</strong>、警備員は<strong>いかめしく</strong>見えた。</p></div>
+      <div class="ja-row" id="j117"><a class="ln" href="#s117">117</a><p>ロバは<strong>頑固</strong>で、<strong>母の</strong>世話は普遍的だ。</p></div>
+      <div class="ja-row" id="j118"><a class="ln" href="#s118">118</a><p><strong>肥沃な</strong>土地が町を養い、果実は<strong>熟して</strong>いた。</p></div>
+      <div class="ja-row" id="j119"><a class="ln" href="#s119">119</a><p>彼女の背中は<strong>凝り</strong>、機械は<strong>廃れて</strong>おり、家は<strong>空いて</strong>いた。</p></div>
+      <div class="ja-row" id="j120"><a class="ln" href="#s120">120</a><p>会館は<strong>音響</strong>がよく、6月に<strong>予備の</strong>報告が出た。</p></div>
+      <div class="ja-row" id="j121"><a class="ln" href="#s121">121</a><p><strong>おおよその</strong>年代は800年で、その規則は<strong>暗黙の</strong>ものだった。</p></div>
+      <div class="ja-row" id="j122"><a class="ln" href="#s122">122</a><p>ケンは<strong>時間を守り</strong>、2つのファイルは<strong>互換性があった</strong>。</p></div>
+      <div class="ja-row" id="j123"><a class="ln" href="#s123">123</a><p>水は<strong>十分すぎるほど</strong>あった。暗闇への恐れは<strong>隅々に広がって</strong>おり、電話は<strong>至る所にある</strong>。</p></div>
+      </div>
+    </section>
+
+
+    <section class="scene" id="scene-9">
+      <div class="scene-head">
+        <span class="scene-tag">Scene 09</span>
+        <h2>最終週</h2>
+        <button type="button" class="scene-play" data-scene="9">🔊 場面を聞く</button>
+      </div>
+      <p class="en-paragraph"><span class="s" id="s124" data-text="They deduced the date from the pottery, and a computer simulated the old town."><a class="num" href="#j124">124</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>They <strong class="vocab">deduced</strong><span class="gloss">動 /didjúːs/</span> the date from the pottery, and a computer <strong class="vocab">simulated</strong><span class="gloss">動 /símjulèit/</span> the old town.</span> <span class="s" id="s125" data-text="Two rivers merge here, and water had penetrated the wall."><a class="num" href="#j125">125</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Two rivers <strong class="vocab">merge</strong><span class="gloss">動 /mə́ːrdʒ/</span> here, and water had <strong class="vocab">penetrated</strong><span class="gloss">動 /pénətrèit/</span> the wall.</span> <span class="s" id="s126" data-text="The camp catered for thirty people."><a class="num" href="#j126">126</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The camp <strong class="vocab">catered</strong><span class="gloss">動 /kéitər/</span> for thirty people.</span> <span class="s" id="s127" data-text="History records an assault on the fort in 1560, and prisoners suffered torture."><a class="num" href="#j127">127</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>History records an <strong class="vocab">assault</strong><span class="gloss">名 /əsɔ́ːlt/</span> on the fort in 1560, and prisoners suffered <strong class="vocab">torture</strong><span class="gloss">名 /tɔ́ːrtʃər/</span>.</span> <span class="s" id="s128" data-text="Her finger bled, and workers erected a tent."><a class="num" href="#j128">128</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Her finger <strong class="vocab">bled</strong><span class="gloss">動 /blíːd/</span>, and workers <strong class="vocab">erected</strong><span class="gloss">動 /irékt/</span> a tent.</span> <span class="s" id="s129" data-text="She cherished the moment, and the find aroused interest."><a class="num" href="#j129">129</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>She <strong class="vocab">cherished</strong><span class="gloss">動 /tʃériʃ/</span> the moment, and the find <strong class="vocab">aroused</strong><span class="gloss">動 /əráuz/</span> interest.</span> <span class="s" id="s130" data-text="The village seemed doomed in 1783, and people mourned the dead."><a class="num" href="#j130">130</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The village seemed <strong class="vocab">doomed</strong><span class="gloss">動 /dúːm/</span> in 1783, and people <strong class="vocab">mourned</strong><span class="gloss">動 /mɔ́ːrn/</span> the dead.</span> <span class="s" id="s131" data-text="Ken dreaded the exam, and rice nourished the region."><a class="num" href="#j131">131</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Ken <strong class="vocab">dreaded</strong><span class="gloss">動 /dréd/</span> the exam, and rice <strong class="vocab">nourished</strong><span class="gloss">動 /nə́ːriʃ/</span> the region.</span> <span class="s" id="s132" data-text="A nurse injected the vaccine, and Hina swore to come back."><a class="num" href="#j132">132</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A nurse <strong class="vocab">injected</strong><span class="gloss">動 /indʒékt/</span> the vaccine, and Hina <strong class="vocab">swore</strong><span class="gloss">動 /swéər/</span> to come back.</span> <span class="s" id="s133" data-text="A collector bid for the pot, and money can corrupt people."><a class="num" href="#j133">133</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A collector <strong class="vocab">bid</strong><span class="gloss">動 /bíd/</span> for the pot, and money can <strong class="vocab">corrupt</strong><span class="gloss">動 /kərʌ́pt/</span> people.</span> <span class="s" id="s134" data-text="One question preoccupied her."><a class="num" href="#j134">134</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>One question <strong class="vocab">preoccupied</strong><span class="gloss">動 /priákjupài/</span> her.</span> <span class="s" id="s135" data-text="She browsed the archive, compiled the data, and allocated each task."><a class="num" href="#j135">135</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>She <strong class="vocab">browsed</strong><span class="gloss">動 /bráuz/</span> the archive, <strong class="vocab">compiled</strong><span class="gloss">動 /kəmpáil/</span> the data, and <strong class="vocab">allocated</strong><span class="gloss">動 /ǽləkèit/</span> each task.</span> <span class="s" id="s136" data-text="Savings offset the cost, and she restrained her excitement."><a class="num" href="#j136">136</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Savings <strong class="vocab">offset</strong><span class="gloss">動 /ɔ̀ːfsét/</span> the cost, and she <strong class="vocab">restrained</strong><span class="gloss">動 /ristréin/</span> her excitement.</span> <span class="s" id="s137" data-text="Everyone complied with the rules, and her visa would expire in July."><a class="num" href="#j137">137</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Everyone <strong class="vocab">complied</strong><span class="gloss">動 /kəmplái/</span> with the rules, and her visa would <strong class="vocab">expire</strong><span class="gloss">動 /ikspáiər/</span> in July.</span> <span class="s" id="s138" data-text="They embarked on a new study, and a flag flapped in the wind."><a class="num" href="#j138">138</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>They <strong class="vocab">embarked</strong><span class="gloss">動 /imbáːrk/</span> on a new study, and a flag <strong class="vocab">flapped</strong><span class="gloss">動 /flǽp/</span> in the wind.</span> <span class="s" id="s139" data-text="The school furnished the tent with lamps, and a smith once forged iron here."><a class="num" href="#j139">139</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The school <strong class="vocab">furnished</strong><span class="gloss">動 /fə́ːrniʃ/</span> the tent with lamps, and a smith once <strong class="vocab">forged</strong><span class="gloss">動 /fɔ́ːrdʒ/</span> iron here.</span> <span class="s" id="s140" data-text="Wind thrust the door open, and the bureau dispatched an officer."><a class="num" href="#j140">140</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Wind <strong class="vocab">thrust</strong><span class="gloss">動 /θrʌ́st/</span> the door open, and the bureau <strong class="vocab">dispatched</strong><span class="gloss">動 /dispǽtʃ/</span> an officer.</span> <span class="s" id="s141" data-text="Nobody resented the decision, and two teams reconciled."><a class="num" href="#j141">141</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Nobody <strong class="vocab">resented</strong><span class="gloss">動 /rizént/</span> the decision, and two teams <strong class="vocab">reconciled</strong><span class="gloss">動 /rékənsàil/</span>.</span> <span class="s" id="s142" data-text="A newspaper alleged a scandal, and the old law oppressed farmers."><a class="num" href="#j142">142</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A newspaper <strong class="vocab">alleged</strong><span class="gloss">動 /əlédʒ/</span> a scandal, and the old law <strong class="vocab">oppressed</strong><span class="gloss">動 /əprés/</span> farmers.</span> <span class="s" id="s143" data-text="Heat expelled them from the trench; they ascended the hill, and the last week commenced on Monday."><a class="num" href="#j143">143</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Heat <strong class="vocab">expelled</strong><span class="gloss">動 /ikspél/</span> them from the trench; they <strong class="vocab">ascended</strong><span class="gloss">動 /əsénd/</span> the hill, and the last week <strong class="vocab">commenced</strong><span class="gloss">動 /kəméns/</span> on Monday.</span></p>
+      <div class="ja-block">
+      <div class="ja-row" id="j124"><a class="ln" href="#s124">124</a><p>彼らは陶器から年代を<strong>推測し</strong>、コンピューターが古い町を<strong>模擬実験した</strong>。</p></div>
+      <div class="ja-row" id="j125"><a class="ln" href="#s125">125</a><p>2本の川がここで<strong>合流し</strong>、水が壁に<strong>浸透して</strong>いた。</p></div>
+      <div class="ja-row" id="j126"><a class="ln" href="#s126">126</a><p>野営地は30人分の<strong>食事をまかなった</strong>。</p></div>
+      <div class="ja-row" id="j127"><a class="ln" href="#s127">127</a><p>歴史は1560年の砦への<strong>攻撃</strong>を記録し、捕虜は<strong>拷問</strong>を受けた。</p></div>
+      <div class="ja-row" id="j128"><a class="ln" href="#s128">128</a><p>彼女の指が<strong>出血し</strong>、作業員がテントを<strong>建てた</strong>。</p></div>
+      <div class="ja-row" id="j129"><a class="ln" href="#s129">129</a><p>彼女はその瞬間を<strong>大切にし</strong>、発見は関心を<strong>引き起こした</strong>。</p></div>
+      <div class="ja-row" id="j130"><a class="ln" href="#s130">130</a><p>1783年、村は滅びる<strong>運命にある</strong>ように見え、人々は死者を<strong>悼んだ</strong>。</p></div>
+      <div class="ja-row" id="j131"><a class="ln" href="#s131">131</a><p>ケンは試験を<strong>ひどく恐れ</strong>、米がこの地方に<strong>栄養を与えた</strong>。</p></div>
+      <div class="ja-row" id="j132"><a class="ln" href="#s132">132</a><p>看護師がワクチンを<strong>注射し</strong>、ヒナは戻ると<strong>誓った</strong>。</p></div>
+      <div class="ja-row" id="j133"><a class="ln" href="#s133">133</a><p>収集家がその壺に<strong>値をつけた</strong>。お金は人を<strong>堕落させる</strong>ことがある。</p></div>
+      <div class="ja-row" id="j134"><a class="ln" href="#s134">134</a><p>1つの問いが彼女の<strong>心を奪った</strong>。</p></div>
+      <div class="ja-row" id="j135"><a class="ln" href="#s135">135</a><p>彼女は記録を<strong>拾い読みし</strong>、データを<strong>編集し</strong>、各作業を<strong>割り当てた</strong>。</p></div>
+      <div class="ja-row" id="j136"><a class="ln" href="#s136">136</a><p>貯金が費用を<strong>相殺し</strong>、彼女は興奮を<strong>抑えた</strong>。</p></div>
+      <div class="ja-row" id="j137"><a class="ln" href="#s137">137</a><p>全員が規則に<strong>従い</strong>、彼女のビザは7月に<strong>期限が切れる</strong>予定だった。</p></div>
+      <div class="ja-row" id="j138"><a class="ln" href="#s138">138</a><p>彼らは新しい研究に<strong>乗り出し</strong>、旗が風に<strong>パタパタ動いた</strong>。</p></div>
+      <div class="ja-row" id="j139"><a class="ln" href="#s139">139</a><p>学校はテントにランプを<strong>備えつけ</strong>、かつて鍛冶屋がここで鉄を<strong>鍛えた</strong>。</p></div>
+      <div class="ja-row" id="j140"><a class="ln" href="#s140">140</a><p>風がドアを<strong>押し</strong>開け、局が職員を<strong>派遣した</strong>。</p></div>
+      <div class="ja-row" id="j141"><a class="ln" href="#s141">141</a><p>誰もその決定に<strong>憤慨せ</strong>ず、2つのチームは<strong>和解した</strong>。</p></div>
+      <div class="ja-row" id="j142"><a class="ln" href="#s142">142</a><p>新聞は不祥事を<strong>主張し</strong>、古い法律は農民を<strong>抑圧して</strong>いた。</p></div>
+      <div class="ja-row" id="j143"><a class="ln" href="#s143">143</a><p>暑さが彼らを溝から<strong>追い出した</strong>。彼らは丘を<strong>上り</strong>、最終週が月曜に<strong>始まった</strong>。</p></div>
+      </div>
+    </section>
+
+
+    <section class="scene" id="scene-10">
+      <div class="scene-head">
+        <span class="scene-tag">Scene 10</span>
+        <h2>谷の歴史</h2>
+        <button type="button" class="scene-play" data-scene="10">🔊 場面を聞く</button>
+      </div>
+      <p class="en-paragraph"><span class="s" id="s144" data-text="The advent of the train changed the valley, and a king&#x27;s reign lasted forty years."><a class="num" href="#j144">144</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The <strong class="vocab">advent</strong><span class="gloss">名 /ǽdvent/</span> of the train changed the valley, and a king's <strong class="vocab">reign</strong><span class="gloss">名 /réin/</span> lasted forty years.</span> <span class="s" id="s145" data-text="Diplomacy kept peace, and the embassy helped with visas."><a class="num" href="#j145">145</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button><strong class="vocab">Diplomacy</strong><span class="gloss">名 /diplóuməsi/</span> kept peace, and the <strong class="vocab">embassy</strong><span class="gloss">名 /émbəsi/</span> helped with visas.</span> <span class="s" id="s146" data-text="A poet lived in exile here and found refuge in the hills."><a class="num" href="#j146">146</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A poet lived in <strong class="vocab">exile</strong><span class="gloss">名 /égzail/</span> here and found <strong class="vocab">refuge</strong><span class="gloss">名 /réfjuːdʒ/</span> in the hills.</span> <span class="s" id="s147" data-text="The plight of the farmers was recorded, and solitude suited Hina."><a class="num" href="#j147">147</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The <strong class="vocab">plight</strong><span class="gloss">名 /pláit/</span> of the farmers was recorded, and <strong class="vocab">solitude</strong><span class="gloss">名 /sálətjùːd/</span> suited Hina.</span> <span class="s" id="s148" data-text="That belief was a fallacy, and the latitude was thirty-eight degrees north."><a class="num" href="#j148">148</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>That belief was a <strong class="vocab">fallacy</strong><span class="gloss">名 /fǽləsi/</span>, and the <strong class="vocab">latitude</strong><span class="gloss">名 /lǽtətjùːd/</span> was thirty-eight degrees north.</span> <span class="s" id="s149" data-text="An eclipse appears in the old text; the river basin was wide, and erosion had changed the shore."><a class="num" href="#j149">149</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>An <strong class="vocab">eclipse</strong><span class="gloss">名 /iklíps/</span> appears in the old text; the river <strong class="vocab">basin</strong><span class="gloss">名 /béisn/</span> was wide, and <strong class="vocab">erosion</strong><span class="gloss">名 /iróuʒən/</span> had changed the shore.</span> <span class="s" id="s150" data-text="Archaeology taught her patience, and she ran an errand for the cook."><a class="num" href="#j150">150</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button><strong class="vocab">Archaeology</strong><span class="gloss">名 /àːrkiálədʒi/</span> taught her patience, and she ran an <strong class="vocab">errand</strong><span class="gloss">名 /érənd/</span> for the cook.</span> <span class="s" id="s151" data-text="The judge showed mercy, and the speech used old rhetoric and one line of verse."><a class="num" href="#j151">151</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The judge showed <strong class="vocab">mercy</strong><span class="gloss">名 /mə́ːrsi/</span>, and the speech used old <strong class="vocab">rhetoric</strong><span class="gloss">名 /rétərik/</span> and one line of <strong class="vocab">verse</strong><span class="gloss">名 /və́ːrs/</span>.</span> <span class="s" id="s152" data-text="Congestion filled the road, and sewage ran under the street."><a class="num" href="#j152">152</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button><strong class="vocab">Congestion</strong><span class="gloss">名 /kəndʒéstʃən/</span> filled the road, and <strong class="vocab">sewage</strong><span class="gloss">名 /súːidʒ/</span> ran under the street.</span> <span class="s" id="s153" data-text="Photos are a complement to the text, and a subsidy funded the dig."><a class="num" href="#j153">153</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Photos are a <strong class="vocab">complement</strong><span class="gloss">名 /kámpləmənt/</span> to the text, and a <strong class="vocab">subsidy</strong><span class="gloss">名 /sʌ́bsədi/</span> funded the dig.</span> <span class="s" id="s154" data-text="Her parents paid a mortgage, and an attorney checked the contract."><a class="num" href="#j154">154</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Her parents paid a <strong class="vocab">mortgage</strong><span class="gloss">名 /mɔ́ːrgidʒ/</span>, and an <strong class="vocab">attorney</strong><span class="gloss">名 /ətə́ːrni/</span> checked the contract.</span> <span class="s" id="s155" data-text="Her field outfit was muddy, and the bulk of the finds were bones."><a class="num" href="#j155">155</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Her field <strong class="vocab">outfit</strong><span class="gloss">名 /áutfìt/</span> was muddy, and the <strong class="vocab">bulk</strong><span class="gloss">名 /bʌ́lk/</span> of the finds were bones.</span> <span class="s" id="s156" data-text="A reunion was planned for winter, and the report was a synthesis of many studies."><a class="num" href="#j156">156</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A <strong class="vocab">reunion</strong><span class="gloss">名 /riːjúːnjən/</span> was planned for winter, and the report was a <strong class="vocab">synthesis</strong><span class="gloss">名 /sínθəsis/</span> of many studies.</span> <span class="s" id="s157" data-text="Green mold grew on the wall, and thirst was worse than hunger."><a class="num" href="#j157">157</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Green <strong class="vocab">mold</strong><span class="gloss">名 /móuld/</span> grew on the wall, and <strong class="vocab">thirst</strong><span class="gloss">名 /θə́ːrst/</span> was worse than hunger.</span> <span class="s" id="s158" data-text="Greed had destroyed other sites, but nobody here offered a bribe."><a class="num" href="#j158">158</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button><strong class="vocab">Greed</strong><span class="gloss">名 /gríːd/</span> had destroyed other sites, but nobody here offered a <strong class="vocab">bribe</strong><span class="gloss">名 /bráib/</span>.</span> <span class="s" id="s159" data-text="She felt no contempt for old ideas, and the texture of the cloth was rough."><a class="num" href="#j159">159</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>She felt no <strong class="vocab">contempt</strong><span class="gloss">名 /kəntémpt/</span> for old ideas, and the <strong class="vocab">texture</strong><span class="gloss">名 /tékstʃər/</span> of the cloth was rough.</span> <span class="s" id="s160" data-text="An orphan in 1783 wrote the diary, and the camp had strict rules against harassment."><a class="num" href="#j160">160</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>An <strong class="vocab">orphan</strong><span class="gloss">名 /ɔ́ːrfn/</span> in 1783 wrote the diary, and the camp had strict rules against <strong class="vocab">harassment</strong><span class="gloss">名 /hərǽsmənt/</span>.</span> <span class="s" id="s161" data-text="Hay filled the barn, and the old doctrine no longer held."><a class="num" href="#j161">161</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button><strong class="vocab">Hay</strong><span class="gloss">名 /héi/</span> filled the barn, and the old <strong class="vocab">doctrine</strong><span class="gloss">名 /dáktrin/</span> no longer held.</span></p>
+      <div class="ja-block">
+      <div class="ja-row" id="j144"><a class="ln" href="#s144">144</a><p>鉄道の<strong>到来</strong>が谷を変え、ある王の<strong>治世</strong>は40年続いた。</p></div>
+      <div class="ja-row" id="j145"><a class="ln" href="#s145">145</a><p><strong>外交</strong>が平和を保ち、<strong>大使館</strong>がビザを手伝った。</p></div>
+      <div class="ja-row" id="j146"><a class="ln" href="#s146">146</a><p>ある詩人がここで<strong>亡命</strong>生活を送り、丘に<strong>避難所</strong>を見つけた。</p></div>
+      <div class="ja-row" id="j147"><a class="ln" href="#s147">147</a><p>農民の<strong>窮状</strong>が記録されており、<strong>ひとりでいること</strong>はヒナに合っていた。</p></div>
+      <div class="ja-row" id="j148"><a class="ln" href="#s148">148</a><p>その信念は<strong>誤った考え</strong>で、<strong>緯度</strong>は北緯38度だった。</p></div>
+      <div class="ja-row" id="j149"><a class="ln" href="#s149">149</a><p>古い文書に<strong>日食</strong>が出てくる。川の<strong>流域</strong>は広く、<strong>浸食</strong>が岸を変えていた。</p></div>
+      <div class="ja-row" id="j150"><a class="ln" href="#s150">150</a><p><strong>考古学</strong>は彼女に忍耐を教え、彼女は料理人の<strong>使い</strong>に走った。</p></div>
+      <div class="ja-row" id="j151"><a class="ln" href="#s151">151</a><p>裁判官は<strong>慈悲</strong>を示し、その演説は古い<strong>修辞</strong>と1行の<strong>韻文</strong>を使った。</p></div>
+      <div class="ja-row" id="j152"><a class="ln" href="#s152">152</a><p>道路は<strong>混雑</strong>し、<strong>下水</strong>が通りの下を流れていた。</p></div>
+      <div class="ja-row" id="j153"><a class="ln" href="#s153">153</a><p>写真は本文の<strong>補完物</strong>であり、<strong>補助金</strong>が発掘を支えた。</p></div>
+      <div class="ja-row" id="j154"><a class="ln" href="#s154">154</a><p>彼女の両親は<strong>住宅ローン</strong>を払い、<strong>弁護士</strong>が契約を確認した。</p></div>
+      <div class="ja-row" id="j155"><a class="ln" href="#s155">155</a><p>彼女の作業<strong>衣装一式</strong>は泥だらけで、発見物の<strong>大半</strong>は骨だった。</p></div>
+      <div class="ja-row" id="j156"><a class="ln" href="#s156">156</a><p>冬に<strong>再会</strong>の集いが計画され、報告は多くの研究の<strong>総合</strong>だった。</p></div>
+      <div class="ja-row" id="j157"><a class="ln" href="#s157">157</a><p>緑の<strong>かび</strong>が壁に生え、<strong>渇き</strong>は空腹よりつらかった。</p></div>
+      <div class="ja-row" id="j158"><a class="ln" href="#s158">158</a><p><strong>強欲</strong>が他の遺跡を破壊してきたが、ここでは誰も<strong>賄賂</strong>を出さなかった。</p></div>
+      <div class="ja-row" id="j159"><a class="ln" href="#s159">159</a><p>彼女は古い考えに<strong>軽蔑</strong>を感じず、布の<strong>手触り</strong>は粗かった。</p></div>
+      <div class="ja-row" id="j160"><a class="ln" href="#s160">160</a><p>1783年、ある<strong>孤児</strong>がその日記を書いた。野営地には<strong>ハラスメント</strong>を禁じる厳しい規則があった。</p></div>
+      <div class="ja-row" id="j161"><a class="ln" href="#s161">161</a><p><strong>干し草</strong>が納屋を満たし、古い<strong>教義</strong>はもはや通用しなかった。</p></div>
+      </div>
+    </section>
+
+
+    <section class="scene" id="scene-11">
+      <div class="scene-head">
+        <span class="scene-tag">Scene 11</span>
+        <h2>帰り道</h2>
+        <button type="button" class="scene-play" data-scene="11">🔊 場面を聞く</button>
+      </div>
+      <p class="en-paragraph"><span class="s" id="s162" data-text="Their approach was holistic, and they were liable to make mistakes."><a class="num" href="#j162">162</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Their approach was <strong class="vocab">holistic</strong><span class="gloss">形 /houlístik/</span>, and they were <strong class="vocab">liable</strong><span class="gloss">形 /láiəbl/</span> to make mistakes.</span> <span class="s" id="s163" data-text="Her wish was earnest, and her notes were intelligible."><a class="num" href="#j163">163</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Her wish was <strong class="vocab">earnest</strong><span class="gloss">形 /ə́ːrnist/</span>, and her notes were <strong class="vocab">intelligible</strong><span class="gloss">形 /intélidʒəbl/</span>.</span> <span class="s" id="s164" data-text="The end was abrupt, but nobody was reckless."><a class="num" href="#j164">164</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The end was <strong class="vocab">abrupt</strong><span class="gloss">形 /əbrʌ́pt/</span>, but nobody was <strong class="vocab">reckless</strong><span class="gloss">形 /réklis/</span>.</span> <span class="s" id="s165" data-text="The cook was furious for a moment, and the professor was eloquent."><a class="num" href="#j165">165</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The cook was <strong class="vocab">furious</strong><span class="gloss">形 /fjúəriəs/</span> for a moment, and the professor was <strong class="vocab">eloquent</strong><span class="gloss">形 /éləkwənt/</span>.</span> <span class="s" id="s166" data-text="A juvenile skeleton was found, and the valley was notorious for storms."><a class="num" href="#j166">166</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A <strong class="vocab">juvenile</strong><span class="gloss">形 /dʒúːvənl/</span> skeleton was found, and the valley was <strong class="vocab">notorious</strong><span class="gloss">形 /noutɔ́ːriəs/</span> for storms.</span> <span class="s" id="s167" data-text="Ken was timid at first, and the air was humid."><a class="num" href="#j167">167</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Ken was <strong class="vocab">timid</strong><span class="gloss">形 /tímid/</span> at first, and the air was <strong class="vocab">humid</strong><span class="gloss">形 /hjúːmid/</span>.</span> <span class="s" id="s168" data-text="The illness was not contagious, and nobody was cynical."><a class="num" href="#j168">168</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The illness was not <strong class="vocab">contagious</strong><span class="gloss">形 /kəntéidʒəs/</span>, and nobody was <strong class="vocab">cynical</strong><span class="gloss">形 /sínikl/</span>.</span> <span class="s" id="s169" data-text="No question is dumb, though the work could be monotonous."><a class="num" href="#j169">169</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>No question is <strong class="vocab">dumb</strong><span class="gloss">形 /dʌ́m/</span>, though the work could be <strong class="vocab">monotonous</strong><span class="gloss">形 /mənátənəs/</span>.</span> <span class="s" id="s170" data-text="Their friendship felt perpetual."><a class="num" href="#j170">170</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Their friendship felt <strong class="vocab">perpetual</strong><span class="gloss">形 /pərpétʃuəl/</span>.</span> <span class="s" id="s171" data-text="She felt dizzy in the heat; they were weary but happy, and her fingers were numb in the morning."><a class="num" href="#j171">171</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>She felt <strong class="vocab">dizzy</strong><span class="gloss">形 /dízi/</span> in the heat; they were <strong class="vocab">weary</strong><span class="gloss">形 /wíəri/</span> but happy, and her fingers were <strong class="vocab">numb</strong><span class="gloss">形 /nʌ́m/</span> in the morning.</span> <span class="s" id="s172" data-text="All people are mortal, and Hina remained zealous to the end."><a class="num" href="#j172">172</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>All people are <strong class="vocab">mortal</strong><span class="gloss">形 /mɔ́ːrtl/</span>, and Hina remained <strong class="vocab">zealous</strong><span class="gloss">形 /zéləs/</span> to the end.</span></p>
+      <div class="ja-block">
+      <div class="ja-row" id="j162"><a class="ln" href="#s162">162</a><p>彼らの取り組みは<strong>全体論の</strong>もので、間違いを<strong>しがち</strong>でもあった。</p></div>
+      <div class="ja-row" id="j163"><a class="ln" href="#s163">163</a><p>彼女の願いは<strong>まじめ</strong>で、記録は<strong>理解できる</strong>ものだった。</p></div>
+      <div class="ja-row" id="j164"><a class="ln" href="#s164">164</a><p>終わりは<strong>突然</strong>だったが、誰も<strong>無謀</strong>ではなかった。</p></div>
+      <div class="ja-row" id="j165"><a class="ln" href="#s165">165</a><p>料理人は一瞬<strong>激怒し</strong>、教授は<strong>雄弁</strong>だった。</p></div>
+      <div class="ja-row" id="j166"><a class="ln" href="#s166">166</a><p><strong>青少年の</strong>骨格が見つかり、その谷は嵐で<strong>悪名高かった</strong>。</p></div>
+      <div class="ja-row" id="j167"><a class="ln" href="#s167">167</a><p>ケンは初め<strong>臆病</strong>で、空気は<strong>湿気があった</strong>。</p></div>
+      <div class="ja-row" id="j168"><a class="ln" href="#s168">168</a><p>その病気は<strong>感染性</strong>ではなく、誰も<strong>冷笑的</strong>ではなかった。</p></div>
+      <div class="ja-row" id="j169"><a class="ln" href="#s169">169</a><p>仕事は<strong>単調</strong>になりうるが、<strong>ばかげた</strong>質問などない。</p></div>
+      <div class="ja-row" id="j170"><a class="ln" href="#s170">170</a><p>二人の友情は<strong>永続的</strong>に感じられた。</p></div>
+      <div class="ja-row" id="j171"><a class="ln" href="#s171">171</a><p>彼女は暑さで<strong>目まいがした</strong>。二人は<strong>疲れ果てて</strong>いたが幸せで、朝には指が<strong>麻痺して</strong>いた。</p></div>
+      <div class="ja-row" id="j172"><a class="ln" href="#s172">172</a><p>人はみな<strong>死すべき運命</strong>にある。そしてヒナは最後まで<strong>熱心</strong>であり続けた。</p></div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <details class="appendix">
+    <summary>語彙データ一覧（品詞・発音記号／Scene別）を開く</summary>
+<div class="gloss-scene"><h4>Scene 01</h4><div class="chip-row"><span class="chip"><b>entrepreneur</b><i>名</i>/àːntrəprənə́ːr/</span><span class="chip"><b>stake</b><i>名</i>/stéik/</span><span class="chip"><b>surplus</b><i>名</i>/sə́ːrpləs/</span><span class="chip"><b>inflation</b><i>名</i>/infléiʃən/</span><span class="chip"><b>sweatshop</b><i>名</i>/swétʃàp/</span><span class="chip"><b>clash</b><i>名</i>/klǽʃ/</span><span class="chip"><b>sociology</b><i>名</i>/sòusiálədʒi/</span><span class="chip"><b>ideology</b><i>名</i>/àidiálədʒi/</span><span class="chip"><b>margin</b><i>名</i>/máːrdʒin/</span><span class="chip"><b>realm</b><i>名</i>/rélm/</span><span class="chip"><b>domain</b><i>名</i>/douméin/</span><span class="chip"><b>algorithm</b><i>名</i>/ǽlgərìðm/</span><span class="chip"><b>prairie</b><i>名</i>/préəri/</span><span class="chip"><b>frontier</b><i>名</i>/frʌntíər/</span><span class="chip"><b>bullet</b><i>名</i>/búlit/</span><span class="chip"><b>shield</b><i>名</i>/ʃíːld/</span><span class="chip"><b>despair</b><i>名</i>/dispéər/</span><span class="chip"><b>radiation</b><i>名</i>/rèidiéiʃən/</span><span class="chip"><b>placebo</b><i>名</i>/pləsíːbou/</span><span class="chip"><b>nursery</b><i>名</i>/nə́ːrsəri/</span><span class="chip"><b>spouse</b><i>名</i>/spáus/</span><span class="chip"><b>makeup</b><i>名</i>/méikʌ̀p/</span><span class="chip"><b>mummy</b><i>名</i>/mʌ́mi/</span><span class="chip"><b>flesh</b><i>名</i>/fléʃ/</span><span class="chip"><b>limb</b><i>名</i>/lím/</span><span class="chip"><b>odor</b><i>名</i>/óudər/</span><span class="chip"><b>laundry</b><i>名</i>/lɔ́ːndri/</span><span class="chip"><b>tide</b><i>名</i>/táid/</span><span class="chip"><b>questionnaire</b><i>名</i>/kwèstʃənéər/</span><span class="chip"><b>nonsense</b><i>名</i>/nánsens/</span><span class="chip"><b>revenge</b><i>名</i>/rivéndʒ/</span><span class="chip"><b>intellect</b><i>名</i>/íntəlèkt/</span><span class="chip"><b>hospitality</b><i>名</i>/hàspətǽləti/</span><span class="chip"><b>librarian</b><i>名</i>/laibréəriən/</span><span class="chip"><b>manuscript</b><i>名</i>/mǽnjuskrìpt/</span><span class="chip"><b>obsession</b><i>名</i>/əbséʃən/</span><span class="chip"><b>hygiene</b><i>名</i>/háidʒiːn/</span><span class="chip"><b>paradigm</b><i>名</i>/pǽrədàim/</span></div></div>
+<div class="gloss-scene"><h4>Scene 02</h4><div class="chip-row"><span class="chip"><b>legitimate</b><i>形</i>/lidʒítəmət/</span><span class="chip"><b>authentic</b><i>形</i>/ɔːθéntik/</span><span class="chip"><b>empirical</b><i>形</i>/impírikl/</span><span class="chip"><b>immense</b><i>形</i>/iméns/</span><span class="chip"><b>absurd</b><i>形</i>/əbsə́ːrd/</span><span class="chip"><b>weird</b><i>形</i>/wíərd/</span><span class="chip"><b>accidental</b><i>形</i>/æ̀ksədéntl/</span><span class="chip"><b>uneasy</b><i>形</i>/ʌníːzi/</span><span class="chip"><b>jealous</b><i>形</i>/dʒéləs/</span><span class="chip"><b>feminine</b><i>形</i>/fémənin/</span><span class="chip"><b>swift</b><i>形</i>/swíft/</span><span class="chip"><b>hollow</b><i>形</i>/hálou/</span><span class="chip"><b>crude</b><i>形</i>/krúːd/</span><span class="chip"><b>sore</b><i>形</i>/sɔ́ːr/</span><span class="chip"><b>pessimistic</b><i>形</i>/pèsəmístik/</span><span class="chip"><b>vain</b><i>形</i>/véin/</span><span class="chip"><b>susceptible</b><i>形</i>/səséptəbl/</span><span class="chip"><b>edible</b><i>形</i>/édəbl/</span><span class="chip"><b>sheer</b><i>形</i>/ʃíər/</span><span class="chip"><b>explicit</b><i>形</i>/iksplísit/</span><span class="chip"><b>prone</b><i>形</i>/próun/</span><span class="chip"><b>affluent</b><i>形</i>/ǽfluənt/</span></div></div>
+<div class="gloss-scene"><h4>Scene 03</h4><div class="chip-row"><span class="chip"><b>collaborate</b><i>動</i>/kəlǽbərèit/</span><span class="chip"><b>exert</b><i>動</i>/igzə́ːrt/</span><span class="chip"><b>excel</b><i>動</i>/iksél/</span><span class="chip"><b>prosper</b><i>動</i>/práspər/</span><span class="chip"><b>surge</b><i>動</i>/sə́ːrdʒ/</span><span class="chip"><b>intervene</b><i>動</i>/ìntərvíːn/</span><span class="chip"><b>insert</b><i>動</i>/insə́ːrt/</span><span class="chip"><b>overtake</b><i>動</i>/òuvərtéik/ （過去 overtook）</span><span class="chip"><b>snap</b><i>動</i>/snǽp/</span><span class="chip"><b>carve</b><i>動</i>/káːrv/</span><span class="chip"><b>addict</b><i>動</i>/ədíkt/</span><span class="chip"><b>condemn</b><i>動</i>/kəndém/</span><span class="chip"><b>convict</b><i>動</i>/kənvíkt/</span><span class="chip"><b>dictate</b><i>動</i>/díkteit/</span><span class="chip"><b>prescribe</b><i>動</i>/priskráib/</span><span class="chip"><b>inhibit</b><i>動</i>/inhíbit/</span><span class="chip"><b>stray</b><i>動</i>/stréi/</span><span class="chip"><b>roam</b><i>動</i>/róum/</span><span class="chip"><b>enclose</b><i>動</i>/inklóuz/</span><span class="chip"><b>execute</b><i>動</i>/éksikjùːt/</span><span class="chip"><b>coincide</b><i>動</i>/kòuinsáid/</span><span class="chip"><b>lag</b><i>動</i>/lǽg/</span><span class="chip"><b>cling</b><i>動</i>/klíŋ/ （過去 clung）</span><span class="chip"><b>erase</b><i>動</i>/iréis/</span><span class="chip"><b>grind</b><i>動</i>/gráind/ （過去 ground）</span><span class="chip"><b>knit</b><i>動</i>/nít/</span><span class="chip"><b>inquire</b><i>動</i>/inkwáiər/</span><span class="chip"><b>betray</b><i>動</i>/bitréi/</span><span class="chip"><b>leak</b><i>動</i>/líːk/</span><span class="chip"><b>smash</b><i>動</i>/smǽʃ/</span><span class="chip"><b>bounce</b><i>動</i>/báuns/</span><span class="chip"><b>sprawl</b><i>動</i>/sprɔ́ːl/</span><span class="chip"><b>converse</b><i>動</i>/kənvə́ːrs/</span><span class="chip"><b>recite</b><i>動</i>/risáit/</span><span class="chip"><b>disregard</b><i>動</i>/dìsrigáːrd/</span><span class="chip"><b>frown</b><i>動</i>/fráun/</span><span class="chip"><b>evoke</b><i>動</i>/ivóuk/</span><span class="chip"><b>pledge</b><i>動</i>/plédʒ/</span><span class="chip"><b>aspire</b><i>動</i>/əspáiər/</span><span class="chip"><b>contemplate</b><i>動</i>/kántəmplèit/</span></div></div>
+<div class="gloss-scene"><h4>Scene 04</h4><div class="chip-row"><span class="chip"><b>grace</b><i>名</i>/gréis/</span><span class="chip"><b>enlightenment</b><i>名</i>/inláitnmənt/</span><span class="chip"><b>commerce</b><i>名</i>/kámərs/</span><span class="chip"><b>draft</b><i>名</i>/drǽft/</span><span class="chip"><b>barrel</b><i>名</i>/bǽrəl/</span><span class="chip"><b>timber</b><i>名</i>/tímbər/</span><span class="chip"><b>garment</b><i>名</i>/gáːrmənt/</span><span class="chip"><b>thread</b><i>名</i>/θréd/</span><span class="chip"><b>cabinet</b><i>名</i>/kǽbənət/</span><span class="chip"><b>bureau</b><i>名</i>/bjúərou/</span><span class="chip"><b>autonomy</b><i>名</i>/ɔːtánəmi/</span><span class="chip"><b>toll</b><i>名</i>/tóul/</span><span class="chip"><b>discourse</b><i>名</i>/dískɔːrs/</span><span class="chip"><b>superstition</b><i>名</i>/sùːpərstíʃən/</span><span class="chip"><b>glimpse</b><i>名</i>/glímps/</span><span class="chip"><b>arithmetic</b><i>名</i>/əríθmətìk/</span><span class="chip"><b>glossary</b><i>名</i>/glásəri/</span><span class="chip"><b>archive</b><i>名</i>/áːrkaiv/</span><span class="chip"><b>legacy</b><i>名</i>/légəsi/</span><span class="chip"><b>anthropology</b><i>名</i>/æ̀nθrəpálədʒi/</span><span class="chip"><b>rage</b><i>名</i>/réidʒ/</span><span class="chip"><b>sorrow</b><i>名</i>/sárou/</span><span class="chip"><b>psychiatrist</b><i>名</i>/saikáiətrist/</span><span class="chip"><b>ward</b><i>名</i>/wɔ́ːrd/</span><span class="chip"><b>stall</b><i>名</i>/stɔ́ːl/</span><span class="chip"><b>flame</b><i>名</i>/fléim/</span><span class="chip"><b>moisture</b><i>名</i>/mɔ́istʃər/</span><span class="chip"><b>irony</b><i>名</i>/áiərəni/</span><span class="chip"><b>warrior</b><i>名</i>/wɔ́ːriər/</span><span class="chip"><b>astronomy</b><i>名</i>/əstránəmi/</span><span class="chip"><b>probe</b><i>名</i>/próub/</span><span class="chip"><b>altitude</b><i>名</i>/ǽltətjùːd/</span><span class="chip"><b>tumor</b><i>名</i>/tjúːmər/</span><span class="chip"><b>defect</b><i>名</i>/díːfekt/</span><span class="chip"><b>sanitation</b><i>名</i>/sæ̀nətéiʃən/</span><span class="chip"><b>longevity</b><i>名</i>/landʒévəti/</span><span class="chip"><b>scope</b><i>名</i>/skóup/</span><span class="chip"><b>sentiment</b><i>名</i>/séntəmənt/</span></div></div>
+<div class="gloss-scene"><h4>Scene 05</h4><div class="chip-row"><span class="chip"><b>plausible</b><i>形</i>/plɔ́ːzəbl/</span><span class="chip"><b>vigorous</b><i>形</i>/vígərəs/</span><span class="chip"><b>masculine</b><i>形</i>/mǽskjulin/</span><span class="chip"><b>rigid</b><i>形</i>/rídʒid/</span><span class="chip"><b>adverse</b><i>形</i>/ædvə́ːrs/</span><span class="chip"><b>coherent</b><i>形</i>/kouhíərənt/</span><span class="chip"><b>literal</b><i>形</i>/lítərəl/</span><span class="chip"><b>arbitrary</b><i>形</i>/áːrbətrèri/</span><span class="chip"><b>anonymous</b><i>形</i>/ənánəməs/</span><span class="chip"><b>antique</b><i>形</i>/æntíːk/</span><span class="chip"><b>eternal</b><i>形</i>/itə́ːrnl/</span><span class="chip"><b>intermediate</b><i>形</i>/ìntərmíːdiət/</span><span class="chip"><b>subordinate</b><i>形</i>/səbɔ́ːrdənət/</span><span class="chip"><b>gloomy</b><i>形</i>/glúːmi/</span><span class="chip"><b>thermal</b><i>形</i>/θə́ːrml/</span><span class="chip"><b>faint</b><i>形</i>/féint/</span><span class="chip"><b>naive</b><i>形</i>/naiíːv/</span><span class="chip"><b>apt</b><i>形</i>/ǽpt/</span><span class="chip"><b>arrogant</b><i>形</i>/ǽrəgənt/</span><span class="chip"><b>extrovert</b><i>形</i>/ékstrəvə̀ːrt/</span><span class="chip"><b>conspicuous</b><i>形</i>/kənspíkjuəs/</span><span class="chip"><b>intact</b><i>形</i>/intǽkt/</span></div></div>
+<div class="gloss-scene"><h4>Scene 06</h4><div class="chip-row"><span class="chip"><b>embody</b><i>動</i>/imbádi/</span><span class="chip"><b>illuminate</b><i>動</i>/ilúːmənèit/</span><span class="chip"><b>console</b><i>動</i>/kənsóul/</span><span class="chip"><b>verify</b><i>動</i>/vérəfài/</span><span class="chip"><b>disclose</b><i>動</i>/disklóuz/</span><span class="chip"><b>stack</b><i>動</i>/stǽk/</span><span class="chip"><b>rotate</b><i>動</i>/róuteit/</span><span class="chip"><b>constrain</b><i>動</i>/kənstréin/</span><span class="chip"><b>hinder</b><i>動</i>/híndər/</span><span class="chip"><b>withstand</b><i>動</i>/wiðstǽnd/ （過去分詞 withstood）</span><span class="chip"><b>tweet</b><i>動</i>/twíːt/</span><span class="chip"><b>sneeze</b><i>動</i>/sníːz/</span><span class="chip"><b>erupt</b><i>動</i>/irʌ́pt/</span><span class="chip"><b>blur</b><i>動</i>/blə́ːr/</span><span class="chip"><b>overlap</b><i>動</i>/òuvərlǽp/</span><span class="chip"><b>embed</b><i>動</i>/imbéd/</span><span class="chip"><b>displace</b><i>動</i>/displéis/</span><span class="chip"><b>render</b><i>動</i>/réndər/</span><span class="chip"><b>plunge</b><i>動</i>/plʌ́ndʒ/</span><span class="chip"><b>surrender</b><i>動</i>/səréndər/</span><span class="chip"><b>plug</b><i>動</i>/plʌ́g/</span><span class="chip"><b>suck</b><i>動</i>/sʌ́k/</span><span class="chip"><b>mock</b><i>動</i>/mák/</span><span class="chip"><b>tease</b><i>動</i>/tíːz/</span><span class="chip"><b>soothe</b><i>動</i>/súːð/</span><span class="chip"><b>stain</b><i>動</i>/stéin/</span><span class="chip"><b>shun</b><i>動</i>/ʃʌ́n/</span><span class="chip"><b>stumble</b><i>動</i>/stʌ́mbl/</span><span class="chip"><b>flush</b><i>動</i>/flʌ́ʃ/</span><span class="chip"><b>impair</b><i>動</i>/impéər/</span><span class="chip"><b>presume</b><i>動</i>/prizúːm/</span><span class="chip"><b>contend</b><i>動</i>/kənténd/</span><span class="chip"><b>roar</b><i>動</i>/rɔ́ːr/</span><span class="chip"><b>haunt</b><i>動</i>/hɔ́ːnt/</span><span class="chip"><b>divert</b><i>動</i>/divə́ːrt/</span><span class="chip"><b>await</b><i>動</i>/əwéit/</span><span class="chip"><b>fetch</b><i>動</i>/fétʃ/</span><span class="chip"><b>unify</b><i>動</i>/júːnəfài/</span><span class="chip"><b>inspect</b><i>動</i>/inspékt/</span><span class="chip"><b>entail</b><i>動</i>/intéil/</span></div></div>
+<div class="gloss-scene"><h4>Scene 07</h4><div class="chip-row"><span class="chip"><b>tactics</b><i>名</i>/tǽktiks/</span><span class="chip"><b>feat</b><i>名</i>/fíːt/</span><span class="chip"><b>prestige</b><i>名</i>/prestíːʒ/</span><span class="chip"><b>analogy</b><i>名</i>/ənǽlədʒi/</span><span class="chip"><b>conscience</b><i>名</i>/kánʃəns/</span><span class="chip"><b>textile</b><i>名</i>/tékstail/</span><span class="chip"><b>deficit</b><i>名</i>/défəsit/</span><span class="chip"><b>plague</b><i>名</i>/pléig/</span><span class="chip"><b>hazard</b><i>名</i>/hǽzərd/</span><span class="chip"><b>metabolism</b><i>名</i>/mətǽbəlìzm/</span><span class="chip"><b>paralysis</b><i>名</i>/pərǽləsis/</span><span class="chip"><b>grid</b><i>名</i>/gríd/</span><span class="chip"><b>carriage</b><i>名</i>/kǽridʒ/</span><span class="chip"><b>friction</b><i>名</i>/fríkʃən/</span><span class="chip"><b>rebel</b><i>名</i>/rébl/</span><span class="chip"><b>regime</b><i>名</i>/rəʒíːm/</span><span class="chip"><b>monopoly</b><i>名</i>/mənápəli/</span><span class="chip"><b>staple</b><i>名</i>/stéipl/</span><span class="chip"><b>merchandise</b><i>名</i>/mə́ːrtʃəndàiz/</span><span class="chip"><b>vendor</b><i>名</i>/véndər/</span><span class="chip"><b>supervisor</b><i>名</i>/súːpərvàizər/</span><span class="chip"><b>predecessor</b><i>名</i>/prédəsèsər/</span><span class="chip"><b>personnel</b><i>名</i>/pə̀ːrsənél/</span><span class="chip"><b>vessel</b><i>名</i>/vésl/</span><span class="chip"><b>liver</b><i>名</i>/lívər/</span><span class="chip"><b>duration</b><i>名</i>/djuréiʃən/</span><span class="chip"><b>certificate</b><i>名</i>/sərtífikət/</span><span class="chip"><b>geometry</b><i>名</i>/dʒiámətri/</span><span class="chip"><b>symmetry</b><i>名</i>/símətri/</span><span class="chip"><b>biography</b><i>名</i>/baiágrəfi/</span><span class="chip"><b>masterpiece</b><i>名</i>/mǽstərpìːs/</span><span class="chip"><b>rhyme</b><i>名</i>/ráim/</span><span class="chip"><b>premium</b><i>名</i>/príːmiəm/</span><span class="chip"><b>breakdown</b><i>名</i>/bréikdàun/</span><span class="chip"><b>courtesy</b><i>名</i>/kə́ːrtəsi/</span><span class="chip"><b>protocol</b><i>名</i>/próutəkɔ̀ːl/</span><span class="chip"><b>specimen</b><i>名</i>/spésəmən/</span><span class="chip"><b>thesis</b><i>名</i>/θíːsis/</span></div></div>
+<div class="gloss-scene"><h4>Scene 08</h4><div class="chip-row"><span class="chip"><b>eligible</b><i>形</i>/élidʒəbl/</span><span class="chip"><b>intrinsic</b><i>形</i>/intrínsik/</span><span class="chip"><b>diligent</b><i>形</i>/dílidʒənt/</span><span class="chip"><b>vocational</b><i>形</i>/voukéiʃənl/</span><span class="chip"><b>bankrupt</b><i>形</i>/bǽŋkrʌpt/</span><span class="chip"><b>stern</b><i>形</i>/stə́ːrn/</span><span class="chip"><b>stubborn</b><i>形</i>/stʌ́bərn/</span><span class="chip"><b>maternal</b><i>形</i>/mətə́ːrnl/</span><span class="chip"><b>fertile</b><i>形</i>/fə́ːrtl/</span><span class="chip"><b>ripe</b><i>形</i>/ráip/</span><span class="chip"><b>stiff</b><i>形</i>/stíf/</span><span class="chip"><b>obsolete</b><i>形</i>/àbsəlíːt/</span><span class="chip"><b>vacant</b><i>形</i>/véikənt/</span><span class="chip"><b>acoustic</b><i>形</i>/əkúːstik/</span><span class="chip"><b>preliminary</b><i>形</i>/prilímənèri/</span><span class="chip"><b>approximate</b><i>形</i>/əpráksəmət/</span><span class="chip"><b>implicit</b><i>形</i>/implísit/</span><span class="chip"><b>punctual</b><i>形</i>/pʌ́ŋktʃuəl/</span><span class="chip"><b>compatible</b><i>形</i>/kəmpǽtəbl/</span><span class="chip"><b>ample</b><i>形</i>/ǽmpl/</span><span class="chip"><b>pervasive</b><i>形</i>/pərvéisiv/</span><span class="chip"><b>ubiquitous</b><i>形</i>/juːbíkwətəs/</span></div></div>
+<div class="gloss-scene"><h4>Scene 09</h4><div class="chip-row"><span class="chip"><b>deduce</b><i>動</i>/didjúːs/</span><span class="chip"><b>simulate</b><i>動</i>/símjulèit/</span><span class="chip"><b>merge</b><i>動</i>/mə́ːrdʒ/</span><span class="chip"><b>penetrate</b><i>動</i>/pénətrèit/</span><span class="chip"><b>cater</b><i>動</i>/kéitər/</span><span class="chip"><b>assault</b><i>名</i>/əsɔ́ːlt/</span><span class="chip"><b>torture</b><i>名</i>/tɔ́ːrtʃər/</span><span class="chip"><b>bleed</b><i>動</i>/blíːd/ （過去 bled）</span><span class="chip"><b>erect</b><i>動</i>/irékt/</span><span class="chip"><b>cherish</b><i>動</i>/tʃériʃ/</span><span class="chip"><b>arouse</b><i>動</i>/əráuz/</span><span class="chip"><b>doom</b><i>動</i>/dúːm/</span><span class="chip"><b>mourn</b><i>動</i>/mɔ́ːrn/</span><span class="chip"><b>dread</b><i>動</i>/dréd/</span><span class="chip"><b>nourish</b><i>動</i>/nə́ːriʃ/</span><span class="chip"><b>inject</b><i>動</i>/indʒékt/</span><span class="chip"><b>swear</b><i>動</i>/swéər/ （過去 swore）</span><span class="chip"><b>bid</b><i>動</i>/bíd/</span><span class="chip"><b>corrupt</b><i>動</i>/kərʌ́pt/</span><span class="chip"><b>preoccupy</b><i>動</i>/priákjupài/</span><span class="chip"><b>browse</b><i>動</i>/bráuz/</span><span class="chip"><b>compile</b><i>動</i>/kəmpáil/</span><span class="chip"><b>allocate</b><i>動</i>/ǽləkèit/</span><span class="chip"><b>offset</b><i>動</i>/ɔ̀ːfsét/</span><span class="chip"><b>restrain</b><i>動</i>/ristréin/</span><span class="chip"><b>comply</b><i>動</i>/kəmplái/</span><span class="chip"><b>expire</b><i>動</i>/ikspáiər/</span><span class="chip"><b>embark</b><i>動</i>/imbáːrk/</span><span class="chip"><b>flap</b><i>動</i>/flǽp/</span><span class="chip"><b>furnish</b><i>動</i>/fə́ːrniʃ/</span><span class="chip"><b>forge</b><i>動</i>/fɔ́ːrdʒ/</span><span class="chip"><b>thrust</b><i>動</i>/θrʌ́st/</span><span class="chip"><b>dispatch</b><i>動</i>/dispǽtʃ/</span><span class="chip"><b>resent</b><i>動</i>/rizént/</span><span class="chip"><b>reconcile</b><i>動</i>/rékənsàil/</span><span class="chip"><b>allege</b><i>動</i>/əlédʒ/</span><span class="chip"><b>oppress</b><i>動</i>/əprés/</span><span class="chip"><b>expel</b><i>動</i>/ikspél/</span><span class="chip"><b>ascend</b><i>動</i>/əsénd/</span><span class="chip"><b>commence</b><i>動</i>/kəméns/</span></div></div>
+<div class="gloss-scene"><h4>Scene 10</h4><div class="chip-row"><span class="chip"><b>advent</b><i>名</i>/ǽdvent/</span><span class="chip"><b>reign</b><i>名</i>/réin/</span><span class="chip"><b>diplomacy</b><i>名</i>/diplóuməsi/</span><span class="chip"><b>embassy</b><i>名</i>/émbəsi/</span><span class="chip"><b>exile</b><i>名</i>/égzail/</span><span class="chip"><b>refuge</b><i>名</i>/réfjuːdʒ/</span><span class="chip"><b>plight</b><i>名</i>/pláit/</span><span class="chip"><b>solitude</b><i>名</i>/sálətjùːd/</span><span class="chip"><b>fallacy</b><i>名</i>/fǽləsi/</span><span class="chip"><b>latitude</b><i>名</i>/lǽtətjùːd/</span><span class="chip"><b>eclipse</b><i>名</i>/iklíps/</span><span class="chip"><b>basin</b><i>名</i>/béisn/</span><span class="chip"><b>erosion</b><i>名</i>/iróuʒən/</span><span class="chip"><b>archaeology</b><i>名</i>/àːrkiálədʒi/</span><span class="chip"><b>errand</b><i>名</i>/érənd/</span><span class="chip"><b>mercy</b><i>名</i>/mə́ːrsi/</span><span class="chip"><b>rhetoric</b><i>名</i>/rétərik/</span><span class="chip"><b>verse</b><i>名</i>/və́ːrs/</span><span class="chip"><b>congestion</b><i>名</i>/kəndʒéstʃən/</span><span class="chip"><b>sewage</b><i>名</i>/súːidʒ/</span><span class="chip"><b>complement</b><i>名</i>/kámpləmənt/</span><span class="chip"><b>subsidy</b><i>名</i>/sʌ́bsədi/</span><span class="chip"><b>mortgage</b><i>名</i>/mɔ́ːrgidʒ/</span><span class="chip"><b>attorney</b><i>名</i>/ətə́ːrni/</span><span class="chip"><b>outfit</b><i>名</i>/áutfìt/</span><span class="chip"><b>bulk</b><i>名</i>/bʌ́lk/</span><span class="chip"><b>reunion</b><i>名</i>/riːjúːnjən/</span><span class="chip"><b>synthesis</b><i>名</i>/sínθəsis/</span><span class="chip"><b>mold</b><i>名</i>/móuld/</span><span class="chip"><b>thirst</b><i>名</i>/θə́ːrst/</span><span class="chip"><b>greed</b><i>名</i>/gríːd/</span><span class="chip"><b>bribe</b><i>名</i>/bráib/</span><span class="chip"><b>contempt</b><i>名</i>/kəntémpt/</span><span class="chip"><b>texture</b><i>名</i>/tékstʃər/</span><span class="chip"><b>orphan</b><i>名</i>/ɔ́ːrfn/</span><span class="chip"><b>harassment</b><i>名</i>/hərǽsmənt/</span><span class="chip"><b>hay</b><i>名</i>/héi/</span><span class="chip"><b>doctrine</b><i>名</i>/dáktrin/</span></div></div>
+<div class="gloss-scene"><h4>Scene 11</h4><div class="chip-row"><span class="chip"><b>holistic</b><i>形</i>/houlístik/</span><span class="chip"><b>liable</b><i>形</i>/láiəbl/</span><span class="chip"><b>earnest</b><i>形</i>/ə́ːrnist/</span><span class="chip"><b>intelligible</b><i>形</i>/intélidʒəbl/</span><span class="chip"><b>abrupt</b><i>形</i>/əbrʌ́pt/</span><span class="chip"><b>reckless</b><i>形</i>/réklis/</span><span class="chip"><b>furious</b><i>形</i>/fjúəriəs/</span><span class="chip"><b>eloquent</b><i>形</i>/éləkwənt/</span><span class="chip"><b>juvenile</b><i>形</i>/dʒúːvənl/</span><span class="chip"><b>notorious</b><i>形</i>/noutɔ́ːriəs/</span><span class="chip"><b>timid</b><i>形</i>/tímid/</span><span class="chip"><b>humid</b><i>形</i>/hjúːmid/</span><span class="chip"><b>contagious</b><i>形</i>/kəntéidʒəs/</span><span class="chip"><b>cynical</b><i>形</i>/sínikl/</span><span class="chip"><b>dumb</b><i>形</i>/dʌ́m/</span><span class="chip"><b>monotonous</b><i>形</i>/mənátənəs/</span><span class="chip"><b>perpetual</b><i>形</i>/pərpétʃuəl/</span><span class="chip"><b>dizzy</b><i>形</i>/dízi/</span><span class="chip"><b>weary</b><i>形</i>/wíəri/</span><span class="chip"><b>numb</b><i>形</i>/nʌ́m/</span><span class="chip"><b>mortal</b><i>形</i>/mɔ́ːrtl/</span><span class="chip"><b>zealous</b><i>形</i>/zéləs/</span></div></div>
+  </details>
+
+  <footer class="page-foot">ターゲット1900 ドラマ読本 · Part 6 「六週間の谷」</footer>
+  <p class="back-link"><a href="index.html">← シリーズ一覧にもどる</a></p>
+</div>
+
+<script>
+  var root = document.getElementById('root');
+  var g = document.getElementById('glossToggle');
+  var j = document.getElementById('jaToggle');
+  function sync() {
+    root.classList.toggle('no-gloss', !g.checked);
+    root.classList.toggle('no-ja', !j.checked);
+  }
+  g.addEventListener('change', sync);
+  j.addEventListener('change', sync);
+  sync();
+
+  // ---- speech synthesis ----
+  (function () {
+    var supported = 'speechSynthesis' in window;
+    var synth = supported ? window.speechSynthesis : null;
+    var voice = null;
+
+    function pickVoice() {
+      if (!supported) return;
+      var voices = synth.getVoices();
+      voice =
+        voices.find(function (v) { return v.lang === 'en-US'; }) ||
+        voices.find(function (v) { return /^en/.test(v.lang); }) ||
+        voices[0] || null;
+    }
+    if (supported) {
+      pickVoice();
+      synth.addEventListener('voiceschanged', pickVoice);
+    }
+
+    function makeUtterance(text) {
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.95;
+      if (voice) u.voice = voice;
+      return u;
+    }
+
+    var scenePlayingId = null;
+
+    function stopAll() {
+      if (supported) synth.cancel();
+      document.querySelectorAll('.s.speaking').forEach(function (el) {
+        el.classList.remove('speaking');
+      });
+      document.querySelectorAll('button.scene-play.playing').forEach(function (btn) {
+        btn.classList.remove('playing');
+        btn.textContent = '🔊 場面を聞く';
+      });
+      scenePlayingId = null;
+    }
+
+    var story = document.getElementById('story');
+
+    story.addEventListener('click', function (e) {
+      var sayBtn = e.target.closest('[data-say]');
+      if (sayBtn) {
+        if (!supported) {
+          alert('お使いのブラウザは音声読み上げに対応していません。');
+          return;
+        }
+        var span = sayBtn.closest('.s');
+        var text = span.getAttribute('data-text');
+        var wasThisSpeaking = span.classList.contains('speaking');
+        stopAll();
+        if (wasThisSpeaking) return;
+        var u = makeUtterance(text);
+        span.classList.add('speaking');
+        u.onend = function () { span.classList.remove('speaking'); };
+        u.onerror = function () { span.classList.remove('speaking'); };
+        synth.speak(u);
+        return;
+      }
+
+      var sceneBtn = e.target.closest('button.scene-play');
+      if (sceneBtn) {
+        if (!supported) {
+          alert('お使いのブラウザは音声読み上げに対応していません。');
+          return;
+        }
+        var sceneId = sceneBtn.getAttribute('data-scene');
+        if (scenePlayingId === sceneId) {
+          stopAll();
+          return;
+        }
+        stopAll();
+        scenePlayingId = sceneId;
+        sceneBtn.classList.add('playing');
+        sceneBtn.textContent = '■ 停止';
+        var section = document.getElementById('scene-' + sceneId);
+        var sentences = Array.prototype.slice.call(section.querySelectorAll('.s'));
+        var i = 0;
+        function next() {
+          if (scenePlayingId !== sceneId || i >= sentences.length) {
+            stopAll();
+            return;
+          }
+          document.querySelectorAll('.s.speaking').forEach(function (x) {
+            x.classList.remove('speaking');
+          });
+          var el = sentences[i];
+          el.classList.add('speaking');
+          el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          var u = makeUtterance(el.getAttribute('data-text'));
+          u.onend = function () { i++; next(); };
+          u.onerror = function () { i++; next(); };
+          synth.speak(u);
+        }
+        next();
+      }
+    });
+  })();
+</script>

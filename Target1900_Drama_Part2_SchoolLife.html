@@ -1,0 +1,839 @@
+<title>三分間のスピーチ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --paper: #f7f3ec;
+    --paper-raised: #fffdf9;
+    --ink: #262a33;
+    --ink-soft: #5b5f6b;
+    --fog: #c9d2d9;
+    --fog-line: #dfe4e8;
+    --ember: #af6a34;
+    --ember-soft: #c98a54;
+    --ja-ink: #3a3f4c;
+    --shadow: 0 1px 2px rgba(38,42,51,0.06), 0 8px 24px rgba(38,42,51,0.05);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #12151c;
+      --paper-raised: #191d26;
+      --ink: #e9ecf1;
+      --ink-soft: #9aa1ae;
+      --fog: #3a4250;
+      --fog-line: #2a303b;
+      --ember: #e0a06a;
+      --ember-soft: #c98a54;
+      --ja-ink: #d7dbe3;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #12151c;
+    --paper-raised: #191d26;
+    --ink: #e9ecf1;
+    --ink-soft: #9aa1ae;
+    --fog: #3a4250;
+    --fog-line: #2a303b;
+    --ember: #e0a06a;
+    --ember-soft: #c98a54;
+    --ja-ink: #d7dbe3;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Lora", "Hiragino Mincho ProN", serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 2.75rem 1.25rem 6rem;
+  }
+
+  /* ---------- Header ---------- */
+  header.hero {
+    margin-bottom: 2.25rem;
+  }
+  .eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ember);
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+  }
+  .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 1.4em;
+    height: 1px;
+    background: var(--ember);
+  }
+  h1.title {
+    font-family: "Shippori Mincho", serif;
+    font-weight: 700;
+    font-size: clamp(2.1rem, 9vw, 2.9rem);
+    margin: 0.5rem 0 0.15rem;
+    text-wrap: balance;
+    letter-spacing: 0.02em;
+  }
+  .title-en {
+    font-family: "Lora", serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    margin: 0 0 1rem;
+  }
+  .meta-line {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em 0.9em;
+    border-top: 1px solid var(--fog-line);
+    border-bottom: 1px solid var(--fog-line);
+    padding: 0.6rem 0;
+  }
+  .meta-line span { white-space: nowrap; }
+  p.note {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    margin: 0.9rem 0 0;
+  }
+
+  /* ---------- Controls ---------- */
+  .controls {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin: 1.4rem 0 0;
+  }
+  .switch {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    color: var(--ink-soft);
+    background: var(--paper-raised);
+    border: 1px solid var(--fog-line);
+    border-radius: 999px;
+    padding: 0.4rem 0.85rem 0.4rem 0.6rem;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: var(--shadow);
+  }
+  .switch input { display: none; }
+  .switch .knob {
+    width: 1.9em;
+    height: 1.1em;
+    border-radius: 999px;
+    background: var(--fog);
+    position: relative;
+    transition: background .15s ease;
+    flex: none;
+  }
+  .switch .knob::after {
+    content: "";
+    position: absolute;
+    top: 0.14em; left: 0.14em;
+    width: 0.82em; height: 0.82em;
+    border-radius: 50%;
+    background: var(--paper-raised);
+    transition: transform .15s ease;
+  }
+  .switch input:checked ~ .knob { background: var(--ember); }
+  .switch input:checked ~ .knob::after { transform: translateX(0.8em); }
+
+  /* ---------- Scenes ---------- */
+  section.scene {
+    margin-top: 3rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--fog-line);
+  }
+  section.scene:first-of-type { margin-top: 2.6rem; }
+  .scene-head {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.6em 0.75em;
+    margin-bottom: 1rem;
+  }
+  .scene-head h2 { flex: 1 1 auto; }
+  button.scene-play {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--ink);
+    background: var(--paper-raised);
+    border: 1px solid var(--fog-line);
+    border-radius: 999px;
+    padding: 0.32em 0.85em;
+    cursor: pointer;
+    white-space: nowrap;
+    flex: none;
+    box-shadow: var(--shadow);
+  }
+  button.scene-play.playing {
+    background: var(--ember);
+    color: var(--paper-raised);
+    border-color: var(--ember);
+  }
+  .scene-tag {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--ember);
+    border: 1px solid var(--ember-soft);
+    border-radius: 4px;
+    padding: 0.15em 0.5em;
+    flex: none;
+  }
+  .scene-head h2 {
+    font-family: "Shippori Mincho", serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  p.en-paragraph {
+    font-size: 1.02rem;
+    line-height: 1.85;
+    text-align: justify;
+    hyphens: auto;
+  }
+  .s { }
+  a.num {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.62em;
+    color: var(--ember);
+    vertical-align: super;
+    line-height: 0;
+    margin-right: 0.28em;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  button.say {
+    font-family: inherit;
+    border: none;
+    background: none;
+    color: var(--ember);
+    cursor: pointer;
+    font-size: 0.68em;
+    vertical-align: super;
+    line-height: 0;
+    padding: 0 0.2em 0 0;
+    margin-right: 0.2em;
+  }
+  button.say:hover { color: var(--ember-soft); }
+  .s.speaking {
+    background: color-mix(in srgb, var(--ember) 18%, transparent);
+    border-radius: 3px;
+    box-shadow: 0 0 0 0.15em color-mix(in srgb, var(--ember) 18%, transparent);
+  }
+  strong.vocab {
+    color: var(--ember);
+    font-weight: 600;
+  }
+  span.gloss {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.62em;
+    color: var(--ink-soft);
+    vertical-align: super;
+    line-height: 0;
+    margin: 0 0.15em;
+    white-space: nowrap;
+  }
+  .no-gloss span.gloss { display: none; }
+
+  .ja-block {
+    margin-top: 1.1rem;
+    padding: 0.9rem 1rem 0.2rem;
+    background: var(--paper-raised);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+  }
+  .no-ja .ja-block { display: none; }
+  .ja-row {
+    display: flex;
+    gap: 0.65em;
+    align-items: baseline;
+    padding-bottom: 0.7rem;
+  }
+  .ja-row a.ln {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--ink-soft);
+    text-decoration: none;
+    flex: none;
+    min-width: 1.6em;
+    text-align: right;
+    opacity: 0.75;
+  }
+  .ja-row p {
+    font-family: "Shippori Mincho", serif;
+    color: var(--ja-ink);
+    font-size: 0.98rem;
+    line-height: 1.7;
+    margin: 0;
+  }
+  .ja-row p strong { color: var(--ember); font-weight: 600; }
+
+  a.num:hover, .ja-row a.ln:hover { text-decoration: underline; }
+  a.num:target, span.s:target { background: color-mix(in srgb, var(--ember) 16%, transparent); border-radius: 3px; }
+  .ja-row:target { background: color-mix(in srgb, var(--ember) 12%, transparent); border-radius: 6px; }
+
+  /* ---------- Review card ---------- */
+  .review-card {
+    margin-top: 3rem;
+    padding: 1.4rem 1.4rem 1.6rem;
+    background: var(--paper-raised);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border-top: 3px solid var(--ember);
+  }
+  .review-card h3 {
+    font-family: "Shippori Mincho", serif;
+    font-size: 1.05rem;
+    margin: 0 0 0.3rem;
+  }
+  .review-card p {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    margin: 0 0 0.9rem;
+  }
+  .word-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .word-chips span {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.78rem;
+    background: var(--paper);
+    border: 1px solid var(--fog-line);
+    border-radius: 999px;
+    padding: 0.25em 0.7em;
+  }
+
+  /* ---------- Glossary appendix ---------- */
+  details.appendix {
+    margin-top: 2.4rem;
+    border-top: 1px solid var(--fog-line);
+    padding-top: 1.2rem;
+  }
+  details.appendix > summary {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    cursor: pointer;
+    list-style: none;
+  }
+  details.appendix > summary::-webkit-details-marker { display: none; }
+  details.appendix > summary::before {
+    content: "▸ ";
+    color: var(--ember);
+  }
+  details.appendix[open] > summary::before { content: "▾ "; }
+  .gloss-scene { margin-top: 1.1rem; }
+  .gloss-scene h4 {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--ember);
+    letter-spacing: 0.08em;
+    margin: 0 0 0.4rem;
+  }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .chip {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    background: var(--paper);
+    border: 1px solid var(--fog-line);
+    border-radius: 6px;
+    padding: 0.2em 0.5em;
+  }
+  .chip b { color: var(--ink); font-weight: 600; }
+  .chip i { font-style: normal; color: var(--ember); margin: 0 0.3em; }
+
+  footer.page-foot {
+    margin-top: 3rem;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  p.back-link {
+    text-align: center;
+    margin-top: 0.6rem;
+  }
+  p.back-link a {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    color: var(--ember);
+    text-decoration: none;
+  }
+  p.back-link a:hover { text-decoration: underline; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+
+<div class="page" id="root">
+
+  <header class="hero">
+    <div class="eyebrow">Target 1900 対訳ノート · Part 2</div>
+    <h1 class="title">三分間のスピーチ</h1>
+    <p class="title-en">Three Minutes ── 高校生の日常編</p>
+    <div class="meta-line">
+      <span>収録語　target–launch（300語）</span>
+      <span>全8 Scene</span>
+      <span>全185文</span>
+    </div>
+    <p class="note">太字はターゲット語（単語帳の意味で使用）。番号は英文・和文で対応しています。▶で1文、各Sceneの🔊で場面全体を読み上げます（対応ブラウザのみ）。</p>
+
+    <div class="controls">
+      <label class="switch">
+        <input type="checkbox" id="glossToggle" checked>
+        <span class="knob"></span>
+        語注（発音・品詞）
+      </label>
+      <label class="switch">
+        <input type="checkbox" id="jaToggle" checked>
+        <span class="knob"></span>
+        日本語訳
+      </label>
+    </div>
+  </header>
+
+  <main id="story">
+
+    <section class="scene" id="scene-1">
+      <div class="scene-head">
+        <span class="scene-tag">Scene 01</span>
+        <h2>選挙が始まる</h2>
+        <button type="button" class="scene-play" data-scene="1">🔊 場面を聞く</button>
+      </div>
+      <p class="en-paragraph"><span class="s" id="s1" data-text="Kaito&#x27;s target was simple: to win the student council election. Three elements decided everything — speech, poster, and luck."><a class="num" href="#j1">1</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Kaito's <strong class="vocab">target</strong><span class="gloss">名 /táːrgit/</span> was simple: to win the student council election. Three <strong class="vocab">elements</strong><span class="gloss">名 /éləmənt/</span> decided everything — speech, poster, and luck.</span> <span class="s" id="s2" data-text="His principle was never to lie, and that principle had its origin in his father&#x27;s words."><a class="num" href="#j2">2</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>His <strong class="vocab">principle</strong><span class="gloss">名 /prínsəpl/</span> was never to lie, and that <strong class="vocab">principle</strong> had its <strong class="vocab">origin</strong><span class="gloss">名 /ɔ́ːrədʒin/</span> in his father's words.</span> <span class="s" id="s3" data-text="A strange phenomenon happened that morning: the atmosphere in the gym felt heavy."><a class="num" href="#j3">3</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A strange <strong class="vocab">phenomenon</strong><span class="gloss">名 /finámənàn/</span> happened that morning: the <strong class="vocab">atmosphere</strong><span class="gloss">名 /ǽtməsfìər/</span> in the gym felt heavy.</span> <span class="s" id="s4" data-text="The new student, Mei, had a quiet personality, but her capacity for work was surprising."><a class="num" href="#j4">4</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The new student, Mei, had a quiet <strong class="vocab">personality</strong><span class="gloss">名 /pə̀ːrsənǽləti/</span>, but her <strong class="vocab">capacity</strong><span class="gloss">名 /kəpǽsəti/</span> for work was surprising.</span> <span class="s" id="s5" data-text="The club sold cookies for a small profit."><a class="num" href="#j5">5</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The club sold cookies for a small <strong class="vocab">profit</strong><span class="gloss">名 /práfit/</span>.</span> <span class="s" id="s6" data-text="Under normal circumstances, no first-year student joins a campaign, but Mei helped in a friendly manner."><a class="num" href="#j6">6</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Under normal <strong class="vocab">circumstances</strong><span class="gloss">名 /sə́ːrkəmstæ̀ns/</span>, no first-year student joins a <strong class="vocab">campaign</strong><span class="gloss">名 /kæmpéin/</span>, but Mei helped in a friendly <strong class="vocab">manner</strong><span class="gloss">名 /mǽnər/</span>.</span> <span class="s" id="s7" data-text="His rival Sora was a real threat, and Sora asked local residents for support."><a class="num" href="#j7">7</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>His rival Sora was a real <strong class="vocab">threat</strong><span class="gloss">名 /θrét/</span>, and Sora asked local <strong class="vocab">residents</strong><span class="gloss">名 /rézədənt/</span> for support.</span> <span class="s" id="s8" data-text="&quot;Wealth does not decide an election,&quot; Kaito said."><a class="num" href="#j8">8</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>"<strong class="vocab">Wealth</strong><span class="gloss">名 /wélθ/</span> does not decide an election," Kaito said.</span> <span class="s" id="s9" data-text="Their school was a public institution, so the council had little authority."><a class="num" href="#j9">9</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Their school was a public <strong class="vocab">institution</strong><span class="gloss">名 /ìnstətjúːʃən/</span>, so the council had little <strong class="vocab">authority</strong><span class="gloss">名 /əθɔ́ːrəti/</span>.</span> <span class="s" id="s10" data-text="Still, every student had one vote."><a class="num" href="#j10">10</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Still, every student had one <strong class="vocab">vote</strong><span class="gloss">名 /vóut/</span>.</span> <span class="s" id="s11" data-text="The sight of four hundred chairs made him nervous."><a class="num" href="#j11">11</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The <strong class="vocab">sight</strong><span class="gloss">名 /sáit/</span> of four hundred chairs made him nervous.</span> <span class="s" id="s12" data-text="They had no fund for posters, so Mei built a simple web page."><a class="num" href="#j12">12</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>They had no <strong class="vocab">fund</strong><span class="gloss">名 /fʌ́nd/</span> for posters, so Mei built a simple <strong class="vocab">web</strong><span class="gloss">名 /wéb/</span> page.</span> <span class="s" id="s13" data-text="A paper crane became their symbol."><a class="num" href="#j13">13</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A paper crane became their <strong class="vocab">symbol</strong><span class="gloss">名 /símbl/</span>.</span> <span class="s" id="s14" data-text="Mei&#x27;s analysis of last year&#x27;s result was sharp, and she wrote a shorter version of his speech."><a class="num" href="#j14">14</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Mei's <strong class="vocab">analysis</strong><span class="gloss">名 /ənǽləsis/</span> of last year's result was sharp, and she wrote a shorter <strong class="vocab">version</strong><span class="gloss">名 /və́ːrʒən/</span> of his speech.</span> <span class="s" id="s15" data-text="&quot;You need the voters&#x27; perspective,&quot; she said."><a class="num" href="#j15">15</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>"You need the voters' <strong class="vocab">perspective</strong><span class="gloss">名 /pərspéktiv/</span>," she said.</span> <span class="s" id="s16" data-text="On Wednesday the club faced a crisis."><a class="num" href="#j16">16</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>On Wednesday the club faced a <strong class="vocab">crisis</strong><span class="gloss">名 /kráisis/</span>.</span> <span class="s" id="s17" data-text="The typhoon was not a disaster, but it canceled the lecture on psychology."><a class="num" href="#j17">17</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The typhoon was not a <strong class="vocab">disaster</strong><span class="gloss">名 /dizǽstər/</span>, but it canceled the <strong class="vocab">lecture</strong><span class="gloss">名 /léktʃər/</span> on <strong class="vocab">psychology</strong><span class="gloss">名 /saikálədʒi/</span>.</span> <span class="s" id="s18" data-text="In social studies they discussed gender and old customs, and learned how a court decides a case."><a class="num" href="#j18">18</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>In social studies they discussed <strong class="vocab">gender</strong><span class="gloss">名 /dʒéndər/</span> and old <strong class="vocab">customs</strong><span class="gloss">名 /kʌ́stəm/</span>, and learned how a <strong class="vocab">court</strong><span class="gloss">名 /kɔ́ːrt/</span> decides a case.</span> <span class="s" id="s19" data-text="The next unit covered the desert, the soil, and agriculture."><a class="num" href="#j19">19</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The next unit covered the <strong class="vocab">desert</strong><span class="gloss">名 /dézərt/</span>, the <strong class="vocab">soil</strong><span class="gloss">名 /sɔ́il/</span>, and <strong class="vocab">agriculture</strong><span class="gloss">名 /ǽgrikʌ̀ltʃər/</span>.</span> <span class="s" id="s20" data-text="A fossil in the science room was the school&#x27;s pride."><a class="num" href="#j20">20</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A <strong class="vocab">fossil</strong><span class="gloss">名 /fásl/</span> in the science room was the school's pride.</span> <span class="s" id="s21" data-text="Kaito printed one document with all the rules, but his vocabulary was too difficult for a speech."><a class="num" href="#j21">21</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Kaito printed one <strong class="vocab">document</strong><span class="gloss">名 /dákjumənt/</span> with all the rules, but his <strong class="vocab">vocabulary</strong><span class="gloss">名 /voukǽbjulèri/</span> was too difficult for a speech.</span></p>
+      <div class="ja-block">
+      <div class="ja-row" id="j1"><a class="ln" href="#s1">1</a><p>カイトの<strong>目標</strong>は単純だった。生徒会選挙に勝つこと。3つの<strong>要素</strong>がすべてを決める。演説、ポスター、そして運。</p></div>
+      <div class="ja-row" id="j2"><a class="ln" href="#s2">2</a><p>彼の<strong>信条</strong>は決してうそをつかないこと。その<strong>信条</strong>の<strong>起源</strong>は父の言葉にあった。</p></div>
+      <div class="ja-row" id="j3"><a class="ln" href="#s3">3</a><p>その朝、奇妙な<strong>現象</strong>が起きた。体育館の<strong>雰囲気</strong>が重かったのだ。</p></div>
+      <div class="ja-row" id="j4"><a class="ln" href="#s4">4</a><p>転校生のメイは静かな<strong>性格</strong>だったが、仕事の<strong>能力</strong>は驚くほどだった。</p></div>
+      <div class="ja-row" id="j5"><a class="ln" href="#s5">5</a><p>部はわずかな<strong>利益</strong>のためにクッキーを売った。</p></div>
+      <div class="ja-row" id="j6"><a class="ln" href="#s6">6</a><p>普通の<strong>状況</strong>なら1年生が選挙<strong>運動</strong>に加わることはないが、メイは親しみやすい<strong>やり方</strong>で手伝った。</p></div>
+      <div class="ja-row" id="j7"><a class="ln" href="#s7">7</a><p>ライバルのソラは本当の<strong>脅威</strong>で、地元の<strong>住民</strong>に支持を求めた。</p></div>
+      <div class="ja-row" id="j8"><a class="ln" href="#s8">8</a><p>「<strong>富</strong>が選挙を決めるわけじゃない」とカイトは言った。</p></div>
+      <div class="ja-row" id="j9"><a class="ln" href="#s9">9</a><p>彼らの学校は公の<strong>機関</strong>なので、生徒会の<strong>権限</strong>は小さかった。</p></div>
+      <div class="ja-row" id="j10"><a class="ln" href="#s10">10</a><p>それでも生徒は全員1<strong>票</strong>を持っていた。</p></div>
+      <div class="ja-row" id="j11"><a class="ln" href="#s11">11</a><p>400脚の椅子の<strong>光景</strong>が彼を緊張させた。</p></div>
+      <div class="ja-row" id="j12"><a class="ln" href="#s12">12</a><p>ポスターの<strong>資金</strong>がなかったので、メイは簡単な<strong>ウェブ</strong>ページを作った。</p></div>
+      <div class="ja-row" id="j13"><a class="ln" href="#s13">13</a><p>折り鶴が二人の<strong>象徴</strong>になった。</p></div>
+      <div class="ja-row" id="j14"><a class="ln" href="#s14">14</a><p>昨年の結果についてのメイの<strong>分析</strong>は鋭く、彼女は演説の短い<strong>版</strong>を書いた。</p></div>
+      <div class="ja-row" id="j15"><a class="ln" href="#s15">15</a><p>「有権者の<strong>視点</strong>が必要よ」と彼女は言った。</p></div>
+      <div class="ja-row" id="j16"><a class="ln" href="#s16">16</a><p>水曜、部は<strong>危機</strong>に直面した。</p></div>
+      <div class="ja-row" id="j17"><a class="ln" href="#s17">17</a><p>台風は<strong>災害</strong>ではなかったが、<strong>心理学</strong>の<strong>講義</strong>を中止にした。</p></div>
+      <div class="ja-row" id="j18"><a class="ln" href="#s18">18</a><p>社会の授業で二人は<strong>性別</strong>や古い<strong>慣習</strong>を話し合い、<strong>裁判所</strong>がどう判断するかを学んだ。</p></div>
+      <div class="ja-row" id="j19"><a class="ln" href="#s19">19</a><p>次の単元は<strong>砂漠</strong>、<strong>土壌</strong>、<strong>農業</strong>だった。</p></div>
+      <div class="ja-row" id="j20"><a class="ln" href="#s20">20</a><p>理科室の<strong>化石</strong>は学校の誇りだった。</p></div>
+      <div class="ja-row" id="j21"><a class="ln" href="#s21">21</a><p>カイトは規則をまとめた<strong>文書</strong>を1枚印刷したが、彼の<strong>語彙</strong>は演説には難しすぎた。</p></div>
+      </div>
+    </section>
+
+
+    <section class="scene" id="scene-2">
+      <div class="scene-head">
+        <span class="scene-tag">Scene 02</span>
+        <h2>ディベート大会へ</h2>
+        <button type="button" class="scene-play" data-scene="2">🔊 場面を聞く</button>
+      </div>
+      <p class="en-paragraph"><span class="s" id="s22" data-text="Mei was intelligent but never conscious of it."><a class="num" href="#j22">22</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Mei was <strong class="vocab">intelligent</strong><span class="gloss">形 /intélədʒənt/</span> but never <strong class="vocab">conscious</strong><span class="gloss">形 /kánʃəs/</span> of it.</span> <span class="s" id="s23" data-text="She was capable of writing accurate numbers in a minute."><a class="num" href="#j23">23</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>She was <strong class="vocab">capable</strong><span class="gloss">形 /kéipəbl/</span> of writing <strong class="vocab">accurate</strong><span class="gloss">形 /ǽkjurət/</span> numbers in a minute.</span> <span class="s" id="s24" data-text="The fundamental problem was trust, and his smile looked artificial on camera."><a class="num" href="#j24">24</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The <strong class="vocab">fundamental</strong><span class="gloss">形 /fʌ̀ndəméntl/</span> problem was trust, and his smile looked <strong class="vocab">artificial</strong><span class="gloss">形 /àːrtəfíʃəl/</span> on camera.</span> <span class="s" id="s25" data-text="&quot;Be firm, not loud,&quot; she said, and the overall plan improved."><a class="num" href="#j25">25</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>"Be <strong class="vocab">firm</strong><span class="gloss">形 /fə́ːrm/</span>, not loud," she said, and the <strong class="vocab">overall</strong><span class="gloss">形 /óuvərɔ̀ːl/</span> plan improved.</span> <span class="s" id="s26" data-text="Their school stood in a rural area."><a class="num" href="#j26">26</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Their school stood in a <strong class="vocab">rural</strong><span class="gloss">形 /rúərəl/</span> area.</span> <span class="s" id="s27" data-text="The debate topics were military spending, nuclear power, and biological research."><a class="num" href="#j27">27</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The debate topics were <strong class="vocab">military</strong><span class="gloss">形 /mílitèri/</span> spending, <strong class="vocab">nuclear</strong><span class="gloss">形 /njúːkliər/</span> power, and <strong class="vocab">biological</strong><span class="gloss">形 /bàiəládʒikl/</span> research.</span> <span class="s" id="s28" data-text="Constant practice helped, though the judges were severe."><a class="num" href="#j28">28</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button><strong class="vocab">Constant</strong><span class="gloss">形 /kánstənt/</span> practice helped, though the judges were <strong class="vocab">severe</strong><span class="gloss">形 /səvíər/</span>.</span> <span class="s" id="s29" data-text="A visual aid worked well in the enormous gym."><a class="num" href="#j29">29</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A <strong class="vocab">visual</strong><span class="gloss">形 /víʒuəl/</span> aid worked well in the <strong class="vocab">enormous</strong><span class="gloss">形 /inɔ́ːrməs/</span> gym.</span> <span class="s" id="s30" data-text="The new microphone was convenient."><a class="num" href="#j30">30</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The new microphone was <strong class="vocab">convenient</strong><span class="gloss">形 /kənvíːnjənt/</span>.</span> <span class="s" id="s31" data-text="They compared domestic examples with mass media reports."><a class="num" href="#j31">31</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>They compared <strong class="vocab">domestic</strong><span class="gloss">形 /dəméstik/</span> examples with <strong class="vocab">mass</strong><span class="gloss">形 /mǽs/</span> media reports.</span> <span class="s" id="s32" data-text="A typical speech lasts three minutes."><a class="num" href="#j32">32</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A <strong class="vocab">typical</strong><span class="gloss">形 /típikl/</span> speech lasts three minutes.</span> <span class="s" id="s33" data-text="Mei hoped to study overseas; nevertheless, she joined the team first."><a class="num" href="#j33">33</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Mei hoped to study <strong class="vocab">overseas</strong><span class="gloss">副 /òuvərsíːz/</span>; <strong class="vocab">nevertheless</strong><span class="gloss">副 /nèvərðəlés/</span>, she joined the team first.</span></p>
+      <div class="ja-block">
+      <div class="ja-row" id="j22"><a class="ln" href="#s22">22</a><p>メイは<strong>聡明</strong>だったが、それを<strong>意識して</strong>いなかった。</p></div>
+      <div class="ja-row" id="j23"><a class="ln" href="#s23">23</a><p>彼女は1分で<strong>正確な</strong>数字を書く<strong>能力があった</strong>。</p></div>
+      <div class="ja-row" id="j24"><a class="ln" href="#s24">24</a><p><strong>基本的な</strong>問題は信頼で、カメラの前の彼の笑顔は<strong>不自然</strong>に見えた。</p></div>
+      <div class="ja-row" id="j25"><a class="ln" href="#s25">25</a><p>「大声じゃなく<strong>確固と</strong>」と彼女は言い、<strong>全体的な</strong>計画がよくなった。</p></div>
+      <div class="ja-row" id="j26"><a class="ln" href="#s26">26</a><p>学校は<strong>田舎の</strong>地域に建っていた。</p></div>
+      <div class="ja-row" id="j27"><a class="ln" href="#s27">27</a><p>討論の題は<strong>軍事</strong>費、<strong>原子力</strong>、<strong>生物学の</strong>研究だった。</p></div>
+      <div class="ja-row" id="j28"><a class="ln" href="#s28">28</a><p>審査員は<strong>厳しかった</strong>が、<strong>絶え間ない</strong>練習が助けになった。</p></div>
+      <div class="ja-row" id="j29"><a class="ln" href="#s29">29</a><p><strong>巨大な</strong>体育館では<strong>視覚の</strong>補助資料がよく効いた。</p></div>
+      <div class="ja-row" id="j30"><a class="ln" href="#s30">30</a><p>新しいマイクは<strong>便利</strong>だった。</p></div>
+      <div class="ja-row" id="j31"><a class="ln" href="#s31">31</a><p>二人は<strong>国内の</strong>例と<strong>マス</strong>メディアの報道を比べた。</p></div>
+      <div class="ja-row" id="j32"><a class="ln" href="#s32">32</a><p><strong>典型的な</strong>演説は3分続く。</p></div>
+      <div class="ja-row" id="j33"><a class="ln" href="#s33">33</a><p>メイは<strong>海外で</strong>学びたかった。<strong>それにもかかわらず</strong>、まずチームに入った。</p></div>
+      </div>
+    </section>
+
+
+    <section class="scene" id="scene-3">
+      <div class="scene-head">
+        <span class="scene-tag">Scene 03</span>
+        <h2>準備</h2>
+        <button type="button" class="scene-play" data-scene="3">🔊 場面を聞く</button>
+      </div>
+      <p class="en-paragraph"><span class="s" id="s34" data-text="Kaito demonstrated how to behave on stage."><a class="num" href="#j34">34</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Kaito <strong class="vocab">demonstrated</strong><span class="gloss">動 /démənstrèit/</span> how to <strong class="vocab">behave</strong><span class="gloss">動 /bihéiv/</span> on stage.</span> <span class="s" id="s35" data-text="&quot;A school must educate, not just win,&quot; the teacher said. He recommended a book, and Kaito purchased it that evening."><a class="num" href="#j35">35</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>"A school must <strong class="vocab">educate</strong><span class="gloss">動 /édʒukèit/</span>, not just win," the teacher said. He <strong class="vocab">recommended</strong><span class="gloss">動 /rèkəménd/</span> a book, and Kaito <strong class="vocab">purchased</strong><span class="gloss">動 /pə́ːrtʃəs/</span> it that evening.</span> <span class="s" id="s36" data-text="He admitted that he was afraid."><a class="num" href="#j36">36</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>He <strong class="vocab">admitted</strong><span class="gloss">動 /ədmít/</span> that he was afraid.</span> <span class="s" id="s37" data-text="&quot;Fear can generate energy,&quot; Mei said."><a class="num" href="#j37">37</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>"Fear can <strong class="vocab">generate</strong><span class="gloss">動 /dʒénərèit/</span> energy," Mei said.</span> <span class="s" id="s38" data-text="They explored the old library, and the number of old maps amazed them."><a class="num" href="#j38">38</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>They <strong class="vocab">explored</strong><span class="gloss">動 /iksplɔ́ːr/</span> the old library, and the number of old maps <strong class="vocab">amazed</strong><span class="gloss">動 /əméiz/</span> them.</span> <span class="s" id="s39" data-text="Kaito tore a page by mistake."><a class="num" href="#j39">39</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Kaito <strong class="vocab">tore</strong><span class="gloss">動 /téər/</span> a page by mistake.</span> <span class="s" id="s40" data-text="They settled the problem in five minutes."><a class="num" href="#j40">40</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>They <strong class="vocab">settled</strong><span class="gloss">動 /sétl/</span> the problem in five minutes.</span> <span class="s" id="s41" data-text="He could not afford a printed poster."><a class="num" href="#j41">41</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>He could not <strong class="vocab">afford</strong><span class="gloss">動 /əfɔ́ːrd/</span> a printed poster.</span> <span class="s" id="s42" data-text="They concluded that a hand-drawn one was better, and they advertised it on the web page."><a class="num" href="#j42">42</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>They <strong class="vocab">concluded</strong><span class="gloss">動 /kənklúːd/</span> that a hand-drawn one was better, and they <strong class="vocab">advertised</strong><span class="gloss">動 /ǽdvərtàiz/</span> it on the web page.</span> <span class="s" id="s43" data-text="In the hallway he encountered Sora, who reminded him of the rules."><a class="num" href="#j43">43</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>In the hallway he <strong class="vocab">encountered</strong><span class="gloss">動 /inkáuntər/</span> Sora, who <strong class="vocab">reminded</strong><span class="gloss">動 /rimáind/</span> him of the rules.</span> <span class="s" id="s44" data-text="Mei located the missing box, which aided the team a lot."><a class="num" href="#j44">44</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Mei <strong class="vocab">located</strong><span class="gloss">動 /lóukeit/</span> the missing box, which <strong class="vocab">aided</strong><span class="gloss">動 /éid/</span> the team a lot.</span> <span class="s" id="s45" data-text="On the way home a small dog bit his bag."><a class="num" href="#j45">45</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>On the way home a small dog <strong class="vocab">bit</strong><span class="gloss">動 /báit/</span> his bag.</span> <span class="s" id="s46" data-text="The shop delivered two hundred copies."><a class="num" href="#j46">46</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The shop <strong class="vocab">delivered</strong><span class="gloss">動 /dilívər/</span> two hundred copies.</span> <span class="s" id="s47" data-text="Kaito began to perceive a change in the school."><a class="num" href="#j47">47</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Kaito began to <strong class="vocab">perceive</strong><span class="gloss">動 /pərsíːv/</span> a change in the school.</span> <span class="s" id="s48" data-text="Students could now distinguish the two candidates."><a class="num" href="#j48">48</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Students could now <strong class="vocab">distinguish</strong><span class="gloss">動 /distíŋgwiʃ/</span> the two candidates.</span> <span class="s" id="s49" data-text="Sora&#x27;s silence implied something."><a class="num" href="#j49">49</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Sora's silence <strong class="vocab">implied</strong><span class="gloss">動 /implái/</span> something.</span> <span class="s" id="s50" data-text="Mei handled the questions calmly, and the teacher praised her."><a class="num" href="#j50">50</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Mei <strong class="vocab">handled</strong><span class="gloss">動 /hǽndl/</span> the questions calmly, and the teacher <strong class="vocab">praised</strong><span class="gloss">動 /préiz/</span> her.</span> <span class="s" id="s51" data-text="Kaito&#x27;s speech appealed to first-year students."><a class="num" href="#j51">51</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Kaito's speech <strong class="vocab">appealed</strong><span class="gloss">動 /əpíːl/</span> to first-year students.</span> <span class="s" id="s52" data-text="He insisted on one thing: no false promises."><a class="num" href="#j52">52</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>He <strong class="vocab">insisted</strong><span class="gloss">動 /insíst/</span> on one thing: no false promises.</span> <span class="s" id="s53" data-text="Two clubs competed for the same room."><a class="num" href="#j53">53</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Two clubs <strong class="vocab">competed</strong><span class="gloss">動 /kəmpíːt/</span> for the same room.</span> <span class="s" id="s54" data-text="The judges ranked the teams."><a class="num" href="#j54">54</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The judges <strong class="vocab">ranked</strong><span class="gloss">動 /rǽŋk/</span> the teams.</span> <span class="s" id="s55" data-text="Sora denied the rumor and rejected the offer."><a class="num" href="#j55">55</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Sora <strong class="vocab">denied</strong><span class="gloss">動 /dinái/</span> the rumor and <strong class="vocab">rejected</strong><span class="gloss">動 /ridʒékt/</span> the offer.</span> <span class="s" id="s56" data-text="Kaito intended to be honest."><a class="num" href="#j56">56</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Kaito <strong class="vocab">intended</strong><span class="gloss">動 /inténd/</span> to be honest.</span> <span class="s" id="s57" data-text="He did not want to expose anyone&#x27;s mistake."><a class="num" href="#j57">57</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>He did not want to <strong class="vocab">expose</strong><span class="gloss">動 /ikspóuz/</span> anyone's mistake.</span> <span class="s" id="s58" data-text="Most students favored his idea."><a class="num" href="#j58">58</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Most students <strong class="vocab">favored</strong><span class="gloss">動 /féivər/</span> his idea.</span> <span class="s" id="s59" data-text="Mei&#x27;s courage inspired him, so he proposed a joint plan."><a class="num" href="#j59">59</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Mei's courage <strong class="vocab">inspired</strong><span class="gloss">動 /inspáiər/</span> him, so he <strong class="vocab">proposed</strong><span class="gloss">動 /prəpóuz/</span> a joint plan.</span> <span class="s" id="s60" data-text="He could not spell &quot;council&quot; correctly."><a class="num" href="#j60">60</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>He could not <strong class="vocab">spell</strong><span class="gloss">動 /spél/</span> "council" correctly.</span> <span class="s" id="s61" data-text="He breathed slowly."><a class="num" href="#j61">61</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>He <strong class="vocab">breathed</strong><span class="gloss">動 /bríːð/</span> slowly.</span> <span class="s" id="s62" data-text="They repaired the broken door of the club room."><a class="num" href="#j62">62</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>They <strong class="vocab">repaired</strong><span class="gloss">動 /ripéər/</span> the broken door of the club room.</span> <span class="s" id="s63" data-text="His speech consisted of three parts."><a class="num" href="#j63">63</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>His speech <strong class="vocab">consisted</strong><span class="gloss">動 /kənsíst/</span> of three parts.</span></p>
+      <div class="ja-block">
+      <div class="ja-row" id="j34"><a class="ln" href="#s34">34</a><p>カイトは舞台での<strong>振る舞い</strong>方を<strong>やってみせた</strong>。</p></div>
+      <div class="ja-row" id="j35"><a class="ln" href="#s35">35</a><p>「学校は勝つためでなく<strong>教育する</strong>ためにある」と先生は言った。先生が本を<strong>勧め</strong>、カイトはその晩それを<strong>購入した</strong>。</p></div>
+      <div class="ja-row" id="j36"><a class="ln" href="#s36">36</a><p>彼は怖いと<strong>認めた</strong>。</p></div>
+      <div class="ja-row" id="j37"><a class="ln" href="#s37">37</a><p>「恐怖は力を<strong>生み出す</strong>」とメイは言った。</p></div>
+      <div class="ja-row" id="j38"><a class="ln" href="#s38">38</a><p>二人は古い図書室を<strong>探索し</strong>、古地図の多さに<strong>びっくりした</strong>。</p></div>
+      <div class="ja-row" id="j39"><a class="ln" href="#s39">39</a><p>カイトは誤ってページを<strong>引き裂いた</strong>。</p></div>
+      <div class="ja-row" id="j40"><a class="ln" href="#s40">40</a><p>二人は5分でその問題を<strong>解決した</strong>。</p></div>
+      <div class="ja-row" id="j41"><a class="ln" href="#s41">41</a><p>彼は印刷ポスターを買う<strong>余裕がなかった</strong>。</p></div>
+      <div class="ja-row" id="j42"><a class="ln" href="#s42">42</a><p>手描きのほうがよいと<strong>結論づけ</strong>、ウェブページで<strong>宣伝した</strong>。</p></div>
+      <div class="ja-row" id="j43"><a class="ln" href="#s43">43</a><p>廊下で彼はソラに<strong>出会い</strong>、ソラは規則を<strong>思い出させた</strong>。</p></div>
+      <div class="ja-row" id="j44"><a class="ln" href="#s44">44</a><p>メイはなくなった箱の<strong>位置を探し当て</strong>、それがチームを大いに<strong>助けた</strong>。</p></div>
+      <div class="ja-row" id="j45"><a class="ln" href="#s45">45</a><p>帰り道、小さな犬が彼のかばんに<strong>かみついた</strong>。</p></div>
+      <div class="ja-row" id="j46"><a class="ln" href="#s46">46</a><p>店は200部を<strong>配達した</strong>。</p></div>
+      <div class="ja-row" id="j47"><a class="ln" href="#s47">47</a><p>カイトは学校の変化に<strong>気づき</strong>始めた。</p></div>
+      <div class="ja-row" id="j48"><a class="ln" href="#s48">48</a><p>生徒たちは今や二人の候補を<strong>区別</strong>できた。</p></div>
+      <div class="ja-row" id="j49"><a class="ln" href="#s49">49</a><p>ソラの沈黙は何かを<strong>暗に意味して</strong>いた。</p></div>
+      <div class="ja-row" id="j50"><a class="ln" href="#s50">50</a><p>メイは質問を冷静に<strong>処理し</strong>、先生は彼女を<strong>賞賛した</strong>。</p></div>
+      <div class="ja-row" id="j51"><a class="ln" href="#s51">51</a><p>カイトの演説は1年生に<strong>訴えた</strong>。</p></div>
+      <div class="ja-row" id="j52"><a class="ln" href="#s52">52</a><p>彼は1つだけ<strong>強く主張した</strong>。偽りの約束はしない、と。</p></div>
+      <div class="ja-row" id="j53"><a class="ln" href="#s53">53</a><p>2つの部が同じ部屋を求めて<strong>競った</strong>。</p></div>
+      <div class="ja-row" id="j54"><a class="ln" href="#s54">54</a><p>審査員はチームを<strong>順位づけた</strong>。</p></div>
+      <div class="ja-row" id="j55"><a class="ln" href="#s55">55</a><p>ソラはうわさを<strong>否定し</strong>、申し出を<strong>拒否した</strong>。</p></div>
+      <div class="ja-row" id="j56"><a class="ln" href="#s56">56</a><p>カイトは正直でいる<strong>つもりだった</strong>。</p></div>
+      <div class="ja-row" id="j57"><a class="ln" href="#s57">57</a><p>彼は誰の失敗も<strong>さらし</strong>たくなかった。</p></div>
+      <div class="ja-row" id="j58"><a class="ln" href="#s58">58</a><p>ほとんどの生徒が彼の考えに<strong>賛成した</strong>。</p></div>
+      <div class="ja-row" id="j59"><a class="ln" href="#s59">59</a><p>メイの勇気が彼を<strong>奮起させ</strong>、彼は共同の計画を<strong>提案した</strong>。</p></div>
+      <div class="ja-row" id="j60"><a class="ln" href="#s60">60</a><p>彼は council を正しく<strong>つづれ</strong>なかった。</p></div>
+      <div class="ja-row" id="j61"><a class="ln" href="#s61">61</a><p>彼はゆっくり<strong>呼吸した</strong>。</p></div>
+      <div class="ja-row" id="j62"><a class="ln" href="#s62">62</a><p>二人は部室の壊れたドアを<strong>修理した</strong>。</p></div>
+      <div class="ja-row" id="j63"><a class="ln" href="#s63">63</a><p>彼の演説は3つの部分<strong>から成って</strong>いた。</p></div>
+      </div>
+    </section>
+
+
+    <section class="scene" id="scene-4">
+      <div class="scene-head">
+        <span class="scene-tag">Scene 04</span>
+        <h2>学校という世界</h2>
+        <button type="button" class="scene-play" data-scene="4">🔊 場面を聞く</button>
+      </div>
+      <p class="en-paragraph"><span class="s" id="s64" data-text="Every comment from the teacher was useful, and the instructions were printed on the back."><a class="num" href="#j64">64</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Every <strong class="vocab">comment</strong><span class="gloss">名 /káment/</span> from the teacher was useful, and the <strong class="vocab">instructions</strong><span class="gloss">名 /instrʌ́kʃən/</span> were printed on the back.</span> <span class="s" id="s65" data-text="In world history they studied religion."><a class="num" href="#j65">65</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>In world history they studied <strong class="vocab">religion</strong><span class="gloss">名 /rilídʒən/</span>.</span> <span class="s" id="s66" data-text="Their neighborhood was quiet, and the school laboratory stayed open late."><a class="num" href="#j66">66</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Their <strong class="vocab">neighborhood</strong><span class="gloss">名 /néibərhùd/</span> was quiet, and the school <strong class="vocab">laboratory</strong><span class="gloss">名 /lǽbərətɔ̀ːri/</span> stayed open late.</span> <span class="s" id="s67" data-text="Mei&#x27;s presence gave him confidence."><a class="num" href="#j67">67</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Mei's <strong class="vocab">presence</strong><span class="gloss">名 /prézns/</span> gave him <strong class="vocab">confidence</strong><span class="gloss">名 /kánfədəns/</span>.</span> <span class="s" id="s68" data-text="No one meant any harm."><a class="num" href="#j68">68</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>No one meant any <strong class="vocab">harm</strong><span class="gloss">名 /háːrm/</span>.</span> <span class="s" id="s69" data-text="The old instrument in the music room still worked."><a class="num" href="#j69">69</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The old <strong class="vocab">instrument</strong><span class="gloss">名 /ínstrəmənt/</span> in the music room still worked.</span> <span class="s" id="s70" data-text="Each question fell into one category."><a class="num" href="#j70">70</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Each question fell into one <strong class="vocab">category</strong><span class="gloss">名 /kǽtəgɔ̀ːri/</span>.</span> <span class="s" id="s71" data-text="The capital of the country was far away, and the outcome surprised everyone."><a class="num" href="#j71">71</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The <strong class="vocab">capital</strong><span class="gloss">名 /kǽpətl/</span> of the country was far away, and the <strong class="vocab">outcome</strong><span class="gloss">名 /áutkʌ̀m/</span> surprised everyone.</span> <span class="s" id="s72" data-text="Kaito had no clear notion of victory, so he wrote a short review of his own speech."><a class="num" href="#j72">72</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Kaito had no clear <strong class="vocab">notion</strong><span class="gloss">名 /nóuʃən/</span> of victory, so he wrote a short <strong class="vocab">review</strong><span class="gloss">名 /rivjúː/</span> of his own speech.</span> <span class="s" id="s73" data-text="Honesty was his best trait, and diversity in the club grew."><a class="num" href="#j73">73</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Honesty was his best <strong class="vocab">trait</strong><span class="gloss">名 /tréit/</span>, and <strong class="vocab">diversity</strong><span class="gloss">名 /dəvə́ːrsəti/</span> in the club grew.</span> <span class="s" id="s74" data-text="Nobody wanted to be the victim of a rumor."><a class="num" href="#j74">74</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Nobody wanted to be the <strong class="vocab">victim</strong><span class="gloss">名 /víktim/</span> of a rumor.</span> <span class="s" id="s75" data-text="The festival was a special occasion, but the school facility was old."><a class="num" href="#j75">75</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The festival was a special <strong class="vocab">occasion</strong><span class="gloss">名 /əkéiʒən/</span>, but the school <strong class="vocab">facility</strong><span class="gloss">名 /fəsíləti/</span> was old.</span> <span class="s" id="s76" data-text="The shop had no stock of paper left."><a class="num" href="#j76">76</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The shop had no <strong class="vocab">stock</strong><span class="gloss">名 /sták/</span> of paper left.</span> <span class="s" id="s77" data-text="A student conference was held in October, and the topic was humanity and technology."><a class="num" href="#j77">77</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A student <strong class="vocab">conference</strong><span class="gloss">名 /kánfərəns/</span> was held in October, and the topic was <strong class="vocab">humanity</strong><span class="gloss">名 /hjuːmǽnəti/</span> and technology.</span> <span class="s" id="s78" data-text="Mei spoke in her local dialect by mistake, and a large proportion of students laughed kindly."><a class="num" href="#j78">78</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Mei spoke in her local <strong class="vocab">dialect</strong><span class="gloss">名 /dáiəlèkt/</span> by mistake, and a large <strong class="vocab">proportion</strong><span class="gloss">名 /prəpɔ́ːrʃən/</span> of students laughed kindly.</span> <span class="s" id="s79" data-text="Kaito gave her a tip about breathing."><a class="num" href="#j79">79</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Kaito gave her a <strong class="vocab">tip</strong><span class="gloss">名 /típ/</span> about breathing.</span> <span class="s" id="s80" data-text="Sora&#x27;s mother was a lawyer, and she met a client near the school."><a class="num" href="#j80">80</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Sora's mother was a <strong class="vocab">lawyer</strong><span class="gloss">名 /lɔ́ːjər/</span>, and she met a <strong class="vocab">client</strong><span class="gloss">名 /kláiənt/</span> near the school.</span> <span class="s" id="s81" data-text="&quot;Take your stuff home,&quot; the teacher said."><a class="num" href="#j81">81</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>"Take your <strong class="vocab">stuff</strong><span class="gloss">名 /stʌ́f/</span> home," the teacher said.</span> <span class="s" id="s82" data-text="Their comfort food after school was ramen."><a class="num" href="#j82">82</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Their <strong class="vocab">comfort</strong><span class="gloss">名 /kʌ́mfərt/</span> food after school was ramen.</span> <span class="s" id="s83" data-text="In philosophy class they asked what a good leader is."><a class="num" href="#j83">83</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>In <strong class="vocab">philosophy</strong><span class="gloss">名 /filásəfi/</span> class they asked what a good leader is.</span> <span class="s" id="s84" data-text="In biology they learned that a whale is a mammal."><a class="num" href="#j84">84</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>In biology they learned that a whale is a <strong class="vocab">mammal</strong><span class="gloss">名 /mǽml/</span>.</span> <span class="s" id="s85" data-text="Quantity is not everything."><a class="num" href="#j85">85</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button><strong class="vocab">Quantity</strong><span class="gloss">名 /kwántəti/</span> is not everything.</span> <span class="s" id="s86" data-text="The landscape from the roof was beautiful, and their club felt like a small tribe."><a class="num" href="#j86">86</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The <strong class="vocab">landscape</strong><span class="gloss">名 /lǽn(d)skèip/</span> from the roof was beautiful, and their club felt like a small <strong class="vocab">tribe</strong><span class="gloss">名 /tráib/</span>.</span> <span class="s" id="s87" data-text="The heart is an important organ."><a class="num" href="#j87">87</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The heart is an important <strong class="vocab">organ</strong><span class="gloss">名 /ɔ́ːrgən/</span>.</span> <span class="s" id="s88" data-text="The debate was a trial for both of them."><a class="num" href="#j88">88</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The debate was a <strong class="vocab">trial</strong><span class="gloss">名 /tráiəl/</span> for both of them.</span> <span class="s" id="s89" data-text="Every group has its own norm and its own code."><a class="num" href="#j89">89</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Every group has its own <strong class="vocab">norm</strong><span class="gloss">名 /nɔ́ːrm/</span> and its own <strong class="vocab">code</strong><span class="gloss">名 /kóud/</span>.</span> <span class="s" id="s90" data-text="Sugar is a sweet substance."><a class="num" href="#j90">90</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Sugar is a sweet <strong class="vocab">substance</strong><span class="gloss">名 /sʌ́bstəns/</span>.</span></p>
+      <div class="ja-block">
+      <div class="ja-row" id="j64"><a class="ln" href="#s64">64</a><p>先生のどの<strong>コメント</strong>も役に立ち、<strong>指示</strong>は裏に印刷されていた。</p></div>
+      <div class="ja-row" id="j65"><a class="ln" href="#s65">65</a><p>世界史で二人は<strong>宗教</strong>を学んだ。</p></div>
+      <div class="ja-row" id="j66"><a class="ln" href="#s66">66</a><p>彼らの<strong>地域</strong>は静かで、学校の<strong>実験室</strong>は遅くまで開いていた。</p></div>
+      <div class="ja-row" id="j67"><a class="ln" href="#s67">67</a><p>メイの<strong>存在</strong>が彼に<strong>自信</strong>を与えた。</p></div>
+      <div class="ja-row" id="j68"><a class="ln" href="#s68">68</a><p>誰も<strong>害</strong>を与えるつもりはなかった。</p></div>
+      <div class="ja-row" id="j69"><a class="ln" href="#s69">69</a><p>音楽室の古い<strong>楽器</strong>はまだ鳴った。</p></div>
+      <div class="ja-row" id="j70"><a class="ln" href="#s70">70</a><p>どの質問も1つの<strong>部類</strong>に入った。</p></div>
+      <div class="ja-row" id="j71"><a class="ln" href="#s71">71</a><p>国の<strong>首都</strong>は遠く、<strong>結果</strong>はみんなを驚かせた。</p></div>
+      <div class="ja-row" id="j72"><a class="ln" href="#s72">72</a><p>カイトには勝利の明確な<strong>観念</strong>がなく、自分の演説の短い<strong>論評</strong>を書いた。</p></div>
+      <div class="ja-row" id="j73"><a class="ln" href="#s73">73</a><p>正直さが彼の一番の<strong>特性</strong>で、部の<strong>多様性</strong>は増していった。</p></div>
+      <div class="ja-row" id="j74"><a class="ln" href="#s74">74</a><p>誰もうわさの<strong>犠牲者</strong>になりたくなかった。</p></div>
+      <div class="ja-row" id="j75"><a class="ln" href="#s75">75</a><p>文化祭は特別な<strong>行事</strong>だったが、学校の<strong>施設</strong>は古かった。</p></div>
+      <div class="ja-row" id="j76"><a class="ln" href="#s76">76</a><p>店には紙の<strong>在庫</strong>が残っていなかった。</p></div>
+      <div class="ja-row" id="j77"><a class="ln" href="#s77">77</a><p>10月に生徒の<strong>会議</strong>が開かれ、題は<strong>人類</strong>と技術だった。</p></div>
+      <div class="ja-row" id="j78"><a class="ln" href="#s78">78</a><p>メイはうっかり地元の<strong>方言</strong>で話し、大きな<strong>割合</strong>の生徒が優しく笑った。</p></div>
+      <div class="ja-row" id="j79"><a class="ln" href="#s79">79</a><p>カイトは呼吸についての<strong>助言</strong>を彼女にした。</p></div>
+      <div class="ja-row" id="j80"><a class="ln" href="#s80">80</a><p>ソラの母は<strong>弁護士</strong>で、学校の近くで<strong>依頼人</strong>に会っていた。</p></div>
+      <div class="ja-row" id="j81"><a class="ln" href="#s81">81</a><p>「自分の<strong>物</strong>は持って帰りなさい」と先生は言った。</p></div>
+      <div class="ja-row" id="j82"><a class="ln" href="#s82">82</a><p>放課後の<strong>心地よさ</strong>をくれる食べ物はラーメンだった。</p></div>
+      <div class="ja-row" id="j83"><a class="ln" href="#s83">83</a><p><strong>哲学</strong>の授業で二人はよい指導者とは何かを問うた。</p></div>
+      <div class="ja-row" id="j84"><a class="ln" href="#s84">84</a><p>生物ではクジラが<strong>哺乳動物</strong>だと学んだ。</p></div>
+      <div class="ja-row" id="j85"><a class="ln" href="#s85">85</a><p><strong>量</strong>がすべてではない。</p></div>
+      <div class="ja-row" id="j86"><a class="ln" href="#s86">86</a><p>屋上からの<strong>風景</strong>は美しく、部は小さな<strong>部族</strong>のようだった。</p></div>
+      <div class="ja-row" id="j87"><a class="ln" href="#s87">87</a><p>心臓は重要な<strong>器官</strong>だ。</p></div>
+      <div class="ja-row" id="j88"><a class="ln" href="#s88">88</a><p>討論は二人にとって<strong>試み</strong>だった。</p></div>
+      <div class="ja-row" id="j89"><a class="ln" href="#s89">89</a><p>どの集団にも独自の<strong>規範</strong>と<strong>規則</strong>がある。</p></div>
+      <div class="ja-row" id="j90"><a class="ln" href="#s90">90</a><p>砂糖は甘い<strong>物質</strong>だ。</p></div>
+      </div>
+    </section>
+
+
+    <section class="scene" id="scene-5">
+      <div class="scene-head">
+        <span class="scene-tag">Scene 05</span>
+        <h2>噂と本番</h2>
+        <button type="button" class="scene-play" data-scene="5">🔊 場面を聞く</button>
+      </div>
+      <p class="en-paragraph"><span class="s" id="s91" data-text="There were multiple reasons and numerous questions."><a class="num" href="#j91">91</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>There were <strong class="vocab">multiple</strong><span class="gloss">形 /mʌ́ltəpl/</span> reasons and <strong class="vocab">numerous</strong><span class="gloss">形 /njúːmərəs/</span> questions.</span> <span class="s" id="s92" data-text="The hallway was narrow."><a class="num" href="#j92">92</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The hallway was <strong class="vocab">narrow</strong><span class="gloss">形 /nǽrou/</span>.</span> <span class="s" id="s93" data-text="The rumor was widespread, but the evidence was not sufficient."><a class="num" href="#j93">93</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The rumor was <strong class="vocab">widespread</strong><span class="gloss">形 /wáidspréd/</span>, but the evidence was not <strong class="vocab">sufficient</strong><span class="gloss">形 /səfíʃənt/</span>.</span> <span class="s" id="s94" data-text="&quot;Use proper words,&quot; said the visitor, who gave a linguistic explanation."><a class="num" href="#j94">94</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>"Use <strong class="vocab">proper</strong><span class="gloss">形 /prápər/</span> words," said the visitor, who gave a <strong class="vocab">linguistic</strong><span class="gloss">形 /liŋgwístik/</span> explanation.</span> <span class="s" id="s95" data-text="The annual debate contest was in November."><a class="num" href="#j95">95</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The <strong class="vocab">annual</strong><span class="gloss">形 /ǽnjuəl/</span> debate contest was in November.</span> <span class="s" id="s96" data-text="They read a contemporary essay about work."><a class="num" href="#j96">96</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>They read a <strong class="vocab">contemporary</strong><span class="gloss">形 /kəntémpərèri/</span> essay about work.</span> <span class="s" id="s97" data-text="Contrary to his fear, the room was warm and the rules were strict but fair."><a class="num" href="#j97">97</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button><strong class="vocab">Contrary</strong><span class="gloss">形 /kántreri/</span> to his fear, the room was warm and the rules were <strong class="vocab">strict</strong><span class="gloss">形 /stríkt/</span> but fair.</span> <span class="s" id="s98" data-text="This was a civil discussion, not a fight, though Sora&#x27;s question was odd."><a class="num" href="#j98">98</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>This was a <strong class="vocab">civil</strong><span class="gloss">形 /sívl/</span> discussion, not a fight, though Sora's question was <strong class="vocab">odd</strong><span class="gloss">形 /ád/</span>.</span> <span class="s" id="s99" data-text="The answer was unknown, and nobody was superior to anyone."><a class="num" href="#j99">99</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The answer was <strong class="vocab">unknown</strong><span class="gloss">形 /ʌnnóun/</span>, and nobody was <strong class="vocab">superior</strong><span class="gloss">形 /səpíəriər/</span> to anyone.</span> <span class="s" id="s100" data-text="Mei was sensitive to noise, but no one became violent."><a class="num" href="#j100">100</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Mei was <strong class="vocab">sensitive</strong><span class="gloss">形 /sénsətiv/</span> to noise, but no one became <strong class="vocab">violent</strong><span class="gloss">形 /váiələnt/</span>.</span> <span class="s" id="s101" data-text="They practiced in a virtual room online."><a class="num" href="#j101">101</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>They practiced in a <strong class="vocab">virtual</strong><span class="gloss">形 /və́ːrtʃuəl/</span> room online.</span> <span class="s" id="s102" data-text="Regardless of the result, they would stay friends."><a class="num" href="#j102">102</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button><strong class="vocab">Regardless</strong><span class="gloss">形 /rigáːrdlis/</span> of the result, they would stay friends.</span> <span class="s" id="s103" data-text="The immediate problem was time; the crucial point was trust."><a class="num" href="#j103">103</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The <strong class="vocab">immediate</strong><span class="gloss">形 /imíːdiət/</span> problem was time; the <strong class="vocab">crucial</strong><span class="gloss">形 /krúːʃəl/</span> point was trust.</span> <span class="s" id="s104" data-text="Kaito felt somewhat better."><a class="num" href="#j104">104</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Kaito felt <strong class="vocab">somewhat</strong><span class="gloss">副 /sʌ́mhwàt/</span> better.</span></p>
+      <div class="ja-block">
+      <div class="ja-row" id="j91"><a class="ln" href="#s91">91</a><p><strong>多様な</strong>理由と<strong>非常に数の多い</strong>質問があった。</p></div>
+      <div class="ja-row" id="j92"><a class="ln" href="#s92">92</a><p>廊下は<strong>狭かった</strong>。</p></div>
+      <div class="ja-row" id="j93"><a class="ln" href="#s93">93</a><p>うわさは<strong>広まって</strong>いたが、証拠は<strong>十分</strong>ではなかった。</p></div>
+      <div class="ja-row" id="j94"><a class="ln" href="#s94">94</a><p>「<strong>適切な</strong>言葉を使いなさい」と、<strong>言語学の</strong>説明をした来客が言った。</p></div>
+      <div class="ja-row" id="j95"><a class="ln" href="#s95">95</a><p><strong>年1回の</strong>討論大会は11月だった。</p></div>
+      <div class="ja-row" id="j96"><a class="ln" href="#s96">96</a><p>二人は仕事についての<strong>現代の</strong>随筆を読んだ。</p></div>
+      <div class="ja-row" id="j97"><a class="ln" href="#s97">97</a><p>彼の恐れとは<strong>反対に</strong>、部屋は暖かく、規則は<strong>厳しかった</strong>が公平だった。</p></div>
+      <div class="ja-row" id="j98"><a class="ln" href="#s98">98</a><p>これは戦いではなく<strong>礼儀正しい</strong>議論だった。もっともソラの質問は<strong>奇妙</strong>だったが。</p></div>
+      <div class="ja-row" id="j99"><a class="ln" href="#s99">99</a><p>答えは<strong>不明</strong>で、誰も他人より<strong>すぐれて</strong>いなかった。</p></div>
+      <div class="ja-row" id="j100"><a class="ln" href="#s100">100</a><p>メイは音に<strong>敏感</strong>だったが、誰も<strong>乱暴</strong>にはならなかった。</p></div>
+      <div class="ja-row" id="j101"><a class="ln" href="#s101">101</a><p>二人はオンラインの<strong>仮想の</strong>部屋で練習した。</p></div>
+      <div class="ja-row" id="j102"><a class="ln" href="#s102">102</a><p>結果に<strong>かまわず</strong>、二人は友達でいるつもりだった。</p></div>
+      <div class="ja-row" id="j103"><a class="ln" href="#s103">103</a><p><strong>当面の</strong>問題は時間で、<strong>重要な</strong>点は信頼だった。</p></div>
+      <div class="ja-row" id="j104"><a class="ln" href="#s104">104</a><p>カイトは<strong>いくぶん</strong>気分がよくなった。</p></div>
+      </div>
+    </section>
+
+
+    <section class="scene" id="scene-6">
+      <div class="scene-head">
+        <span class="scene-tag">Scene 06</span>
+        <h2>当日</h2>
+        <button type="button" class="scene-play" data-scene="6">🔊 場面を聞く</button>
+      </div>
+      <p class="en-paragraph"><span class="s" id="s105" data-text="Mei interpreted the rules for him and translated a French quote."><a class="num" href="#j105">105</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Mei <strong class="vocab">interpreted</strong><span class="gloss">動 /intə́ːrprit/</span> the rules for him and <strong class="vocab">translated</strong><span class="gloss">動 /trǽnsleit/</span> a French quote.</span> <span class="s" id="s106" data-text="He tried to concentrate, and the teacher requested a final list."><a class="num" href="#j106">106</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>He tried to <strong class="vocab">concentrate</strong><span class="gloss">動 /kánsəntrèit/</span>, and the teacher <strong class="vocab">requested</strong><span class="gloss">動 /rikwést/</span> a final list.</span> <span class="s" id="s107" data-text="Some students criticized the plan, but Kaito overcame his anger."><a class="num" href="#j107">107</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Some students <strong class="vocab">criticized</strong><span class="gloss">動 /krítəsàiz/</span> the plan, but Kaito <strong class="vocab">overcame</strong><span class="gloss">動 /òuvərkʌ́m/</span> his anger.</span> <span class="s" id="s108" data-text="He obtained permission to use the gym and informed the members."><a class="num" href="#j108">108</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>He <strong class="vocab">obtained</strong><span class="gloss">動 /əbtéin/</span> permission to use the gym and <strong class="vocab">informed</strong><span class="gloss">動 /infɔ́ːrm/</span> the members.</span> <span class="s" id="s109" data-text="Checking twice ensured safety."><a class="num" href="#j109">109</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Checking twice <strong class="vocab">ensured</strong><span class="gloss">動 /inʃúər/</span> safety.</span> <span class="s" id="s110" data-text="The teacher announced the schedule and granted them extra time."><a class="num" href="#j110">110</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The teacher <strong class="vocab">announced</strong><span class="gloss">動 /ənáuns/</span> the schedule and <strong class="vocab">granted</strong><span class="gloss">動 /grǽnt/</span> them extra time.</span> <span class="s" id="s111" data-text="Cold air can freeze water in one night."><a class="num" href="#j111">111</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Cold air can <strong class="vocab">freeze</strong><span class="gloss">動 /fríːz/</span> water in one night.</span> <span class="s" id="s112" data-text="Two members opposed the idea, and opinions differed."><a class="num" href="#j112">112</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Two members <strong class="vocab">opposed</strong><span class="gloss">動 /əpóuz/</span> the idea, and opinions <strong class="vocab">differed</strong><span class="gloss">動 /dífər/</span>.</span> <span class="s" id="s113" data-text="Kaito did not hate them; he emphasized one word: together."><a class="num" href="#j113">113</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Kaito did not <strong class="vocab">hate</strong><span class="gloss">動 /héit/</span> them; he <strong class="vocab">emphasized</strong><span class="gloss">動 /émfəsàiz/</span> one word: together.</span> <span class="s" id="s114" data-text="The town employed many young people."><a class="num" href="#j114">114</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The town <strong class="vocab">employed</strong><span class="gloss">動 /implɔ́i/</span> many young people.</span> <span class="s" id="s115" data-text="Mei credited the win to the whole team."><a class="num" href="#j115">115</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Mei <strong class="vocab">credited</strong><span class="gloss">動 /krédit/</span> the win to the whole team.</span> <span class="s" id="s116" data-text="The experience transformed him."><a class="num" href="#j116">116</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The experience <strong class="vocab">transformed</strong><span class="gloss">動 /trænsfɔ́ːrm/</span> him.</span> <span class="s" id="s117" data-text="They constructed a small stage, and a new problem arose."><a class="num" href="#j117">117</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>They <strong class="vocab">constructed</strong><span class="gloss">動 /kənstrʌ́kt/</span> a small stage, and a new problem <strong class="vocab">arose</strong><span class="gloss">動 /əráiz/</span>.</span> <span class="s" id="s118" data-text="Their team beat the third-year team, and Kaito regretted nothing."><a class="num" href="#j118">118</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Their team <strong class="vocab">beat</strong><span class="gloss">動 /bíːt/</span> the third-year team, and Kaito <strong class="vocab">regretted</strong><span class="gloss">動 /rigrét/</span> nothing.</span> <span class="s" id="s119" data-text="They altered the plan slightly, and he absorbed every piece of advice."><a class="num" href="#j119">119</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>They <strong class="vocab">altered</strong><span class="gloss">動 /ɔ́ːltər/</span> the plan slightly, and he <strong class="vocab">absorbed</strong><span class="gloss">動 /əbsɔ́ːrb/</span> every piece of advice.</span> <span class="s" id="s120" data-text="The result did not disappoint them, and time cured his nervousness."><a class="num" href="#j120">120</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The result did not <strong class="vocab">disappoint</strong><span class="gloss">動 /dìsəpɔ́int/</span> them, and time <strong class="vocab">cured</strong><span class="gloss">動 /kjúər/</span> his nervousness.</span> <span class="s" id="s121" data-text="A truck transported the chairs, and they rushed to the station."><a class="num" href="#j121">121</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A truck <strong class="vocab">transported</strong><span class="gloss">動 /trænspɔ́ːrt/</span> the chairs, and they <strong class="vocab">rushed</strong><span class="gloss">動 /rʌ́ʃ/</span> to the station.</span> <span class="s" id="s122" data-text="Kaito hung the poster near the gate, and nobody blamed Sora."><a class="num" href="#j122">122</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Kaito <strong class="vocab">hung</strong><span class="gloss">動 /hǽŋ/</span> the poster near the gate, and nobody <strong class="vocab">blamed</strong><span class="gloss">動 /bléim/</span> Sora.</span> <span class="s" id="s123" data-text="The school banned loud music after six."><a class="num" href="#j123">123</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The school <strong class="vocab">banned</strong><span class="gloss">動 /bǽn/</span> loud music after six.</span> <span class="s" id="s124" data-text="Old stories about the school fascinated Mei."><a class="num" href="#j124">124</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Old stories about the school <strong class="vocab">fascinated</strong><span class="gloss">動 /fǽsənèit/</span> Mei.</span> <span class="s" id="s125" data-text="Kaito recovered his energy, and they celebrated with juice."><a class="num" href="#j125">125</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Kaito <strong class="vocab">recovered</strong><span class="gloss">動 /rikʌ́vər/</span> his energy, and they <strong class="vocab">celebrated</strong><span class="gloss">動 /séləbrèit/</span> with juice.</span> <span class="s" id="s126" data-text="A local factory manufactured the trophies."><a class="num" href="#j126">126</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A local factory <strong class="vocab">manufactured</strong><span class="gloss">動 /mæ̀njufǽktʃər/</span> the trophies.</span> <span class="s" id="s127" data-text="Students interacted freely."><a class="num" href="#j127">127</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Students <strong class="vocab">interacted</strong><span class="gloss">動 /ìntərǽkt/</span> freely.</span> <span class="s" id="s128" data-text="They arranged the chairs, adjusted the microphone, and confirmed the order."><a class="num" href="#j128">128</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>They <strong class="vocab">arranged</strong><span class="gloss">動 /əréindʒ/</span> the chairs, <strong class="vocab">adjusted</strong><span class="gloss">動 /ədʒʌ́st/</span> the microphone, and <strong class="vocab">confirmed</strong><span class="gloss">動 /kənfə́ːrm/</span> the order.</span></p>
+      <div class="ja-block">
+      <div class="ja-row" id="j105"><a class="ln" href="#s105">105</a><p>メイは彼のために規則を<strong>解釈し</strong>、フランス語の引用を<strong>翻訳した</strong>。</p></div>
+      <div class="ja-row" id="j106"><a class="ln" href="#s106">106</a><p>彼は<strong>集中し</strong>ようとし、先生は最終名簿を<strong>要請した</strong>。</p></div>
+      <div class="ja-row" id="j107"><a class="ln" href="#s107">107</a><p>計画を<strong>批判する</strong>生徒もいたが、カイトは怒りを<strong>克服した</strong>。</p></div>
+      <div class="ja-row" id="j108"><a class="ln" href="#s108">108</a><p>彼は体育館使用の許可を<strong>得て</strong>、部員に<strong>知らせた</strong>。</p></div>
+      <div class="ja-row" id="j109"><a class="ln" href="#s109">109</a><p>二度確認することが安全を<strong>確実にした</strong>。</p></div>
+      <div class="ja-row" id="j110"><a class="ln" href="#s110">110</a><p>先生は予定を<strong>発表し</strong>、追加の時間を<strong>与えた</strong>。</p></div>
+      <div class="ja-row" id="j111"><a class="ln" href="#s111">111</a><p>冷たい空気は一晩で水を<strong>凍らせる</strong>ことがある。</p></div>
+      <div class="ja-row" id="j112"><a class="ln" href="#s112">112</a><p>二人の部員がその案に<strong>反対し</strong>、意見は<strong>異なった</strong>。</p></div>
+      <div class="ja-row" id="j113"><a class="ln" href="#s113">113</a><p>カイトは彼らを<strong>嫌わ</strong>なかった。彼は1つの語を<strong>強調した</strong>。「一緒に」。</p></div>
+      <div class="ja-row" id="j114"><a class="ln" href="#s114">114</a><p>その町は多くの若者を<strong>雇って</strong>いた。</p></div>
+      <div class="ja-row" id="j115"><a class="ln" href="#s115">115</a><p>メイは勝利を全チームの<strong>おかげだとした</strong>。</p></div>
+      <div class="ja-row" id="j116"><a class="ln" href="#s116">116</a><p>その経験が彼を<strong>変えた</strong>。</p></div>
+      <div class="ja-row" id="j117"><a class="ln" href="#s117">117</a><p>二人は小さな舞台を<strong>建て</strong>、新しい問題が<strong>生じた</strong>。</p></div>
+      <div class="ja-row" id="j118"><a class="ln" href="#s118">118</a><p>チームは3年生チームを<strong>打ち負かし</strong>、カイトは何も<strong>後悔し</strong>なかった。</p></div>
+      <div class="ja-row" id="j119"><a class="ln" href="#s119">119</a><p>二人は計画を少し<strong>変え</strong>、彼はすべての助言を<strong>吸収した</strong>。</p></div>
+      <div class="ja-row" id="j120"><a class="ln" href="#s120">120</a><p>結果は二人を<strong>失望させ</strong>ず、時間が緊張を<strong>治した</strong>。</p></div>
+      <div class="ja-row" id="j121"><a class="ln" href="#s121">121</a><p>トラックが椅子を<strong>輸送し</strong>、二人は駅へ<strong>急いだ</strong>。</p></div>
+      <div class="ja-row" id="j122"><a class="ln" href="#s122">122</a><p>カイトは門の近くにポスターを<strong>掛け</strong>、誰もソラを<strong>責め</strong>なかった。</p></div>
+      <div class="ja-row" id="j123"><a class="ln" href="#s123">123</a><p>学校は6時以降の大音量の音楽を<strong>禁止した</strong>。</p></div>
+      <div class="ja-row" id="j124"><a class="ln" href="#s124">124</a><p>学校の古い話がメイを<strong>魅了した</strong>。</p></div>
+      <div class="ja-row" id="j125"><a class="ln" href="#s125">125</a><p>カイトは元気を<strong>取り戻し</strong>、二人はジュースで<strong>祝った</strong>。</p></div>
+      <div class="ja-row" id="j126"><a class="ln" href="#s126">126</a><p>地元の工場がトロフィーを<strong>製造した</strong>。</p></div>
+      <div class="ja-row" id="j127"><a class="ln" href="#s127">127</a><p>生徒たちは自由に<strong>交流した</strong>。</p></div>
+      <div class="ja-row" id="j128"><a class="ln" href="#s128">128</a><p>二人は椅子を<strong>配置し</strong>、マイクを<strong>調整し</strong>、順番を<strong>確認した</strong>。</p></div>
+      </div>
+    </section>
+
+
+    <section class="scene" id="scene-7">
+      <div class="scene-head">
+        <span class="scene-tag">Scene 07</span>
+        <h2>結果とその後</h2>
+        <button type="button" class="scene-play" data-scene="7">🔊 場面を聞く</button>
+      </div>
+      <p class="en-paragraph"><span class="s" id="s129" data-text="Mei&#x27;s insight was the team&#x27;s real innovation."><a class="num" href="#j129">129</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Mei's <strong class="vocab">insight</strong><span class="gloss">名 /ínsàit/</span> was the team's real <strong class="vocab">innovation</strong><span class="gloss">名 /ìnəvéiʃən/</span>.</span> <span class="s" id="s130" data-text="The budget was small, and the entry fee was five hundred yen."><a class="num" href="#j130">130</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The <strong class="vocab">budget</strong><span class="gloss">名 /bʌ́dʒit/</span> was small, and the entry <strong class="vocab">fee</strong><span class="gloss">名 /fíː/</span> was five hundred yen.</span> <span class="s" id="s131" data-text="Travel expense was another problem."><a class="num" href="#j131">131</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Travel <strong class="vocab">expense</strong><span class="gloss">名 /ikspéns/</span> was another problem.</span> <span class="s" id="s132" data-text="Kaito had a debt of one thousand yen to his brother, like a small loan."><a class="num" href="#j132">132</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Kaito had a <strong class="vocab">debt</strong><span class="gloss">名 /dét/</span> of one thousand yen to his brother, like a small <strong class="vocab">loan</strong><span class="gloss">名 /lóun/</span>.</span> <span class="s" id="s133" data-text="Voting was a student&#x27;s duty."><a class="num" href="#j133">133</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Voting was a student's <strong class="vocab">duty</strong><span class="gloss">名 /djúːti/</span>.</span> <span class="s" id="s134" data-text="The fire alarm rang during practice, but it was not a real emergency."><a class="num" href="#j134">134</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The fire <strong class="vocab">alarm</strong><span class="gloss">名 /əláːrm/</span> rang during practice, but it was not a real <strong class="vocab">emergency</strong><span class="gloss">名 /imə́ːrdʒənsi/</span>.</span> <span class="s" id="s135" data-text="In class they learned that democracy needs patience, and the prime minister appeared on TV."><a class="num" href="#j135">135</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>In class they learned that <strong class="vocab">democracy</strong><span class="gloss">名 /dimákrəsi/</span> needs patience, and the prime <strong class="vocab">minister</strong><span class="gloss">名 /mínəstər/</span> appeared on TV.</span> <span class="s" id="s136" data-text="A fellow from another school joined, and each candidate made a speech."><a class="num" href="#j136">136</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A <strong class="vocab">fellow</strong><span class="gloss">名 /félou/</span> from another school joined, and each <strong class="vocab">candidate</strong><span class="gloss">名 /kǽndədèit/</span> made a speech.</span> <span class="s" id="s137" data-text="A large corporation sponsored the contest."><a class="num" href="#j137">137</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A large <strong class="vocab">corporation</strong><span class="gloss">名 /kɔ̀ːrpəréiʃən/</span> sponsored the contest.</span> <span class="s" id="s138" data-text="&quot;Don&#x27;t believe the stereotype about first-year students,&quot; Mei said."><a class="num" href="#j138">138</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>"Don't believe the <strong class="vocab">stereotype</strong><span class="gloss">名 /stériətàip/</span> about first-year students," Mei said.</span> <span class="s" id="s139" data-text="The route to the hall was long, and a sleep disorder made Kaito tired."><a class="num" href="#j139">139</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The <strong class="vocab">route</strong><span class="gloss">名 /rúːt/</span> to the hall was long, and a sleep <strong class="vocab">disorder</strong><span class="gloss">名 /disɔ́ːrdər/</span> made Kaito tired.</span> <span class="s" id="s140" data-text="They debated the economic depression of the 1930s."><a class="num" href="#j140">140</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>They debated the economic <strong class="vocab">depression</strong><span class="gloss">名 /dipréʃən/</span> of the 1930s.</span> <span class="s" id="s141" data-text="No weapon appears in a school debate, only words."><a class="num" href="#j141">141</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>No <strong class="vocab">weapon</strong><span class="gloss">名 /wépən/</span> appears in a school debate, only words.</span> <span class="s" id="s142" data-text="Their topic was immigration and language barriers."><a class="num" href="#j142">142</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Their topic was <strong class="vocab">immigration</strong><span class="gloss">名 /ìməgréiʃən/</span> and language <strong class="vocab">barriers</strong><span class="gloss">名 /bǽriər/</span>.</span> <span class="s" id="s143" data-text="Being young was not a disadvantage, and his mood improved."><a class="num" href="#j143">143</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Being young was not a <strong class="vocab">disadvantage</strong><span class="gloss">名 /dìsədvǽntidʒ/</span>, and his <strong class="vocab">mood</strong><span class="gloss">名 /múːd/</span> improved.</span> <span class="s" id="s144" data-text="A slow motion video showed his gesture."><a class="num" href="#j144">144</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A slow <strong class="vocab">motion</strong><span class="gloss">名 /móuʃən/</span> video showed his gesture.</span> <span class="s" id="s145" data-text="Practice became a daily routine, and discipline made the team strong."><a class="num" href="#j145">145</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Practice became a daily <strong class="vocab">routine</strong><span class="gloss">名 /ruːtíːn/</span>, and <strong class="vocab">discipline</strong><span class="gloss">名 /dísəplin/</span> made the team strong.</span> <span class="s" id="s146" data-text="The story about the school ghost was a myth, but Mei formed a hypothesis about the voters."><a class="num" href="#j146">146</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The story about the school ghost was a <strong class="vocab">myth</strong><span class="gloss">名 /míθ/</span>, but Mei formed a <strong class="vocab">hypothesis</strong><span class="gloss">名 /haipáθəsis/</span> about the voters.</span> <span class="s" id="s147" data-text="The school physician checked his throat."><a class="num" href="#j147">147</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The school <strong class="vocab">physician</strong><span class="gloss">名 /fizíʃən/</span> checked his throat.</span> <span class="s" id="s148" data-text="In history they studied an old colony, and statistics showed sixty-two percent support."><a class="num" href="#j148">148</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>In history they studied an old <strong class="vocab">colony</strong><span class="gloss">名 /káləni/</span>, and <strong class="vocab">statistics</strong><span class="gloss">名 /stətístiks/</span> showed sixty-two percent support.</span> <span class="s" id="s149" data-text="Rice is a grain, and it was the main ingredient of the party food."><a class="num" href="#j149">149</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Rice is a <strong class="vocab">grain</strong><span class="gloss">名 /gréin/</span>, and it was the main <strong class="vocab">ingredient</strong><span class="gloss">名 /ingríːdiənt/</span> of the party food.</span> <span class="s" id="s150" data-text="The old cup was the club&#x27;s treasure, and they signed a simple contract with the shop."><a class="num" href="#j150">150</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The old cup was the club's <strong class="vocab">treasure</strong><span class="gloss">名 /tréʒər/</span>, and they signed a simple <strong class="vocab">contract</strong><span class="gloss">名 /kántrækt/</span> with the shop.</span> <span class="s" id="s151" data-text="The final debate topic was welfare."><a class="num" href="#j151">151</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The final debate topic was <strong class="vocab">welfare</strong><span class="gloss">名 /wélfèər/</span>.</span></p>
+      <div class="ja-block">
+      <div class="ja-row" id="j129"><a class="ln" href="#s129">129</a><p>メイの<strong>見識</strong>こそがチームの本当の<strong>革新</strong>だった。</p></div>
+      <div class="ja-row" id="j130"><a class="ln" href="#s130">130</a><p><strong>予算</strong>は小さく、参加<strong>料金</strong>は500円だった。</p></div>
+      <div class="ja-row" id="j131"><a class="ln" href="#s131">131</a><p>交通<strong>費</strong>も別の問題だった。</p></div>
+      <div class="ja-row" id="j132"><a class="ln" href="#s132">132</a><p>カイトは兄に1000円の<strong>借金</strong>があり、小さな<strong>融資</strong>のようだった。</p></div>
+      <div class="ja-row" id="j133"><a class="ln" href="#s133">133</a><p>投票は生徒の<strong>義務</strong>だった。</p></div>
+      <div class="ja-row" id="j134"><a class="ln" href="#s134">134</a><p>練習中に火災<strong>警報</strong>が鳴ったが、本当の<strong>緊急事態</strong>ではなかった。</p></div>
+      <div class="ja-row" id="j135"><a class="ln" href="#s135">135</a><p>授業で<strong>民主主義</strong>には忍耐が要ると学び、総理<strong>大臣</strong>がテレビに出た。</p></div>
+      <div class="ja-row" id="j136"><a class="ln" href="#s136">136</a><p>他校の<strong>仲間</strong>が参加し、それぞれの<strong>候補者</strong>が演説をした。</p></div>
+      <div class="ja-row" id="j137"><a class="ln" href="#s137">137</a><p>大<strong>企業</strong>が大会を後援した。</p></div>
+      <div class="ja-row" id="j138"><a class="ln" href="#s138">138</a><p>「1年生についての<strong>固定観念</strong>を信じないで」とメイは言った。</p></div>
+      <div class="ja-row" id="j139"><a class="ln" href="#s139">139</a><p>会場までの<strong>道筋</strong>は長く、睡眠<strong>障害</strong>がカイトを疲れさせた。</p></div>
+      <div class="ja-row" id="j140"><a class="ln" href="#s140">140</a><p>二人は1930年代の経済<strong>不況</strong>について討論した。</p></div>
+      <div class="ja-row" id="j141"><a class="ln" href="#s141">141</a><p>学校の討論に<strong>武器</strong>は出てこない。言葉だけだ。</p></div>
+      <div class="ja-row" id="j142"><a class="ln" href="#s142">142</a><p>彼らの題は<strong>移民</strong>と言葉の<strong>障壁</strong>だった。</p></div>
+      <div class="ja-row" id="j143"><a class="ln" href="#s143">143</a><p>若いことは<strong>不利</strong>ではなく、彼の<strong>気分</strong>はよくなった。</p></div>
+      <div class="ja-row" id="j144"><a class="ln" href="#s144">144</a><p>スロー<strong>モーション</strong>の動画が彼の動作を映した。</p></div>
+      <div class="ja-row" id="j145"><a class="ln" href="#s145">145</a><p>練習は毎日の<strong>決まった仕事</strong>になり、<strong>規律</strong>がチームを強くした。</p></div>
+      <div class="ja-row" id="j146"><a class="ln" href="#s146">146</a><p>学校の幽霊の話は<strong>作り話</strong>だったが、メイは有権者についての<strong>仮説</strong>を立てた。</p></div>
+      <div class="ja-row" id="j147"><a class="ln" href="#s147">147</a><p>学校<strong>医</strong>が彼ののどを診た。</p></div>
+      <div class="ja-row" id="j148"><a class="ln" href="#s148">148</a><p>歴史で古い<strong>植民地</strong>を学び、<strong>統計</strong>は62%の支持を示した。</p></div>
+      <div class="ja-row" id="j149"><a class="ln" href="#s149">149</a><p>米は<strong>穀物</strong>で、打ち上げの食べ物の主な<strong>材料</strong>だった。</p></div>
+      <div class="ja-row" id="j150"><a class="ln" href="#s150">150</a><p>古いカップは部の<strong>宝物</strong>で、二人は店と簡単な<strong>契約</strong>を結んだ。</p></div>
+      <div class="ja-row" id="j151"><a class="ln" href="#s151">151</a><p>最後の討論の題は<strong>福祉</strong>だった。</p></div>
+      </div>
+    </section>
+
+
+    <section class="scene" id="scene-8">
+      <div class="scene-head">
+        <span class="scene-tag">Scene 08</span>
+        <h2>春へ</h2>
+        <button type="button" class="scene-play" data-scene="8">🔊 場面を聞く</button>
+      </div>
+      <p class="en-paragraph"><span class="s" id="s152" data-text="Their prime goal was to finish well, and Kaito was curious about Mei&#x27;s past."><a class="num" href="#j152">152</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Their <strong class="vocab">prime</strong><span class="gloss">形 /práim/</span> goal was to finish well, and Kaito was <strong class="vocab">curious</strong><span class="gloss">形 /kjúəriəs/</span> about Mei's past.</span> <span class="s" id="s153" data-text="Nothing dramatic happened, but their voices were distinct."><a class="num" href="#j153">153</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Nothing <strong class="vocab">dramatic</strong><span class="gloss">形 /drəmǽtik/</span> happened, but their voices were <strong class="vocab">distinct</strong><span class="gloss">形 /distíŋkt/</span>.</span> <span class="s" id="s154" data-text="He felt anxious before the result, though sleep is vital."><a class="num" href="#j154">154</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>He felt <strong class="vocab">anxious</strong><span class="gloss">形 /ǽŋkʃəs/</span> before the result, though sleep is <strong class="vocab">vital</strong><span class="gloss">形 /váitl/</span>.</span> <span class="s" id="s155" data-text="The conventional way was boring, and his idea sounded too abstract."><a class="num" href="#j155">155</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The <strong class="vocab">conventional</strong><span class="gloss">形 /kənvénʃənl/</span> way was boring, and his idea sounded too <strong class="vocab">abstract</strong><span class="gloss">形 /ǽbstrækt/</span>.</span> <span class="s" id="s156" data-text="It was only a minor mistake, but Mei&#x27;s memory was extraordinary."><a class="num" href="#j156">156</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>It was only a <strong class="vocab">minor</strong><span class="gloss">形 /máinər/</span> mistake, but Mei's memory was <strong class="vocab">extraordinary</strong><span class="gloss">形 /ikstrɔ́ːrdənèri/</span>.</span> <span class="s" id="s157" data-text="His hands were stable now, and a flexible plan is stronger."><a class="num" href="#j157">157</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>His hands were <strong class="vocab">stable</strong><span class="gloss">形 /stéibl/</span> now, and a <strong class="vocab">flexible</strong><span class="gloss">形 /fléksəbl/</span> plan is stronger.</span> <span class="s" id="s158" data-text="He gave a brief answer."><a class="num" href="#j158">158</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>He gave a <strong class="vocab">brief</strong><span class="gloss">形 /bríːf/</span> answer.</span> <span class="s" id="s159" data-text="Sora was aggressive in debate but kind outside it."><a class="num" href="#j159">159</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Sora was <strong class="vocab">aggressive</strong><span class="gloss">形 /əgrésiv/</span> in debate but kind outside it.</span> <span class="s" id="s160" data-text="The stars were visible that night, and the result was unexpected."><a class="num" href="#j160">160</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The stars were <strong class="vocab">visible</strong><span class="gloss">形 /vízəbl/</span> that night, and the result was <strong class="vocab">unexpected</strong><span class="gloss">形 /ʌ̀nikspéktid/</span>.</span> <span class="s" id="s161" data-text="The ethnic food fair came next week, and the new machine looked alien."><a class="num" href="#j161">161</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The <strong class="vocab">ethnic</strong><span class="gloss">形 /éθnik/</span> food fair came next week, and the new machine looked <strong class="vocab">alien</strong><span class="gloss">形 /éiliən/</span>.</span> <span class="s" id="s162" data-text="Their initial plan changed; the exact number was two hundred thirteen votes."><a class="num" href="#j162">162</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Their <strong class="vocab">initial</strong><span class="gloss">形 /iníʃəl/</span> plan changed; the <strong class="vocab">exact</strong><span class="gloss">形 /igzǽkt/</span> number was two hundred thirteen votes.</span> <span class="s" id="s163" data-text="Mei&#x27;s precise counting proved it, and of the two, the latter candidate won."><a class="num" href="#j163">163</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Mei's <strong class="vocab">precise</strong><span class="gloss">形 /prisáis/</span> counting proved it, and of the two, the <strong class="vocab">latter</strong><span class="gloss">形 /lǽtər/</span> candidate won.</span> <span class="s" id="s164" data-text="Kaito committed himself to the job."><a class="num" href="#j164">164</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Kaito <strong class="vocab">committed</strong><span class="gloss">動 /kəmít/</span> himself to the job.</span> <span class="s" id="s165" data-text="The victory stimulated the whole club and enhanced its image."><a class="num" href="#j165">165</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The victory <strong class="vocab">stimulated</strong><span class="gloss">動 /stímjulèit/</span> the whole club and <strong class="vocab">enhanced</strong><span class="gloss">動 /inhǽns/</span> its image.</span> <span class="s" id="s166" data-text="He decided to pursue a new goal, and Sora reacted with a smile."><a class="num" href="#j166">166</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>He decided to <strong class="vocab">pursue</strong><span class="gloss">動 /pərsúː/</span> a new goal, and Sora <strong class="vocab">reacted</strong><span class="gloss">動 /riǽkt/</span> with a smile.</span> <span class="s" id="s167" data-text="They still disagreed about the budget, and Mei stared at the ceiling."><a class="num" href="#j167">167</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>They still <strong class="vocab">disagreed</strong><span class="gloss">動 /dìsəgríː/</span> about the budget, and Mei <strong class="vocab">stared</strong><span class="gloss">動 /stéər/</span> at the ceiling.</span> <span class="s" id="s168" data-text="She did not abandon her dream, and nobody wanted to quit."><a class="num" href="#j168">168</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>She did not <strong class="vocab">abandon</strong><span class="gloss">動 /əbǽndən/</span> her dream, and nobody wanted to <strong class="vocab">quit</strong><span class="gloss">動 /kwít/</span>.</span> <span class="s" id="s169" data-text="A camera captured the moment, but one member transferred to another school."><a class="num" href="#j169">169</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A camera <strong class="vocab">captured</strong><span class="gloss">動 /kǽptʃər/</span> the moment, but one member <strong class="vocab">transferred</strong><span class="gloss">動 /trænsfə́ːr/</span> to another school.</span> <span class="s" id="s170" data-text="&quot;Does the noise bother you?&quot; he asked, and then persuaded her to stay in the club."><a class="num" href="#j170">170</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>"Does the noise <strong class="vocab">bother</strong><span class="gloss">動 /báðər/</span> you?" he asked, and then <strong class="vocab">persuaded</strong><span class="gloss">動 /pərswéid/</span> her to stay in the club.</span> <span class="s" id="s171" data-text="They rented a small hall, and his family bred rabbits at home."><a class="num" href="#j171">171</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>They <strong class="vocab">rented</strong><span class="gloss">動 /rént/</span> a small hall, and his family <strong class="vocab">bred</strong><span class="gloss">動 /bríːd/</span> rabbits at home.</span> <span class="s" id="s172" data-text="His father invested in a small shop."><a class="num" href="#j172">172</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>His father <strong class="vocab">invested</strong><span class="gloss">動 /invést/</span> in a small shop.</span> <span class="s" id="s173" data-text="They reserved the room for December and traced the old records."><a class="num" href="#j173">173</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>They <strong class="vocab">reserved</strong><span class="gloss">動 /rizə́ːrv/</span> the room for December and <strong class="vocab">traced</strong><span class="gloss">動 /tréis/</span> the old records.</span> <span class="s" id="s174" data-text="Mei illustrated her point with a graph, and the teacher advised them to rest."><a class="num" href="#j174">174</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Mei <strong class="vocab">illustrated</strong><span class="gloss">動 /íləstrèit/</span> her point with a graph, and the teacher <strong class="vocab">advised</strong><span class="gloss">動 /ədváiz/</span> them to rest.</span> <span class="s" id="s175" data-text="Music can convey feelings."><a class="num" href="#j175">175</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Music can <strong class="vocab">convey</strong><span class="gloss">動 /kənvéi/</span> feelings.</span> <span class="s" id="s176" data-text="Kaito attached a photo to the report and stretched his arms."><a class="num" href="#j176">176</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Kaito <strong class="vocab">attached</strong><span class="gloss">動 /ətǽtʃ/</span> a photo to the report and <strong class="vocab">stretched</strong><span class="gloss">動 /strétʃ/</span> his arms.</span> <span class="s" id="s177" data-text="One question puzzled him, and loud voices disturbed the meeting."><a class="num" href="#j177">177</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>One question <strong class="vocab">puzzled</strong><span class="gloss">動 /pʌ́zl/</span> him, and loud voices <strong class="vocab">disturbed</strong><span class="gloss">動 /distə́ːrb/</span> the meeting.</span> <span class="s" id="s178" data-text="A bike crashed outside, but they learned to cope with pressure."><a class="num" href="#j178">178</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>A bike <strong class="vocab">crashed</strong><span class="gloss">動 /krǽʃ/</span> outside, but they learned to <strong class="vocab">cope</strong><span class="gloss">動 /kóup/</span> with pressure.</span> <span class="s" id="s179" data-text="The school permitted one more practice, and Mei&#x27;s speech impressed everyone."><a class="num" href="#j179">179</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The school <strong class="vocab">permitted</strong><span class="gloss">動 /pərmít/</span> one more practice, and Mei's speech <strong class="vocab">impressed</strong><span class="gloss">動 /imprés/</span> everyone.</span> <span class="s" id="s180" data-text="Kaito suspected that she would leave someday, and that thought upset him."><a class="num" href="#j180">180</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Kaito <strong class="vocab">suspected</strong><span class="gloss">動 /səspékt/</span> that she would leave someday, and that thought <strong class="vocab">upset</strong><span class="gloss">動 /ʌpsét/</span> him.</span> <span class="s" id="s181" data-text="The dark hallway frightened the first-years."><a class="num" href="#j181">181</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>The dark hallway <strong class="vocab">frightened</strong><span class="gloss">動 /fráitn/</span> the first-years.</span> <span class="s" id="s182" data-text="Japan imports wheat and exports cars."><a class="num" href="#j182">182</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Japan <strong class="vocab">imports</strong><span class="gloss">動 /impɔ́ːrt/</span> wheat and <strong class="vocab">exports</strong><span class="gloss">動 /ikspɔ́ːrt/</span> cars.</span> <span class="s" id="s183" data-text="They investigated the old records, monitored the votes, and calculated the total."><a class="num" href="#j183">183</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>They <strong class="vocab">investigated</strong><span class="gloss">動 /invéstəgèit/</span> the old records, <strong class="vocab">monitored</strong><span class="gloss">動 /mánətər/</span> the votes, and <strong class="vocab">calculated</strong><span class="gloss">動 /kǽlkjulèit/</span> the total.</span> <span class="s" id="s184" data-text="Careful counting eliminated doubt, and the result eased his heart."><a class="num" href="#j184">184</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>Careful counting <strong class="vocab">eliminated</strong><span class="gloss">動 /ilímənèit/</span> doubt, and the result <strong class="vocab">eased</strong><span class="gloss">動 /íːz/</span> his heart.</span> <span class="s" id="s185" data-text="In spring they will launch a new club magazine."><a class="num" href="#j185">185</a><button type="button" class="say" data-say aria-label="この文を読み上げる">▶</button>In spring they will <strong class="vocab">launch</strong><span class="gloss">動 /lɔ́ːntʃ/</span> a new club magazine.</span></p>
+      <div class="ja-block">
+      <div class="ja-row" id="j152"><a class="ln" href="#s152">152</a><p>二人の<strong>最も重要な</strong>目標はうまく終えることで、カイトはメイの過去に<strong>好奇心</strong>があった。</p></div>
+      <div class="ja-row" id="j153"><a class="ln" href="#s153">153</a><p><strong>劇的な</strong>ことは起きなかったが、二人の声は<strong>明らかに違って</strong>いた。</p></div>
+      <div class="ja-row" id="j154"><a class="ln" href="#s154">154</a><p>彼は結果の前に<strong>不安</strong>だった。睡眠は<strong>必要不可欠</strong>なのに。</p></div>
+      <div class="ja-row" id="j155"><a class="ln" href="#s155">155</a><p><strong>従来の</strong>やり方は退屈で、彼の案は<strong>抽象的</strong>すぎた。</p></div>
+      <div class="ja-row" id="j156"><a class="ln" href="#s156">156</a><p>それは<strong>ささいな</strong>間違いだったが、メイの記憶は<strong>並はずれて</strong>いた。</p></div>
+      <div class="ja-row" id="j157"><a class="ln" href="#s157">157</a><p>彼の手はもう<strong>安定して</strong>いた。<strong>柔軟な</strong>計画のほうが強い。</p></div>
+      <div class="ja-row" id="j158"><a class="ln" href="#s158">158</a><p>彼は<strong>簡潔な</strong>答えをした。</p></div>
+      <div class="ja-row" id="j159"><a class="ln" href="#s159">159</a><p>ソラは討論では<strong>攻撃的</strong>だが、外では優しかった。</p></div>
+      <div class="ja-row" id="j160"><a class="ln" href="#s160">160</a><p>その夜は星が<strong>見え</strong>、結果は<strong>思いがけない</strong>ものだった。</p></div>
+      <div class="ja-row" id="j161"><a class="ln" href="#s161">161</a><p>来週は<strong>民族</strong>料理の催しがあり、新しい機械は<strong>異質</strong>に見えた。</p></div>
+      <div class="ja-row" id="j162"><a class="ln" href="#s162">162</a><p><strong>初めの</strong>計画は変わった。<strong>正確な</strong>数は213票だった。</p></div>
+      <div class="ja-row" id="j163"><a class="ln" href="#s163">163</a><p>メイの<strong>精密な</strong>集計がそれを証明し、二人のうち<strong>後者の</strong>候補が勝った。</p></div>
+      <div class="ja-row" id="j164"><a class="ln" href="#s164">164</a><p>カイトはその仕事に<strong>献身した</strong>。</p></div>
+      <div class="ja-row" id="j165"><a class="ln" href="#s165">165</a><p>勝利は部全体を<strong>刺激し</strong>、そのイメージを<strong>高めた</strong>。</p></div>
+      <div class="ja-row" id="j166"><a class="ln" href="#s166">166</a><p>彼は新しい目標を<strong>追求する</strong>ことにし、ソラは笑顔で<strong>反応した</strong>。</p></div>
+      <div class="ja-row" id="j167"><a class="ln" href="#s167">167</a><p>二人はまだ予算で<strong>意見が食い違い</strong>、メイは天井を<strong>じっと見た</strong>。</p></div>
+      <div class="ja-row" id="j168"><a class="ln" href="#s168">168</a><p>彼女は夢を<strong>捨て</strong>ず、誰も<strong>やめ</strong>たくなかった。</p></div>
+      <div class="ja-row" id="j169"><a class="ln" href="#s169">169</a><p>カメラがその瞬間を<strong>とらえた</strong>が、一人の部員は別の学校に<strong>移った</strong>。</p></div>
+      <div class="ja-row" id="j170"><a class="ln" href="#s170">170</a><p>「音が<strong>気になる</strong>?」と彼は尋ね、それから部に残るよう彼女を<strong>説得した</strong>。</p></div>
+      <div class="ja-row" id="j171"><a class="ln" href="#s171">171</a><p>二人は小さなホールを<strong>借り</strong>、彼の家ではウサギを<strong>繁殖させて</strong>いた。</p></div>
+      <div class="ja-row" id="j172"><a class="ln" href="#s172">172</a><p>彼の父は小さな店に<strong>投資した</strong>。</p></div>
+      <div class="ja-row" id="j173"><a class="ln" href="#s173">173</a><p>二人は12月の部屋を<strong>予約し</strong>、古い記録を<strong>たどった</strong>。</p></div>
+      <div class="ja-row" id="j174"><a class="ln" href="#s174">174</a><p>メイはグラフで論点を<strong>説明し</strong>、先生は休むよう<strong>助言した</strong>。</p></div>
+      <div class="ja-row" id="j175"><a class="ln" href="#s175">175</a><p>音楽は気持ちを<strong>伝える</strong>ことができる。</p></div>
+      <div class="ja-row" id="j176"><a class="ln" href="#s176">176</a><p>カイトは報告書に写真を<strong>付け</strong>、腕を<strong>伸ばした</strong>。</p></div>
+      <div class="ja-row" id="j177"><a class="ln" href="#s177">177</a><p>1つの質問が彼を<strong>当惑させ</strong>、大きな声が会議を<strong>かき乱した</strong>。</p></div>
+      <div class="ja-row" id="j178"><a class="ln" href="#s178">178</a><p>外で自転車が<strong>衝突した</strong>が、二人は重圧に<strong>うまく対処する</strong>ことを学んだ。</p></div>
+      <div class="ja-row" id="j179"><a class="ln" href="#s179">179</a><p>学校はもう1回の練習を<strong>許可し</strong>、メイの演説はみんなを<strong>感動させた</strong>。</p></div>
+      <div class="ja-row" id="j180"><a class="ln" href="#s180">180</a><p>カイトは彼女がいつか去るの<strong>ではないかと思い</strong>、その考えが彼を<strong>動揺させた</strong>。</p></div>
+      <div class="ja-row" id="j181"><a class="ln" href="#s181">181</a><p>暗い廊下は1年生を<strong>怖がらせた</strong>。</p></div>
+      <div class="ja-row" id="j182"><a class="ln" href="#s182">182</a><p>日本は小麦を<strong>輸入し</strong>、車を<strong>輸出する</strong>。</p></div>
+      <div class="ja-row" id="j183"><a class="ln" href="#s183">183</a><p>二人は古い記録を<strong>調査し</strong>、票を<strong>監視し</strong>、合計を<strong>計算した</strong>。</p></div>
+      <div class="ja-row" id="j184"><a class="ln" href="#s184">184</a><p>丁寧な集計が疑いを<strong>取り除き</strong>、結果が彼の心を<strong>和らげた</strong>。</p></div>
+      <div class="ja-row" id="j185"><a class="ln" href="#s185">185</a><p>春に二人は新しい部誌を<strong>創刊する</strong>。</p></div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <details class="appendix">
+    <summary>語彙データ一覧（品詞・発音記号／Scene別）を開く</summary>
+<div class="gloss-scene"><h4>Scene 01</h4><div class="chip-row"><span class="chip"><b>target</b><i>名</i>/táːrgit/</span><span class="chip"><b>element</b><i>名</i>/éləmənt/</span><span class="chip"><b>principle</b><i>名</i>/prínsəpl/</span><span class="chip"><b>origin</b><i>名</i>/ɔ́ːrədʒin/</span><span class="chip"><b>phenomenon</b><i>名</i>/finámənàn/</span><span class="chip"><b>atmosphere</b><i>名</i>/ǽtməsfìər/</span><span class="chip"><b>personality</b><i>名</i>/pə̀ːrsənǽləti/</span><span class="chip"><b>capacity</b><i>名</i>/kəpǽsəti/</span><span class="chip"><b>profit</b><i>名</i>/práfit/</span><span class="chip"><b>circumstance</b><i>名</i>/sə́ːrkəmstæ̀ns/</span><span class="chip"><b>manner</b><i>名</i>/mǽnər/</span><span class="chip"><b>campaign</b><i>名</i>/kæmpéin/</span><span class="chip"><b>threat</b><i>名</i>/θrét/</span><span class="chip"><b>resident</b><i>名</i>/rézədənt/</span><span class="chip"><b>wealth</b><i>名</i>/wélθ/</span><span class="chip"><b>institution</b><i>名</i>/ìnstətjúːʃən/</span><span class="chip"><b>authority</b><i>名</i>/əθɔ́ːrəti/</span><span class="chip"><b>vote</b><i>名</i>/vóut/</span><span class="chip"><b>sight</b><i>名</i>/sáit/</span><span class="chip"><b>fund</b><i>名</i>/fʌ́nd/</span><span class="chip"><b>web</b><i>名</i>/wéb/</span><span class="chip"><b>symbol</b><i>名</i>/símbl/</span><span class="chip"><b>analysis</b><i>名</i>/ənǽləsis/</span><span class="chip"><b>version</b><i>名</i>/və́ːrʒən/</span><span class="chip"><b>perspective</b><i>名</i>/pərspéktiv/</span><span class="chip"><b>crisis</b><i>名</i>/kráisis/</span><span class="chip"><b>disaster</b><i>名</i>/dizǽstər/</span><span class="chip"><b>lecture</b><i>名</i>/léktʃər/</span><span class="chip"><b>psychology</b><i>名</i>/saikálədʒi/</span><span class="chip"><b>gender</b><i>名</i>/dʒéndər/</span><span class="chip"><b>custom</b><i>名</i>/kʌ́stəm/</span><span class="chip"><b>court</b><i>名</i>/kɔ́ːrt/</span><span class="chip"><b>desert</b><i>名</i>/dézərt/</span><span class="chip"><b>soil</b><i>名</i>/sɔ́il/</span><span class="chip"><b>agriculture</b><i>名</i>/ǽgrikʌ̀ltʃər/</span><span class="chip"><b>fossil</b><i>名</i>/fásl/</span><span class="chip"><b>document</b><i>名</i>/dákjumənt/</span><span class="chip"><b>vocabulary</b><i>名</i>/voukǽbjulèri/</span></div></div>
+<div class="gloss-scene"><h4>Scene 02</h4><div class="chip-row"><span class="chip"><b>intelligent</b><i>形</i>/intélədʒənt/</span><span class="chip"><b>conscious</b><i>形</i>/kánʃəs/</span><span class="chip"><b>capable</b><i>形</i>/kéipəbl/</span><span class="chip"><b>accurate</b><i>形</i>/ǽkjurət/</span><span class="chip"><b>fundamental</b><i>形</i>/fʌ̀ndəméntl/</span><span class="chip"><b>artificial</b><i>形</i>/àːrtəfíʃəl/</span><span class="chip"><b>firm</b><i>形</i>/fə́ːrm/</span><span class="chip"><b>overall</b><i>形</i>/óuvərɔ̀ːl/</span><span class="chip"><b>rural</b><i>形</i>/rúərəl/</span><span class="chip"><b>military</b><i>形</i>/mílitèri/</span><span class="chip"><b>nuclear</b><i>形</i>/njúːkliər/</span><span class="chip"><b>biological</b><i>形</i>/bàiəládʒikl/</span><span class="chip"><b>constant</b><i>形</i>/kánstənt/</span><span class="chip"><b>severe</b><i>形</i>/səvíər/</span><span class="chip"><b>visual</b><i>形</i>/víʒuəl/</span><span class="chip"><b>enormous</b><i>形</i>/inɔ́ːrməs/</span><span class="chip"><b>convenient</b><i>形</i>/kənvíːnjənt/</span><span class="chip"><b>domestic</b><i>形</i>/dəméstik/</span><span class="chip"><b>mass</b><i>形</i>/mǽs/</span><span class="chip"><b>typical</b><i>形</i>/típikl/</span><span class="chip"><b>overseas</b><i>副</i>/òuvərsíːz/</span><span class="chip"><b>nevertheless</b><i>副</i>/nèvərðəlés/</span></div></div>
+<div class="gloss-scene"><h4>Scene 03</h4><div class="chip-row"><span class="chip"><b>demonstrate</b><i>動</i>/démənstrèit/</span><span class="chip"><b>behave</b><i>動</i>/bihéiv/</span><span class="chip"><b>educate</b><i>動</i>/édʒukèit/</span><span class="chip"><b>purchase</b><i>動</i>/pə́ːrtʃəs/</span><span class="chip"><b>recommend</b><i>動</i>/rèkəménd/</span><span class="chip"><b>admit</b><i>動</i>/ədmít/</span><span class="chip"><b>generate</b><i>動</i>/dʒénərèit/</span><span class="chip"><b>explore</b><i>動</i>/iksplɔ́ːr/</span><span class="chip"><b>amaze</b><i>動</i>/əméiz/</span><span class="chip"><b>tear</b><i>動</i>/téər/ （過去 tore）</span><span class="chip"><b>settle</b><i>動</i>/sétl/</span><span class="chip"><b>afford</b><i>動</i>/əfɔ́ːrd/</span><span class="chip"><b>conclude</b><i>動</i>/kənklúːd/</span><span class="chip"><b>advertise</b><i>動</i>/ǽdvərtàiz/</span><span class="chip"><b>encounter</b><i>動</i>/inkáuntər/</span><span class="chip"><b>remind</b><i>動</i>/rimáind/</span><span class="chip"><b>locate</b><i>動</i>/lóukeit/</span><span class="chip"><b>aid</b><i>動</i>/éid/</span><span class="chip"><b>bite</b><i>動</i>/báit/ （過去 bit）</span><span class="chip"><b>deliver</b><i>動</i>/dilívər/</span><span class="chip"><b>perceive</b><i>動</i>/pərsíːv/</span><span class="chip"><b>distinguish</b><i>動</i>/distíŋgwiʃ/</span><span class="chip"><b>imply</b><i>動</i>/implái/</span><span class="chip"><b>handle</b><i>動</i>/hǽndl/</span><span class="chip"><b>praise</b><i>動</i>/préiz/</span><span class="chip"><b>appeal</b><i>動</i>/əpíːl/</span><span class="chip"><b>insist</b><i>動</i>/insíst/</span><span class="chip"><b>compete</b><i>動</i>/kəmpíːt/</span><span class="chip"><b>rank</b><i>動</i>/rǽŋk/</span><span class="chip"><b>deny</b><i>動</i>/dinái/</span><span class="chip"><b>reject</b><i>動</i>/ridʒékt/</span><span class="chip"><b>intend</b><i>動</i>/inténd/</span><span class="chip"><b>expose</b><i>動</i>/ikspóuz/</span><span class="chip"><b>favor</b><i>動</i>/féivər/</span><span class="chip"><b>inspire</b><i>動</i>/inspáiər/</span><span class="chip"><b>propose</b><i>動</i>/prəpóuz/</span><span class="chip"><b>spell</b><i>動</i>/spél/</span><span class="chip"><b>breathe</b><i>動</i>/bríːð/</span><span class="chip"><b>repair</b><i>動</i>/ripéər/</span><span class="chip"><b>consist</b><i>動</i>/kənsíst/</span></div></div>
+<div class="gloss-scene"><h4>Scene 04</h4><div class="chip-row"><span class="chip"><b>comment</b><i>名</i>/káment/</span><span class="chip"><b>instruction</b><i>名</i>/instrʌ́kʃən/</span><span class="chip"><b>religion</b><i>名</i>/rilídʒən/</span><span class="chip"><b>neighborhood</b><i>名</i>/néibərhùd/</span><span class="chip"><b>laboratory</b><i>名</i>/lǽbərətɔ̀ːri/</span><span class="chip"><b>presence</b><i>名</i>/prézns/</span><span class="chip"><b>confidence</b><i>名</i>/kánfədəns/</span><span class="chip"><b>harm</b><i>名</i>/háːrm/</span><span class="chip"><b>instrument</b><i>名</i>/ínstrəmənt/</span><span class="chip"><b>category</b><i>名</i>/kǽtəgɔ̀ːri/</span><span class="chip"><b>capital</b><i>名</i>/kǽpətl/</span><span class="chip"><b>outcome</b><i>名</i>/áutkʌ̀m/</span><span class="chip"><b>notion</b><i>名</i>/nóuʃən/</span><span class="chip"><b>review</b><i>名</i>/rivjúː/</span><span class="chip"><b>trait</b><i>名</i>/tréit/</span><span class="chip"><b>diversity</b><i>名</i>/dəvə́ːrsəti/</span><span class="chip"><b>victim</b><i>名</i>/víktim/</span><span class="chip"><b>occasion</b><i>名</i>/əkéiʒən/</span><span class="chip"><b>facility</b><i>名</i>/fəsíləti/</span><span class="chip"><b>stock</b><i>名</i>/sták/</span><span class="chip"><b>conference</b><i>名</i>/kánfərəns/</span><span class="chip"><b>humanity</b><i>名</i>/hjuːmǽnəti/</span><span class="chip"><b>dialect</b><i>名</i>/dáiəlèkt/</span><span class="chip"><b>proportion</b><i>名</i>/prəpɔ́ːrʃən/</span><span class="chip"><b>tip</b><i>名</i>/típ/</span><span class="chip"><b>lawyer</b><i>名</i>/lɔ́ːjər/</span><span class="chip"><b>client</b><i>名</i>/kláiənt/</span><span class="chip"><b>stuff</b><i>名</i>/stʌ́f/</span><span class="chip"><b>comfort</b><i>名</i>/kʌ́mfərt/</span><span class="chip"><b>philosophy</b><i>名</i>/filásəfi/</span><span class="chip"><b>mammal</b><i>名</i>/mǽml/</span><span class="chip"><b>quantity</b><i>名</i>/kwántəti/</span><span class="chip"><b>landscape</b><i>名</i>/lǽn(d)skèip/</span><span class="chip"><b>tribe</b><i>名</i>/tráib/</span><span class="chip"><b>organ</b><i>名</i>/ɔ́ːrgən/</span><span class="chip"><b>trial</b><i>名</i>/tráiəl/</span><span class="chip"><b>norm</b><i>名</i>/nɔ́ːrm/</span><span class="chip"><b>code</b><i>名</i>/kóud/</span><span class="chip"><b>substance</b><i>名</i>/sʌ́bstəns/</span></div></div>
+<div class="gloss-scene"><h4>Scene 05</h4><div class="chip-row"><span class="chip"><b>multiple</b><i>形</i>/mʌ́ltəpl/</span><span class="chip"><b>numerous</b><i>形</i>/njúːmərəs/</span><span class="chip"><b>narrow</b><i>形</i>/nǽrou/</span><span class="chip"><b>widespread</b><i>形</i>/wáidspréd/</span><span class="chip"><b>sufficient</b><i>形</i>/səfíʃənt/</span><span class="chip"><b>proper</b><i>形</i>/prápər/</span><span class="chip"><b>linguistic</b><i>形</i>/liŋgwístik/</span><span class="chip"><b>annual</b><i>形</i>/ǽnjuəl/</span><span class="chip"><b>contemporary</b><i>形</i>/kəntémpərèri/</span><span class="chip"><b>contrary</b><i>形</i>/kántreri/</span><span class="chip"><b>strict</b><i>形</i>/stríkt/</span><span class="chip"><b>civil</b><i>形</i>/sívl/</span><span class="chip"><b>odd</b><i>形</i>/ád/</span><span class="chip"><b>unknown</b><i>形</i>/ʌnnóun/</span><span class="chip"><b>superior</b><i>形</i>/səpíəriər/</span><span class="chip"><b>sensitive</b><i>形</i>/sénsətiv/</span><span class="chip"><b>violent</b><i>形</i>/váiələnt/</span><span class="chip"><b>virtual</b><i>形</i>/və́ːrtʃuəl/</span><span class="chip"><b>regardless</b><i>形</i>/rigáːrdlis/</span><span class="chip"><b>immediate</b><i>形</i>/imíːdiət/</span><span class="chip"><b>crucial</b><i>形</i>/krúːʃəl/</span><span class="chip"><b>somewhat</b><i>副</i>/sʌ́mhwàt/</span></div></div>
+<div class="gloss-scene"><h4>Scene 06</h4><div class="chip-row"><span class="chip"><b>interpret</b><i>動</i>/intə́ːrprit/</span><span class="chip"><b>translate</b><i>動</i>/trǽnsleit/</span><span class="chip"><b>concentrate</b><i>動</i>/kánsəntrèit/</span><span class="chip"><b>request</b><i>動</i>/rikwést/</span><span class="chip"><b>criticize</b><i>動</i>/krítəsàiz/</span><span class="chip"><b>overcome</b><i>動</i>/òuvərkʌ́m/</span><span class="chip"><b>obtain</b><i>動</i>/əbtéin/</span><span class="chip"><b>inform</b><i>動</i>/infɔ́ːrm/</span><span class="chip"><b>ensure</b><i>動</i>/inʃúər/</span><span class="chip"><b>announce</b><i>動</i>/ənáuns/</span><span class="chip"><b>grant</b><i>動</i>/grǽnt/</span><span class="chip"><b>freeze</b><i>動</i>/fríːz/</span><span class="chip"><b>oppose</b><i>動</i>/əpóuz/</span><span class="chip"><b>differ</b><i>動</i>/dífər/</span><span class="chip"><b>hate</b><i>動</i>/héit/</span><span class="chip"><b>emphasize</b><i>動</i>/émfəsàiz/</span><span class="chip"><b>employ</b><i>動</i>/implɔ́i/</span><span class="chip"><b>credit</b><i>動</i>/krédit/</span><span class="chip"><b>transform</b><i>動</i>/trænsfɔ́ːrm/</span><span class="chip"><b>construct</b><i>動</i>/kənstrʌ́kt/</span><span class="chip"><b>arise</b><i>動</i>/əráiz/ （過去 arose）</span><span class="chip"><b>beat</b><i>動</i>/bíːt/</span><span class="chip"><b>regret</b><i>動</i>/rigrét/</span><span class="chip"><b>alter</b><i>動</i>/ɔ́ːltər/</span><span class="chip"><b>absorb</b><i>動</i>/əbsɔ́ːrb/</span><span class="chip"><b>disappoint</b><i>動</i>/dìsəpɔ́int/</span><span class="chip"><b>cure</b><i>動</i>/kjúər/</span><span class="chip"><b>transport</b><i>動</i>/trænspɔ́ːrt/</span><span class="chip"><b>rush</b><i>動</i>/rʌ́ʃ/</span><span class="chip"><b>hang</b><i>動</i>/hǽŋ/ （過去 hung）</span><span class="chip"><b>blame</b><i>動</i>/bléim/</span><span class="chip"><b>ban</b><i>動</i>/bǽn/</span><span class="chip"><b>fascinate</b><i>動</i>/fǽsənèit/</span><span class="chip"><b>recover</b><i>動</i>/rikʌ́vər/</span><span class="chip"><b>celebrate</b><i>動</i>/séləbrèit/</span><span class="chip"><b>manufacture</b><i>動</i>/mæ̀njufǽktʃər/</span><span class="chip"><b>interact</b><i>動</i>/ìntərǽkt/</span><span class="chip"><b>arrange</b><i>動</i>/əréindʒ/</span><span class="chip"><b>adjust</b><i>動</i>/ədʒʌ́st/</span><span class="chip"><b>confirm</b><i>動</i>/kənfə́ːrm/</span></div></div>
+<div class="gloss-scene"><h4>Scene 07</h4><div class="chip-row"><span class="chip"><b>insight</b><i>名</i>/ínsàit/</span><span class="chip"><b>innovation</b><i>名</i>/ìnəvéiʃən/</span><span class="chip"><b>budget</b><i>名</i>/bʌ́dʒit/</span><span class="chip"><b>fee</b><i>名</i>/fíː/</span><span class="chip"><b>expense</b><i>名</i>/ikspéns/</span><span class="chip"><b>debt</b><i>名</i>/dét/</span><span class="chip"><b>loan</b><i>名</i>/lóun/</span><span class="chip"><b>duty</b><i>名</i>/djúːti/</span><span class="chip"><b>alarm</b><i>名</i>/əláːrm/</span><span class="chip"><b>emergency</b><i>名</i>/imə́ːrdʒənsi/</span><span class="chip"><b>democracy</b><i>名</i>/dimákrəsi/</span><span class="chip"><b>minister</b><i>名</i>/mínəstər/</span><span class="chip"><b>fellow</b><i>名</i>/félou/</span><span class="chip"><b>candidate</b><i>名</i>/kǽndədèit/</span><span class="chip"><b>corporation</b><i>名</i>/kɔ̀ːrpəréiʃən/</span><span class="chip"><b>stereotype</b><i>名</i>/stériətàip/</span><span class="chip"><b>route</b><i>名</i>/rúːt/</span><span class="chip"><b>disorder</b><i>名</i>/disɔ́ːrdər/</span><span class="chip"><b>depression</b><i>名</i>/dipréʃən/</span><span class="chip"><b>weapon</b><i>名</i>/wépən/</span><span class="chip"><b>immigration</b><i>名</i>/ìməgréiʃən/</span><span class="chip"><b>barrier</b><i>名</i>/bǽriər/</span><span class="chip"><b>disadvantage</b><i>名</i>/dìsədvǽntidʒ/</span><span class="chip"><b>mood</b><i>名</i>/múːd/</span><span class="chip"><b>motion</b><i>名</i>/móuʃən/</span><span class="chip"><b>routine</b><i>名</i>/ruːtíːn/</span><span class="chip"><b>discipline</b><i>名</i>/dísəplin/</span><span class="chip"><b>myth</b><i>名</i>/míθ/</span><span class="chip"><b>hypothesis</b><i>名</i>/haipáθəsis/</span><span class="chip"><b>physician</b><i>名</i>/fizíʃən/</span><span class="chip"><b>colony</b><i>名</i>/káləni/</span><span class="chip"><b>statistics</b><i>名</i>/stətístiks/</span><span class="chip"><b>grain</b><i>名</i>/gréin/</span><span class="chip"><b>ingredient</b><i>名</i>/ingríːdiənt/</span><span class="chip"><b>treasure</b><i>名</i>/tréʒər/</span><span class="chip"><b>contract</b><i>名</i>/kántrækt/</span><span class="chip"><b>welfare</b><i>名</i>/wélfèər/</span></div></div>
+<div class="gloss-scene"><h4>Scene 08</h4><div class="chip-row"><span class="chip"><b>prime</b><i>形</i>/práim/</span><span class="chip"><b>curious</b><i>形</i>/kjúəriəs/</span><span class="chip"><b>dramatic</b><i>形</i>/drəmǽtik/</span><span class="chip"><b>distinct</b><i>形</i>/distíŋkt/</span><span class="chip"><b>anxious</b><i>形</i>/ǽŋkʃəs/</span><span class="chip"><b>vital</b><i>形</i>/váitl/</span><span class="chip"><b>conventional</b><i>形</i>/kənvénʃənl/</span><span class="chip"><b>abstract</b><i>形</i>/ǽbstrækt/</span><span class="chip"><b>minor</b><i>形</i>/máinər/</span><span class="chip"><b>extraordinary</b><i>形</i>/ikstrɔ́ːrdənèri/</span><span class="chip"><b>stable</b><i>形</i>/stéibl/</span><span class="chip"><b>flexible</b><i>形</i>/fléksəbl/</span><span class="chip"><b>brief</b><i>形</i>/bríːf/</span><span class="chip"><b>aggressive</b><i>形</i>/əgrésiv/</span><span class="chip"><b>visible</b><i>形</i>/vízəbl/</span><span class="chip"><b>unexpected</b><i>形</i>/ʌ̀nikspéktid/</span><span class="chip"><b>ethnic</b><i>形</i>/éθnik/</span><span class="chip"><b>alien</b><i>形</i>/éiliən/</span><span class="chip"><b>initial</b><i>形</i>/iníʃəl/</span><span class="chip"><b>exact</b><i>形</i>/igzǽkt/</span><span class="chip"><b>precise</b><i>形</i>/prisáis/</span><span class="chip"><b>latter</b><i>形</i>/lǽtər/</span><span class="chip"><b>commit</b><i>動</i>/kəmít/</span><span class="chip"><b>stimulate</b><i>動</i>/stímjulèit/</span><span class="chip"><b>enhance</b><i>動</i>/inhǽns/</span><span class="chip"><b>pursue</b><i>動</i>/pərsúː/</span><span class="chip"><b>react</b><i>動</i>/riǽkt/</span><span class="chip"><b>disagree</b><i>動</i>/dìsəgríː/</span><span class="chip"><b>stare</b><i>動</i>/stéər/</span><span class="chip"><b>abandon</b><i>動</i>/əbǽndən/</span><span class="chip"><b>quit</b><i>動</i>/kwít/</span><span class="chip"><b>capture</b><i>動</i>/kǽptʃər/</span><span class="chip"><b>transfer</b><i>動</i>/trænsfə́ːr/</span><span class="chip"><b>bother</b><i>動</i>/báðər/</span><span class="chip"><b>persuade</b><i>動</i>/pərswéid/</span><span class="chip"><b>rent</b><i>動</i>/rént/</span><span class="chip"><b>breed</b><i>動</i>/bríːd/ （過去 bred）</span><span class="chip"><b>invest</b><i>動</i>/invést/</span><span class="chip"><b>reserve</b><i>動</i>/rizə́ːrv/</span><span class="chip"><b>trace</b><i>動</i>/tréis/</span><span class="chip"><b>illustrate</b><i>動</i>/íləstrèit/</span><span class="chip"><b>advise</b><i>動</i>/ədváiz/</span><span class="chip"><b>convey</b><i>動</i>/kənvéi/</span><span class="chip"><b>attach</b><i>動</i>/ətǽtʃ/</span><span class="chip"><b>stretch</b><i>動</i>/strétʃ/</span><span class="chip"><b>puzzle</b><i>動</i>/pʌ́zl/</span><span class="chip"><b>disturb</b><i>動</i>/distə́ːrb/</span><span class="chip"><b>crash</b><i>動</i>/krǽʃ/</span><span class="chip"><b>cope</b><i>動</i>/kóup/</span><span class="chip"><b>permit</b><i>動</i>/pərmít/</span><span class="chip"><b>impress</b><i>動</i>/imprés/</span><span class="chip"><b>suspect</b><i>動</i>/səspékt/</span><span class="chip"><b>upset</b><i>動</i>/ʌpsét/</span><span class="chip"><b>frighten</b><i>動</i>/fráitn/</span><span class="chip"><b>import</b><i>動</i>/impɔ́ːrt/</span><span class="chip"><b>export</b><i>動</i>/ikspɔ́ːrt/</span><span class="chip"><b>investigate</b><i>動</i>/invéstəgèit/</span><span class="chip"><b>monitor</b><i>動</i>/mánətər/</span><span class="chip"><b>calculate</b><i>動</i>/kǽlkjulèit/</span><span class="chip"><b>eliminate</b><i>動</i>/ilímənèit/</span><span class="chip"><b>ease</b><i>動</i>/íːz/</span><span class="chip"><b>launch</b><i>動</i>/lɔ́ːntʃ/</span></div></div>
+  </details>
+
+  <footer class="page-foot">ターゲット1900 ドラマ読本 · Part 2 「三分間のスピーチ」</footer>
+  <p class="back-link"><a href="index.html">← シリーズ一覧にもどる</a></p>
+</div>
+
+<script>
+  var root = document.getElementById('root');
+  var g = document.getElementById('glossToggle');
+  var j = document.getElementById('jaToggle');
+  function sync() {
+    root.classList.toggle('no-gloss', !g.checked);
+    root.classList.toggle('no-ja', !j.checked);
+  }
+  g.addEventListener('change', sync);
+  j.addEventListener('change', sync);
+  sync();
+
+  // ---- speech synthesis ----
+  (function () {
+    var supported = 'speechSynthesis' in window;
+    var synth = supported ? window.speechSynthesis : null;
+    var voice = null;
+
+    function pickVoice() {
+      if (!supported) return;
+      var voices = synth.getVoices();
+      voice =
+        voices.find(function (v) { return v.lang === 'en-US'; }) ||
+        voices.find(function (v) { return /^en/.test(v.lang); }) ||
+        voices[0] || null;
+    }
+    if (supported) {
+      pickVoice();
+      synth.addEventListener('voiceschanged', pickVoice);
+    }
+
+    function makeUtterance(text) {
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.95;
+      if (voice) u.voice = voice;
+      return u;
+    }
+
+    var scenePlayingId = null;
+
+    function stopAll() {
+      if (supported) synth.cancel();
+      document.querySelectorAll('.s.speaking').forEach(function (el) {
+        el.classList.remove('speaking');
+      });
+      document.querySelectorAll('button.scene-play.playing').forEach(function (btn) {
+        btn.classList.remove('playing');
+        btn.textContent = '🔊 場面を聞く';
+      });
+      scenePlayingId = null;
+    }
+
+    var story = document.getElementById('story');
+
+    story.addEventListener('click', function (e) {
+      var sayBtn = e.target.closest('[data-say]');
+      if (sayBtn) {
+        if (!supported) {
+          alert('お使いのブラウザは音声読み上げに対応していません。');
+          return;
+        }
+        var span = sayBtn.closest('.s');
+        var text = span.getAttribute('data-text');
+        var wasThisSpeaking = span.classList.contains('speaking');
+        stopAll();
+        if (wasThisSpeaking) return;
+        var u = makeUtterance(text);
+        span.classList.add('speaking');
+        u.onend = function () { span.classList.remove('speaking'); };
+        u.onerror = function () { span.classList.remove('speaking'); };
+        synth.speak(u);
+        return;
+      }
+
+      var sceneBtn = e.target.closest('button.scene-play');
+      if (sceneBtn) {
+        if (!supported) {
+          alert('お使いのブラウザは音声読み上げに対応していません。');
+          return;
+        }
+        var sceneId = sceneBtn.getAttribute('data-scene');
+        if (scenePlayingId === sceneId) {
+          stopAll();
+          return;
+        }
+        stopAll();
+        scenePlayingId = sceneId;
+        sceneBtn.classList.add('playing');
+        sceneBtn.textContent = '■ 停止';
+        var section = document.getElementById('scene-' + sceneId);
+        var sentences = Array.prototype.slice.call(section.querySelectorAll('.s'));
+        var i = 0;
+        function next() {
+          if (scenePlayingId !== sceneId || i >= sentences.length) {
+            stopAll();
+            return;
+          }
+          document.querySelectorAll('.s.speaking').forEach(function (x) {
+            x.classList.remove('speaking');
+          });
+          var el = sentences[i];
+          el.classList.add('speaking');
+          el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          var u = makeUtterance(el.getAttribute('data-text'));
+          u.onend = function () { i++; next(); };
+          u.onerror = function () { i++; next(); };
+          synth.speak(u);
+        }
+        next();
+      }
+    });
+  })();
+</script>

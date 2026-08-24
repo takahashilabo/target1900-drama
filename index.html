@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ターゲット1900 ドラマ読本</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f7f3ec;
+    --paper-raised: #fffdf9;
+    --ink: #262a33;
+    --ink-soft: #5b5f6b;
+    --fog-line: #dfe4e8;
+    --ember: #af6a34;
+    --ember-soft: #c98a54;
+    --shadow: 0 1px 2px rgba(38,42,51,0.06), 0 8px 24px rgba(38,42,51,0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #12151c;
+      --paper-raised: #191d26;
+      --ink: #e9ecf1;
+      --ink-soft: #9aa1ae;
+      --fog-line: #2a303b;
+      --ember: #e0a06a;
+      --ember-soft: #c98a54;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #12151c;
+    --paper-raised: #191d26;
+    --ink: #e9ecf1;
+    --ink-soft: #9aa1ae;
+    --fog-line: #2a303b;
+    --ember: #e0a06a;
+    --ember-soft: #c98a54;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Lora", "Hiragino Mincho ProN", serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 2.75rem 1.25rem 4rem;
+  }
+  .eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ember);
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+  }
+  .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 1.4em;
+    height: 1px;
+    background: var(--ember);
+  }
+  h1.title {
+    font-family: "Shippori Mincho", serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 8vw, 2.7rem);
+    margin: 0.5rem 0 0.4rem;
+    text-wrap: balance;
+  }
+  p.lead {
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+    max-width: 34rem;
+    margin: 0 0 0.5rem;
+  }
+  p.note {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--fog-line);
+    padding-top: 0.8rem;
+    margin: 1.4rem 0 2.4rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  a.card {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+    background: var(--paper-raised);
+    border: 1px solid var(--fog-line);
+    border-radius: 12px;
+    padding: 1.1rem 1.2rem;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow);
+    transition: transform .12s ease, border-color .12s ease;
+  }
+  a.card:hover {
+    transform: translateY(-1px);
+    border-color: var(--ember-soft);
+  }
+  .card-icon {
+    font-size: 1.7rem;
+    line-height: 1;
+    flex: none;
+    width: 2.2rem;
+    text-align: center;
+  }
+  .card-body { flex: 1 1 auto; min-width: 0; }
+  .card-tag {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--ember);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  .card-title {
+    font-family: "Shippori Mincho", serif;
+    font-weight: 600;
+    font-size: 1.12rem;
+    margin: 0 0 0.1rem;
+  }
+  .card-title-en {
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    display: block;
+    margin-bottom: 0.45rem;
+  }
+  .card-meta {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--ink-soft);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15em 0.7em;
+  }
+  footer.page-foot {
+    margin-top: 2.6rem;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="eyebrow">Target 1900 対訳ノート</div>
+  <h1 class="title">ターゲット1900 ドラマ読本</h1>
+  <p class="lead">高校生向け単語帳「ターゲット1900」の全1900語を使った、全6話の連続ストーリー。対訳本スタイルで、英文はひとつなぎの物語として読めます。番号で英文・和文が対応し、音声読み上げにも対応しています。</p>
+  <p class="note">▶ で1文、各Sceneの🔊で場面全体を読み上げ／語注(発音・品詞)と日本語訳はページ内で表示・非表示を切り替え可能</p>
+
+  <div class="grid">
+
+    <a class="card" href="Target1900_Drama_Part1_Romance.html">
+      <span class="card-icon">❄️</span>
+      <span class="card-body">
+        <span class="card-tag">PART 1 · 恋愛編</span>
+        <span class="card-title">9月の雪</span>
+        <span class="card-title-en">Snow in September</span>
+        <span class="card-meta"><span>収録語 1–340</span><span>全10 Scene</span><span>全339文</span></span>
+      </span>
+    </a>
+
+    <a class="card" href="Target1900_Drama_Part2_SchoolLife.html">
+      <span class="card-icon">🎤</span>
+      <span class="card-body">
+        <span class="card-tag">PART 2 · 高校生の日常編</span>
+        <span class="card-title">三分間のスピーチ</span>
+        <span class="card-title-en">Three Minutes</span>
+        <span class="card-meta"><span>収録語 target–launch（300語）</span><span>全8 Scene</span><span>全185文</span></span>
+      </span>
+    </a>
+
+    <a class="card" href="Target1900_Drama_Part3_Mystery.html">
+      <span class="card-icon">🔍</span>
+      <span class="card-body">
+        <span class="card-tag">PART 3 · ミステリー編</span>
+        <span class="card-title">消えた記録</span>
+        <span class="card-title-en">The Missing Notebook</span>
+        <span class="card-meta"><span>収録語 sequence–likewise（260語）</span><span>全8 Scene</span><span>全135文</span></span>
+      </span>
+    </a>
+
+    <a class="card" href="Target1900_Drama_Part4_NearFuture.html">
+      <span class="card-icon">🤖</span>
+      <span class="card-body">
+        <span class="card-tag">PART 4 · 近未来編</span>
+        <span class="card-title">保健室のノア</span>
+        <span class="card-title-en">Noa in the Nurse's Room</span>
+        <span class="card-meta"><span>収録語 chase–tablet（278語）</span><span>全8 Scene</span><span>全144文</span></span>
+      </span>
+    </a>
+
+    <a class="card" href="Target1900_Drama_Part5_History.html">
+      <span class="card-icon">📜</span>
+      <span class="card-body">
+        <span class="card-tag">PART 5 · 歴史・社会編</span>
+        <span class="card-title">町の年表</span>
+        <span class="card-title-en">The Town's Timeline</span>
+        <span class="card-meta"><span>収録語 dense–conceive（362語）</span><span>全10 Scene</span><span>全186文</span></span>
+      </span>
+    </a>
+
+    <a class="card" href="Target1900_Drama_Part6_Excavation.html">
+      <span class="card-icon">⛏️</span>
+      <span class="card-body">
+        <span class="card-tag">PART 6 · 発掘・冒険編（完結編）</span>
+        <span class="card-title">六週間の谷</span>
+        <span class="card-title-en">Six Weeks in the Valley</span>
+        <span class="card-meta"><span>収録語 entrepreneur–zealous（360語）</span><span>全11 Scene</span><span>全172文</span></span>
+      </span>
+    </a>
+
+  </div>
+
+  <footer class="page-foot">ターゲット1900 ドラマ読本 全6話</footer>
+</div>
+</body>
+</html>
