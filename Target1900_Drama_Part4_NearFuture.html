@@ -707,12 +707,37 @@
     var synth = supported ? window.speechSynthesis : null;
     var voice = null;
 
+    var NOVELTY_VOICE_NAMES = [
+      'Albert', 'Bad News', 'Bahh', 'Bells', 'Boing', 'Bubbles', 'Cellos',
+      'Deranged', 'Good News', 'Hysterical', 'Jester', 'Organ', 'Pipe Organ',
+      'Superstar', 'Trinoids', 'Whisper', 'Wobble', 'Zarvox', 'Fred', 'Ralph',
+      'Junior', 'Kathy', 'Princess'
+    ];
+
     function pickVoice() {
       if (!supported) return;
       var voices = synth.getVoices();
+      var isNovelty = function (v) { return NOVELTY_VOICE_NAMES.indexOf(v.name) !== -1; };
+      var isEnglish = function (v) { return /^en/.test(v.lang); };
+
+      // Prefer whatever the browser/OS itself marks as the default voice,
+      // as long as it's English and not one of the macOS novelty voices.
+      var systemDefault = voices.find(function (v) { return v.default && isEnglish(v) && !isNovelty(v); });
+      if (systemDefault) { voice = systemDefault; return; }
+
+      // Otherwise fall back to a well-known natural voice, then any
+      // non-novelty English voice, then finally anything at all.
+      var wellKnown = ['Google US English', 'Samantha', 'Alex', 'Microsoft Zira - English (United States)', 'Microsoft David - English (United States)'];
+      for (var i = 0; i < wellKnown.length; i++) {
+        var v = voices.find(function (vv) { return vv.name === wellKnown[i]; });
+        if (v) { voice = v; return; }
+      }
+
       voice =
+        voices.find(function (v) { return v.lang === 'en-US' && !isNovelty(v); }) ||
+        voices.find(function (v) { return isEnglish(v) && !isNovelty(v); }) ||
         voices.find(function (v) { return v.lang === 'en-US'; }) ||
-        voices.find(function (v) { return /^en/.test(v.lang); }) ||
+        voices.find(isEnglish) ||
         voices[0] || null;
     }
     if (supported) {
